@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 300" font-family="Segoe UI, sans-serif">
+  <defs>
+    <marker id="a2" markerWidth="9" markerHeight="9" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#f43438"/></marker>
+    <style>
+      .b{fill:#1b1e26;stroke:#2b303c;stroke-width:1.5;}
+      .t{fill:#fff;font-weight:700;font-size:13px;} .s{fill:#9aa3b2;font-size:11px;}
+      .ar{stroke:#f43438;stroke-width:2;fill:none;} .hd{fill:#ffb454;font-size:11px;font-weight:700;}
+    </style>
+  </defs>
+  <rect width="820" height="300" fill="#0e0f13"/>
+  <text x="410" y="24" fill="#fff" font-size="14" font-weight="800" text-anchor="middle">The GameObject Chain</text>
+
+  <!-- template -->
+  <rect class="b" x="16" y="60" width="200" height="160" rx="10" stroke="#f43438"/>
+  <text class="hd" x="30" y="84">gameobject_template</text>
+  <text class="s" x="30" y="106">entry (your ID)</text>
+  <text class="s" x="30" y="124">type  (0=door 3=chest…)</text>
+  <text class="s" x="30" y="142">displayId  →  model</text>
+  <text class="s" x="30" y="160">Data0..Data23 (per-type)</text>
+  <text class="s" x="30" y="178">name / size / IconName</text>
+  <text class="s" x="30" y="200" fill="#6bb3ff">the "blueprint"</text>
+
+  <!-- displayinfo -->
+  <rect class="b" x="270" y="55" width="190" height="70" rx="10"/>
+  <text class="hd" x="284" y="78">GameObjectDisplayInfo.dbc</text>
+  <text class="s" x="284" y="100">row → .m2 / .wmo model</text>
+  <text class="s" x="284" y="116" fill="#6bb3ff">client + server dbc</text>
+
+  <!-- loot -->
+  <rect class="b" x="270" y="160" width="190" height="70" rx="10"/>
+  <text class="hd" x="284" y="183">gameobject_loot_template</text>
+  <text class="s" x="284" y="205">entry = chest's Data1 ref</text>
+  <text class="s" x="284" y="221" fill="#6bb3ff">what a chest drops</text>
+
+  <!-- spawn -->
+  <rect class="b" x="510" y="55" width="180" height="70" rx="10" stroke="#f43438"/>
+  <text class="hd" x="524" y="78">gameobject (spawn)</text>
+  <text class="s" x="524" y="100">map x y z orientation</text>
+  <text class="s" x="524" y="116" fill="#4ec977">.gobject add  writes it</text>
+
+  <!-- behavior -->
+  <rect class="b" x="510" y="160" width="290" height="70" rx="10"/>
+  <text class="hd" x="524" y="183">make it DO something</text>
+  <text class="s" x="524" y="205">SmartAI src_type 1  ·  Eluna ON_USE(14)</text>
+  <text class="s" x="524" y="221">quests: RequiredNpcOrGo = -entry</text>
+
+  <!-- world -->
+  <rect class="b" x="640" y="248" width="160" height="40" rx="10"/>
+  <text class="t" x="690" y="273" text-anchor="middle">in the world</text>
+
+  <!-- arrows -->
+  <path class="ar" d="M216,95 L268,90" marker-end="url(#a2)"/>
+  <path class="ar" d="M216,160 C240,160 245,195 268,195" marker-end="url(#a2)"/>
+  <path class="ar" d="M460,90 L508,90" marker-end="url(#a2)"/>
+  <path class="ar" d="M600,125 L600,158" marker-end="url(#a2)"/>
+  <path class="ar" d="M690,230 L690,246" marker-end="url(#a2)"/>
+  <text class="hd" x="232" y="80" font-size="10">model</text>
+  <text class="hd" x="232" y="186" font-size="10">loot</text>
+</svg>

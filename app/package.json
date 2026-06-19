@@ -1,0 +1,19 @@
+{
+  "name": "azerothforge",
+  "productName": "AzerothForge",
+  "version": "0.1.0",
+  "description": "All-in-one mod dev kit for WoW 3.3.5a (WotLK) private servers — AzerothCore & TrinityCore. GtkRadiant-style: one window for textures, DBC, database, scripts, build/deploy, and Blender.",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron . --dev"
+  },
+  "author": "Cheeky",
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^31.0.0"
+  },
+  "dependencies": {
+    "mysql2": "^3.9.7"
+  }
+}

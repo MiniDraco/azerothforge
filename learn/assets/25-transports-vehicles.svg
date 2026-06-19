@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 470" font-family="Segoe UI, sans-serif">
+  <defs>
+    <marker id="a2" markerWidth="9" markerHeight="9" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#f43438"/></marker>
+    <style>
+      .b{fill:#1b1e26;stroke:#2b303c;stroke-width:1.5;}
+      .t{fill:#fff;font-weight:700;font-size:13px;} .s{fill:#9aa3b2;font-size:11px;}
+      .ar{stroke:#f43438;stroke-width:2;fill:none;} .hd{fill:#ffb454;font-size:11px;font-weight:700;}
+    </style>
+  </defs>
+  <rect width="820" height="470" fill="#0e0f13"/>
+  <text x="410" y="26" fill="#fff" font-size="15" font-weight="800" text-anchor="middle">Transports, Flight Paths &amp; Vehicles — what wires to what</text>
+
+  <!-- ===================== TRANSPORTS ROW ===================== -->
+  <text class="hd" x="24" y="58">TRANSPORTS (boats / zeppelins / elevators)</text>
+  <rect class="b" x="24" y="68" width="170" height="78" rx="10"/>
+  <text class="t" x="38" y="92">gameobject_template</text>
+  <text class="s" x="38" y="112">type 11 = MO_TRANSPORT</text>
+  <text class="s" x="38" y="128">type 15 = elevator</text>
+  <text class="s" x="38" y="142" fill="#6bb3ff">the model + behaviour</text>
+
+  <rect class="b" x="250" y="68" width="160" height="78" rx="10"/>
+  <text class="t" x="264" y="92">transports (SQL)</text>
+  <text class="s" x="264" y="112">entry, name, taxiPathId</text>
+  <text class="s" x="264" y="128">registers a moving</text>
+  <text class="s" x="264" y="142">transport (boats/zeps)</text>
+
+  <rect class="b" x="466" y="68" width="160" height="78" rx="10" stroke="#f43438"/>
+  <text class="t" x="480" y="92">TaxiPath.dbc</text>
+  <text class="s" x="480" y="112">one path id</text>
+  <text class="t" x="480" y="132" font-size="12">TaxiPathNode.dbc</text>
+
+  <rect class="b" x="668" y="68" width="128" height="78" rx="10"/>
+  <text class="t" x="682" y="92">waypoints</text>
+  <text class="s" x="682" y="112">x / y / z, map,</text>
+  <text class="s" x="682" y="128">arrival delay,</text>
+  <text class="s" x="682" y="142">stops</text>
+
+  <path class="ar" d="M194,107 L248,107" marker-end="url(#a2)"/>
+  <path class="ar" d="M410,107 L464,107" marker-end="url(#a2)"/>
+  <path class="ar" d="M626,107 L666,107" marker-end="url(#a2)"/>
+
+  <!-- ===================== FLIGHT PATHS ROW ===================== -->
+  <text class="hd" x="24" y="196">PLAYER FLIGHT PATHS (taxi)</text>
+  <rect class="b" x="24" y="206" width="170" height="84" rx="10"/>
+  <text class="t" x="38" y="230">TaxiNodes.dbc</text>
+  <text class="s" x="38" y="250">the clickable points</text>
+  <text class="s" x="38" y="266">on the map (a node</text>
+  <text class="s" x="38" y="282">per flightmaster)</text>
+
+  <rect class="b" x="250" y="206" width="160" height="84" rx="10"/>
+  <text class="t" x="264" y="230">TaxiPath.dbc</text>
+  <text class="s" x="264" y="250">from-node →</text>
+  <text class="s" x="264" y="266">to-node + cost</text>
+
+  <rect class="b" x="466" y="206" width="160" height="84" rx="10" stroke="#f43438"/>
+  <text class="t" x="480" y="230">TaxiPathNode.dbc</text>
+  <text class="s" x="480" y="250">the actual flight</text>
+  <text class="s" x="480" y="266">curve (waypoints</text>
+  <text class="s" x="480" y="282">per path)</text>
+
+  <rect class="b" x="668" y="206" width="128" height="84" rx="10"/>
+  <text class="t" x="682" y="230">flightmaster</text>
+  <text class="s" x="682" y="250">creature with</text>
+  <text class="s" x="682" y="266">npcflag 8192,</text>
+  <text class="s" x="682" y="282">npc_taxi_nodes</text>
+
+  <path class="ar" d="M194,248 L248,248" marker-end="url(#a2)"/>
+  <path class="ar" d="M410,248 L464,248" marker-end="url(#a2)"/>
+  <path class="ar" d="M626,248 L666,248" marker-end="url(#a2)"/>
+
+  <!-- ===================== VEHICLES ROW ===================== -->
+  <text class="hd" x="24" y="340">VEHICLES (siege / drakes / turrets you steer)</text>
+  <rect class="b" x="24" y="350" width="180" height="92" rx="10"/>
+  <text class="t" x="38" y="374">creature_template</text>
+  <text class="s" x="38" y="394">.VehicleId → a row in</text>
+  <text class="s" x="38" y="410">Vehicle.dbc</text>
+  <text class="s" x="38" y="430" fill="#6bb3ff">a normal NPC + a flag</text>
+
+  <rect class="b" x="260" y="350" width="170" height="92" rx="10" stroke="#f43438"/>
+  <text class="t" x="274" y="374">Vehicle.dbc</text>
+  <text class="s" x="274" y="394">8 seat slots →</text>
+  <text class="t" x="274" y="414" font-size="12">VehicleSeat.dbc</text>
+  <text class="s" x="274" y="430">role + abilities/flags</text>
+
+  <rect class="b" x="486" y="350" width="170" height="92" rx="10"/>
+  <text class="t" x="500" y="374">CONTROL_VEHICLE</text>
+  <text class="s" x="500" y="394">SPELL_AURA_CONTROL_</text>
+  <text class="s" x="500" y="410">VEHICLE (aura 236)</text>
+  <text class="s" x="500" y="430">puts the rider in a seat</text>
+
+  <rect class="b" x="690" y="350" width="106" height="92" rx="10"/>
+  <text class="t" x="704" y="374">accessory</text>
+  <text class="s" x="704" y="394">vehicle_</text>
+  <text class="s" x="704" y="410">template_</text>
+  <text class="s" x="704" y="426">accessory</text>
+
+  <path class="ar" d="M204,396 L258,396" marker-end="url(#a2)"/>
+  <path class="ar" d="M430,396 L484,396" marker-end="url(#a2)"/>
+  <path class="ar" d="M656,396 L688,396" marker-end="url(#a2)"/>
+  <text class="s" x="640" y="460" text-anchor="end" fill="#4ec977">DBC = client + server must match · SQL = server only</text>
+</svg>

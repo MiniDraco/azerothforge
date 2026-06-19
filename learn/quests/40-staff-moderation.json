@@ -1,0 +1,42 @@
+{
+  "lesson": "40-staff-moderation",
+  "title": "Tier staff power and log a ban",
+  "intro": "Moderation is a pipeline, not a mood: tiered power, written rules, and a logged process. You'll set a Helper to least-privilege via gmlevel/RBAC, default GMs to hidden in `worldserver.conf`, run a real ban with a reason, and confirm it landed in `account_banned` so it's appealable.",
+  "steps": [
+    {
+      "text": "In the Database panel, resolve RBAC permission NAMES to ids on YOUR core before trusting any number (they differ AC vs TC): `SELECT id, name FROM rbac_permissions WHERE name LIKE 'command.%';`. Confirm which ids back `command.tele`, `command.mute`, `command.ban.account`.",
+      "panel": "database",
+      "cmd": "SELECT id, name FROM rbac_permissions WHERE name LIKE 'command.%';"
+    },
+    {
+      "text": "Set a Helper account to a low tier (least privilege — Helpers get `.tele`/`.revive` but not bans/`.additem`). In the console: `.account set gmlevel HelperAna 1 -1` (the trailing `-1` = all realms; a frequent 'my change didn't work' cause is the wrong RealmID).",
+      "panel": "console",
+      "cmd": ".account set gmlevel HelperAna 1 -1"
+    },
+    {
+      "text": "In the Assets panel, open `worldserver.conf` and default staff to HIDDEN so players don't perform for them: `GM.LoginState = 0`, `GM.Visible = 0`, `GM.Chat = 0`, `GM.InWhoList.Level = 3`, `GM.LowerSecurity = 0`. Also set `LogDB.Enable = 1` so GM commands are auditable. Save.",
+      "panel": "assets"
+    },
+    {
+      "text": "Apply the RBAC/conf changes: in the console run `.reload rbac` (RBAC applies live), and reload config for the GM-presence keys that support it. Verify the Helper's grants with `.rbac account list` (or check `account_access`).",
+      "panel": "console",
+      "cmd": ".reload rbac"
+    },
+    {
+      "text": "Run a real moderation action WITH a reason (the reason is the evidence — a ban with an empty reason is an appeal you can't win). Cheating is a skip-to-bottom step-7 offense: `.ban account zynk22 -1 \"fly-hack, 3 anticheat flags + screenshot\"`.",
+      "panel": "console",
+      "cmd": ".ban account zynk22 -1 \"fly-hack, 3 anticheat flags + screenshot\""
+    },
+    {
+      "text": "In the Database panel, confirm the ban was logged in the auth DB and read the who/what/why: `SELECT id, bandate, unbandate, bannedby, banreason, active FROM account_banned WHERE active=1;` (unbandate == bandate means permanent).",
+      "panel": "database",
+      "cmd": "SELECT id, bandate, unbandate, bannedby, banreason, active FROM account_banned WHERE active=1;"
+    },
+    {
+      "text": "Confirm least-privilege actually holds: log in (or `.appear`) on the Helper account and try a privileged command like `.ban character TestDummy 1d \"test\"`.",
+      "panel": "in-game",
+      "cmd": ".ban character TestDummy 1d \"test\"",
+      "verify": "The Helper is DENIED the ban command (least privilege working) while still able to `.tele`/`.revive`; the senior GM's ban appears in account_banned with a real banreason and the staffer in bannedby, ready for a different staffer to review on appeal."
+    }
+  ]
+}

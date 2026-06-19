@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 300" font-family="Segoe UI, sans-serif">
+  <defs>
+    <marker id="a2" markerWidth="9" markerHeight="9" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#f43438"/></marker>
+    <style>
+      .b{fill:#1b1e26;stroke:#2b303c;stroke-width:1.5;}
+      .t{fill:#fff;font-weight:700;font-size:13px;} .s{fill:#9aa3b2;font-size:11px;}
+      .ar{stroke:#f43438;stroke-width:2;fill:none;} .hd{fill:#ffb454;font-size:11px;font-weight:700;}
+    </style>
+  </defs>
+  <rect width="820" height="300" fill="#0e0f13"/>
+  <text x="410" y="24" fill="#fff" font-size="14" font-weight="800" text-anchor="middle">PvP: tune vs. script vs. build</text>
+
+  <!-- player -->
+  <rect class="b" x="16" y="120" width="120" height="64" rx="10"/>
+  <text class="t" x="34" y="148">Player</text>
+  <text class="s" x="34" y="168">queues / talks to NPC</text>
+
+  <!-- TUNE -->
+  <rect class="b" x="190" y="50" width="220" height="70" rx="10"/>
+  <text class="hd" x="206" y="72">1. TUNE (config only)</text>
+  <text class="s" x="206" y="92">worldserver.conf Battleground.*</text>
+  <text class="s" x="206" y="110">brackets · honor/arena rates · queue</text>
+
+  <!-- SCRIPT -->
+  <rect class="b" x="190" y="130" width="220" height="70" rx="10" stroke="#f43438"/>
+  <text class="hd" x="206" y="152">2. SCRIPT (Eluna)</text>
+  <text class="s" x="206" y="172">queue NPC -&gt; teleport in -&gt; hostile</text>
+  <text class="s" x="206" y="190">factions -&gt; score kills -&gt; reward -&gt; out</text>
+
+  <!-- BUILD -->
+  <rect class="b" x="190" y="210" width="220" height="70" rx="10"/>
+  <text class="hd" x="206" y="232">3. BUILD (C++ / module)</text>
+  <text class="s" x="206" y="252">brand-new BG: custom map +</text>
+  <text class="s" x="206" y="270">BattlegroundScript objectives</text>
+
+  <!-- REWARDS -->
+  <rect class="b" x="470" y="50" width="160" height="70" rx="10"/>
+  <text class="hd" x="486" y="72">Rewards</text>
+  <text class="s" x="486" y="92">honor / arena points</text>
+  <text class="s" x="486" y="110">ItemExtendedCost vendors</text>
+
+  <!-- DATA -->
+  <rect class="b" x="470" y="155" width="160" height="64" rx="10"/>
+  <text class="hd" x="486" y="177">Holiday / weekend</text>
+  <text class="s" x="486" y="197">BattlegroundHoliday</text>
+  <text class="s" x="486" y="213">HolidayNames.dbc</text>
+
+  <!-- OUTPUT -->
+  <rect class="b" x="680" y="100" width="124" height="80" rx="10"/>
+  <text class="t" x="696" y="128">PvP loop</text>
+  <text class="s" x="696" y="150">fight · score</text>
+  <text class="s" x="696" y="168">spend currency</text>
+
+  <!-- arrows -->
+  <path class="ar" d="M138,138 C165,138 165,85 188,85" marker-end="url(#a2)"/>
+  <path class="ar" d="M138,152 L188,160" marker-end="url(#a2)"/>
+  <path class="ar" d="M138,166 C165,166 165,245 188,245" marker-end="url(#a2)"/>
+  <path class="ar" d="M412,85 L468,85" marker-end="url(#a2)"/>
+  <path class="ar" d="M412,165 C440,165 440,180 468,180" marker-end="url(#a2)"/>
+  <path class="ar" d="M632,90 C660,90 660,125 678,125" marker-end="url(#a2)"/>
+  <path class="ar" d="M632,185 C660,185 660,150 678,150" marker-end="url(#a2)"/>
+</svg>

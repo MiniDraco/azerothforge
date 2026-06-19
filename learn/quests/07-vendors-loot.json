@@ -1,0 +1,16 @@
+{
+  "lesson": "07-vendors-loot",
+  "title": "Build a token-currency loot-and-vendor loop",
+  "intro": "Make a mob drop a custom **War Token**, then build a Quartermaster who sells gear for those tokens instead of gold — the loop that makes a world feel like a game. Almost all pure SQL: edit, `.reload`, right-click, done.",
+  "steps": [
+    { "text": "Open **Database** (world DB) and create the token as a normal item: insert into `item_template` entry `90050` — `class 12` (quest/token), `Quality 4`, soulbound (`bonding 1`), `BuyPrice 0`, `SellPrice 0`, stacks to `1000`. Use **Raw SQL** or inline-edit.", "panel": "database" },
+    { "text": "Make the Dire Wolf (`900100`) always drop it. Set `creature_template.lootid = 900100`, then insert into `creature_loot_template`: entry `900100`, item `90050`, `Chance 100`, `GroupId 0`, `MinCount 1`, `MaxCount 1`.", "panel": "database" },
+    { "text": "Zero the Blade's gold price so the token cost isn't doubled (ExtendedCost + BuyPrice charges both): `UPDATE item_template SET BuyPrice = 0 WHERE entry = 90000;`", "panel": "database" },
+    { "text": "Define the token price. Open **DBC**, edit `ItemExtendedCost.dbc`, add row `ID 9001` with `RequiredItem1 = 90050` and `RequiredItemCount1 = 5`. Save (a `.bak` is kept). The server validates ExtendedCost, so this `.dbc` must land in the server's `data/dbc/` **and** the client MPQ.", "panel": "dbc" },
+    { "text": "Pack that edited DBC into the client patch and stage it server-side. Run the **Build** panel — it copies the `.dbc` to `server-deploy/dbc/` and into `patch-MOD.MPQ`.", "panel": "build" },
+    { "text": "Flag the Quartermaster (`900250`) as gossip + vendor + repair (`npcflag = 4225`) and stock him. In **Database → Raw SQL**: `INSERT INTO npc_vendor (entry, slot, item, maxcount, incrtime, ExtendedCost) VALUES (900250, 0, 90000, 0, 0, 9001), (900250, 1, 6948, 0, 0, 0);`", "panel": "database" },
+    { "text": "Apply the SQL tables live (the DBC change needs a client **and** server restart, not a reload).", "panel": "console", "cmd": ".reload npc_vendor" },
+    { "text": "Reload the loot table too, then test in-game.", "panel": "console", "cmd": ".reload creature_loot_template" },
+    { "text": "Kill 5 wolves to stack tokens, then right-click the Quartermaster and buy the Blade.", "panel": "in-game", "verify": "Each wolf drops a Sentinel War Token; the Quartermaster's buy window shows the Blade with a token icon reading 5; buying it consumes 5 tokens and charges no gold, and the repair anvil button is present." }
+  ]
+}

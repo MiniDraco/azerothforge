@@ -1,0 +1,87 @@
+============================================================================
+28-item-sets-gems-dbc-fields.txt
+Cheat-sheet: the exact DBC columns you edit for sets, gems & enchants.
+WoW 3.3.5a (WotLK), client build 12340.
+Edit with WDBX Editor / DBC Editor, save, then ship the DBC to BOTH the
+client (Data/patch-?.MPQ) and the server's dbc directory.
+============================================================================
+
+----------------------------------------------------------------------------
+ItemSet.dbc                                         (the set definition)
+----------------------------------------------------------------------------
+ID                  set id (referenced by item_template.itemset)
+Name_Lang[16]       localized set name ("Regalia of the Cheeky Bugger")
+ItemID[0..9]        up to 10 item_template entry ids that belong to the set
+SetSpellID[0..7]    up to 8 bonus SPELLS (each is an aura from Spell.dbc)
+SetThreshold[0..7]  pieces required to trigger the matching SetSpellID
+                    e.g. SetSpellID[0]=12345 SetThreshold[0]=2  -> 2-piece
+                         SetSpellID[1]=12346 SetThreshold[1]=4  -> 4-piece
+RequiredSkill       skill id required to use the set (0 = none)
+RequiredSkillRank   rank of that skill required
+
+----------------------------------------------------------------------------
+GemProperties.dbc                                   (gem -> enchant link)
+----------------------------------------------------------------------------
+ID                  GemProperties id (referenced by item_template.GemProperties)
+Enchant_Id          the SpellItemEnchantment.dbc row that holds the stats
+Maxcount_Inv        usually 0 (legacy / unique limits)
+Maxcount_Item       0
+Type                socket-COLOR mask this gem satisfies:
+                       1 = META
+                       2 = RED
+                       4 = YELLOW
+                       8 = BLUE
+                    combine for hybrids: 6 = ORANGE (red+yellow),
+                       10 = PURPLE (red+blue), 12 = GREEN (yellow+blue),
+                       14 = PRISMATIC (fits any)
+
+----------------------------------------------------------------------------
+SpellItemEnchantment.dbc                            (the actual effect)
+----------------------------------------------------------------------------
+ID                  enchant id (used by gems, weapon enchants, socketBonus)
+Charges             0 = unlimited
+Effect[0..2]        what each of the 3 effects does:
+                       1 = proc spell           4 = resistance
+                       2 = damage               5 = stat
+                       3 = equip spell          7 = totem, etc.
+EffectPointsMin[0..2]  amount (e.g. 20 for "+20")
+EffectPointsMax[0..2]  upper bound (set equal to min for a flat value)
+EffectArg[0..2]     which thing the effect targets. For Effect=5 (stat),
+                    EffectArg is the ITEM_MOD / stat id:
+                       0 Mana          1 Health        3 Agility
+                       4 Strength      5 Intellect     6 Spirit
+                       7 Stamina       12 Defense      13 Dodge
+                       14 Parry        15 Block        18 Hit
+                       19 Crit         32 Crit rating  36 Haste
+                       37 Expertise    44 Armor pen    48 Block value
+                    (For Effect=3 equip spell, EffectArg is a Spell.dbc id.)
+Name_Lang[16]       text shown in the tooltip ("+20 Agility")
+ItemVisual          a SpellItemEnchantment visual (weapon glow) - optional
+Flags               1 = does not glow even if ItemVisual set, etc.
+Src_ItemID          the item that applies it (cosmetic / reverse lookup)
+Condition_Id        SpellItemEnchantmentCondition.dbc id (META GEM rules!)
+RequiredSkillID     skill required to apply (e.g. enchanting)
+RequiredSkillLevel  rank required
+
+----------------------------------------------------------------------------
+SpellItemEnchantmentCondition.dbc                   (META GEM requirements)
+----------------------------------------------------------------------------
+ID                  referenced by SpellItemEnchantment.Condition_Id
+Lt_Operand_Type[5]  comparison type per rule (gem-color count, etc.)
+Lt_Operand[5]       left value (which color group to count)
+Operator[5]         comparison: 2 = >=, 3 = >, 5 = =, etc.
+Rt_Operand_Type[5]  right operand type
+Rt_Operand[5]       right value (how many)
+Logic[5]            how rules combine
+   -> e.g. "at least 1 Red AND at least 1 Blue" activates the meta gem.
+
+----------------------------------------------------------------------------
+item_template (SQL) columns that wire into the above
+----------------------------------------------------------------------------
+itemset             -> ItemSet.dbc ID
+class = 3           -> item is a GEM
+GemProperties       -> GemProperties.dbc ID  (only on gem items)
+socketColor_1..3    -> 1 meta / 2 red / 4 yellow / 8 blue (the holes)
+socketContent_1..3  -> usually 1
+socketBonus         -> SpellItemEnchantment.dbc ID (if all colors matched)
+============================================================================

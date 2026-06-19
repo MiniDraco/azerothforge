@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="600" viewBox="0 0 960 600" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <rect width="960" height="600" fill="#0e0f13"/>
+
+  <!-- title -->
+  <text x="480" y="40" fill="#ffb454" font-size="24" font-weight="bold" text-anchor="middle">Loose Ends — The Last-Mile Systems of a 3.3.5 Realm</text>
+  <text x="480" y="64" fill="#e6e6e6" font-size="13" text-anchor="middle">Each small system hangs off a creature, an item, a quest, or a zone — and is wired through a few DB tables (+ optional DBC).</text>
+
+  <!-- central spine -->
+  <rect x="380" y="100" width="200" height="46" rx="8" fill="#1b1e26" stroke="#f43438" stroke-width="2"/>
+  <text x="480" y="122" fill="#ffb454" font-size="15" font-weight="bold" text-anchor="middle">creature_template</text>
+  <text x="480" y="138" fill="#e6e6e6" font-size="11" text-anchor="middle">the hub most systems attach to</text>
+
+  <!-- left column: creature-attached systems -->
+  <rect x="40" y="190" width="250" height="58" rx="8" fill="#1b1e26" stroke="#2a2f3a" stroke-width="1.5"/>
+  <text x="56" y="212" fill="#ffb454" font-size="13" font-weight="bold">Spirit Healer</text>
+  <text x="56" y="230" fill="#e6e6e6" font-size="11">npcflag 16384 + game_graveyard</text>
+  <text x="56" y="244" fill="#9aa0ab" font-size="10">+ graveyard_zone links a zone</text>
+
+  <rect x="40" y="262" width="250" height="58" rx="8" fill="#1b1e26" stroke="#2a2f3a" stroke-width="1.5"/>
+  <text x="56" y="284" fill="#ffb454" font-size="13" font-weight="bold">Equipment</text>
+  <text x="56" y="302" fill="#e6e6e6" font-size="11">creature_equip_template</text>
+  <text x="56" y="316" fill="#9aa0ab" font-size="10">mainhand / offhand / ranged display</text>
+
+  <rect x="40" y="334" width="250" height="58" rx="8" fill="#1b1e26" stroke="#2a2f3a" stroke-width="1.5"/>
+  <text x="56" y="356" fill="#ffb454" font-size="13" font-weight="bold">Movement</text>
+  <text x="56" y="374" fill="#e6e6e6" font-size="11">MovementType 2 + waypoint_data</text>
+  <text x="56" y="388" fill="#9aa0ab" font-size="10">SmartAI START_WAYPOINT / formation</text>
+
+  <rect x="40" y="406" width="250" height="58" rx="8" fill="#1b1e26" stroke="#2a2f3a" stroke-width="1.5"/>
+  <text x="56" y="428" fill="#ffb454" font-size="13" font-weight="bold">Gossip (no Lua)</text>
+  <text x="56" y="446" fill="#e6e6e6" font-size="11">gossip_menu + _option + npc_text</text>
+  <text x="56" y="460" fill="#9aa0ab" font-size="10">gated by conditions</text>
+
+  <!-- right column: other systems -->
+  <rect x="670" y="190" width="250" height="58" rx="8" fill="#1b1e26" stroke="#2a2f3a" stroke-width="1.5"/>
+  <text x="686" y="212" fill="#ffb454" font-size="13" font-weight="bold">Item Randomization</text>
+  <text x="686" y="230" fill="#e6e6e6" font-size="11">ItemRandomProperties / Suffix.dbc</text>
+  <text x="686" y="244" fill="#9aa0ab" font-size="10">"...of the Bear" rolled per drop</text>
+
+  <rect x="670" y="262" width="250" height="58" rx="8" fill="#1b1e26" stroke="#2a2f3a" stroke-width="1.5"/>
+  <text x="686" y="284" fill="#ffb454" font-size="13" font-weight="bold">Scripted Mail</text>
+  <text x="686" y="302" fill="#e6e6e6" font-size="11">Eluna SendMail / SOAP .send</text>
+  <text x="686" y="316" fill="#9aa0ab" font-size="10">offline-safe reward delivery</text>
+
+  <rect x="670" y="334" width="250" height="58" rx="8" fill="#1b1e26" stroke="#2a2f3a" stroke-width="1.5"/>
+  <text x="686" y="356" fill="#ffb454" font-size="13" font-weight="bold">Spawn Pools</text>
+  <text x="686" y="374" fill="#e6e6e6" font-size="11">pool_template + pool_creature</text>
+  <text x="686" y="388" fill="#9aa0ab" font-size="10">N-of-M up at once (rares/nodes)</text>
+
+  <rect x="670" y="406" width="250" height="58" rx="8" fill="#1b1e26" stroke="#2a2f3a" stroke-width="1.5"/>
+  <text x="686" y="428" fill="#ffb454" font-size="13" font-weight="bold">Quest Types</text>
+  <text x="686" y="446" fill="#e6e6e6" font-size="11">escort / timed / daily / repeatable</text>
+  <text x="686" y="460" fill="#9aa0ab" font-size="10">Flags + SpecialFlags + LimitTime</text>
+
+  <!-- bottom: guilds -->
+  <rect x="355" y="500" width="250" height="58" rx="8" fill="#1b1e26" stroke="#2a2f3a" stroke-width="1.5"/>
+  <text x="371" y="522" fill="#ffb454" font-size="13" font-weight="bold">Guilds</text>
+  <text x="371" y="540" fill="#e6e6e6" font-size="11">guild + guild_member (built-in)</text>
+  <text x="371" y="554" fill="#9aa0ab" font-size="10">customize via Eluna on create</text>
+
+  <!-- arrows from spine to columns -->
+  <g stroke="#f43438" stroke-width="2" fill="none">
+    <path d="M380 123 L300 219" marker-end="url(#a)"/>
+    <path d="M380 130 L300 291" marker-end="url(#a)"/>
+    <path d="M380 135 L300 363" marker-end="url(#a)"/>
+    <path d="M380 140 L300 435" marker-end="url(#a)"/>
+    <path d="M580 123 L660 219" marker-end="url(#a)"/>
+    <path d="M580 130 L660 291" marker-end="url(#a)"/>
+    <path d="M580 135 L660 363" marker-end="url(#a)"/>
+    <path d="M580 140 L660 435" marker-end="url(#a)"/>
+    <path d="M480 146 L480 496" marker-end="url(#a)"/>
+  </g>
+
+  <defs>
+    <marker id="a" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto">
+      <path d="M0 0 L9 4.5 L0 9 z" fill="#f43438"/>
+    </marker>
+  </defs>
+</svg>

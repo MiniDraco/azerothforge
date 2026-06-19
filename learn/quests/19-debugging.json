@@ -1,0 +1,46 @@
+{
+  "lesson": "19-debugging",
+  "title": "Diagnose and fix an invisible NPC",
+  "intro": "Something will break, and the pro reads the right log, isolates which half (client vs server) produced it, changes one thing, and verifies. This quest walks the classic 'modelless NPC' bug — custom creature **700050** that's a tiny shadow with a floating nameplate — from symptom to fix.",
+  "steps": [
+    {
+      "text": "Reproduce and capture state. Spawn a throwaway temp copy of the broken NPC in front of you (temp = not saved to the DB), then target it and read the dump - look at the DisplayId line.",
+      "panel": "console",
+      "cmd": ".npc add temp 700050"
+    },
+    {
+      "text": "Target the temp NPC and dump what the server actually loaded for it. The dump shows 'DisplayId: 0' - that single line is the whole diagnosis: the server loaded no model.",
+      "panel": "console",
+      "cmd": ".npc info"
+    },
+    {
+      "text": "Decide which side. A DisplayId of 0 is broken for EVERY player, so this is a server/DB bug (not a client MPQ/DBC problem). That one observation halves the search instantly.",
+      "panel": "dashboard"
+    },
+    {
+      "text": "Inspect the real rows in the world DB. On AzerothCore the model lives in a SEPARATE table - run `SELECT * FROM creature_template_model WHERE CreatureID = 700050;` and you'll get ZERO rows (the bug). On TrinityCore instead check `SELECT modelid1 FROM creature_template WHERE entry = 700050;` and find 0.",
+      "panel": "database"
+    },
+    {
+      "text": "Fix the data. Add the missing model row linking creature 700050 to the Lich King display 11686 (AzerothCore creature_template_model). On TrinityCore instead run `UPDATE creature_template SET modelid1 = 11686 WHERE entry = 700050;`.",
+      "panel": "database",
+      "cmd": "INSERT INTO creature_template_model (CreatureID, Idx, CreatureDisplayID, DisplayScale, Probability, VerifiedBuild) VALUES (700050, 0, 11686, 1, 1, 12340);"
+    },
+    {
+      "text": "Apply the change with no restart - .reload re-reads the DB table into the running server (DisplayId 11686 is a stock display, so the client already has its model; no DBC/restart needed here).",
+      "panel": "console",
+      "cmd": ".reload creature_template"
+    },
+    {
+      "text": "Reload the AzerothCore model table too (TrinityCore needs only creature_template), then delete the old temp spawn and respawn fresh so it picks up the new model.",
+      "panel": "console",
+      "cmd": ".reload creature_template_model"
+    },
+    {
+      "text": "Respawn the temp NPC and dump it again to confirm the fix.",
+      "panel": "console",
+      "cmd": ".npc add temp 700050",
+      "verify": ".npc info now reads DisplayId: 11686 and the Lich King body renders in-world. Fixed with one INSERT + one .reload - no restart, no recompile."
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+=======================================================================
+38-loose-ends-dbc-notes.txt
+DBC field references for the "loose ends" systems that need DBC edits.
+Edit DBCs with WDBX Editor / Ladik's MPQ Editor + DBC2SQL, then repack
+into a patch MPQ (client side) AND place in the server's dbc/ folder.
+=======================================================================
+
+-----------------------------------------------------------------------
+WorldSafeLocs.dbc  (custom GRAVEYARD location)
+-----------------------------------------------------------------------
+Field   Name              Meaning
+0       ID                unique graveyard id (match game_graveyard.ID)
+1       MapID             continent/map id (0 = EK, 1 = Kalimdor, ...)
+2       LocX              world X
+3       LocY              world Y
+4       LocZ              world Z
+5..21   AreaName_Lang     localized name (string-block ref), one per locale
+After adding: mirror ID + coords into the game_graveyard table (SQL).
+The client needs this DBC too, or the "release spirit" map won't know
+where the new graveyard is.
+
+-----------------------------------------------------------------------
+ItemRandomSuffix.dbc  (custom "...of the X" suffix pool)
+-----------------------------------------------------------------------
+Field        Name              Meaning
+0            ID                suffix group id (item_template.RandomSuffix)
+1..17        Name_Lang         the appended name ("of the Bear"), per locale
+18           InternalName      editor label (not shown)
+19..21       Enchantment[3]    SpellItemEnchantment.dbc ids that grant stats
+22..24       AllocationPct[3]  scaling % per enchant (1000 = baseline budget)
+Workflow: pick/author the SpellItemEnchantment rows first, then list them
+here with allocation %, then set item_template.RandomSuffix = this ID.
+
+-----------------------------------------------------------------------
+ItemRandomProperties.dbc  (classic PREFIX-style random properties)
+-----------------------------------------------------------------------
+Field        Name              Meaning
+0            ID                property group id (item_template.RandomProperty)
+1            Name_int          internal name
+2..6         Enchantment[5]    up to 5 SpellItemEnchantment.dbc ids
+7..23        Name_Lang         displayed suffix per locale
+Use this for fixed (non-scaling) random properties; prefer RandomSuffix
+for level-scaling WotLK gear.
+
+-----------------------------------------------------------------------
+SpellItemEnchantment.dbc  (the actual +stat lines; see Lesson 28)
+-----------------------------------------------------------------------
+Holds the effect types (stat, resist, proc spell), amounts, and the
+green enchant text. Both random systems above point INTO this DBC.
+
+-----------------------------------------------------------------------
+REPACK CHECKLIST
+-----------------------------------------------------------------------
+[ ] Edit the DBC(s) above.
+[ ] Copy edited DBCs into <server>/dbc/  and restart worldserver.
+[ ] Pack the SAME DBCs into a client patch MPQ (e.g. patch-X.MPQ) under
+    DBFilesClient\  and ship to players (Lesson 02 MPQ tooling).
+[ ] Client and server DBCs MUST match or players desync / disconnect.

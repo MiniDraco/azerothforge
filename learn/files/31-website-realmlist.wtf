@@ -1,0 +1,24 @@
+// 31-website-realmlist.wtf
+// ---------------------------------------------------------------------------
+// This is the CLIENT-SIDE file every player edits to point their 3.3.5a game
+// at YOUR server. It lives in the WoW client at:
+//   <WoW folder>\Data\enUS\realmlist.wtf   (locale folder may be enGB, etc.)
+//   (some builds also read <WoW folder>\realmlist.wtf)
+//
+// The value must be an address the player's PC can reach and that matches the
+// `address` column in your realmlist table (see 31-website-realmlist.sql):
+//   * same PC as the server ...... 127.0.0.1
+//   * same home network .......... the server's LAN IP (e.g. 192.168.1.50)
+//   * over the internet .......... your public IP or domain (ports forwarded)
+//
+// Give players this single line (replace with YOUR address):
+set realmlist 203.0.113.10
+
+// Optional extras some clients honour:
+// set patchlist 203.0.113.10
+// set portal "enUS"
+//
+// TIP: ship realmlist.wtf inside your launcher/installer so players never edit
+// it by hand — the #1 support question is "I can't connect" caused by a wrong
+// realmlist. Make the locale folder read-only afterward so a Blizzard-style
+// auto-reset can't overwrite it.

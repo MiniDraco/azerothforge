@@ -1,0 +1,67 @@
+# =====================================================================
+# 39-hosting-docker-compose.yml
+# Production-ish AzerothCore Docker stack with auto-restart, host-firewall
+# friendly port bindings, and MySQL bound to LOCALHOST only.
+#
+# Key idea: `restart: unless-stopped` makes Docker itself the watchdog -
+# containers come back after a crash AND after a host reboot.
+#
+# Usage:  docker compose -f 39-hosting-docker-compose.yml up -d
+# =====================================================================
+version: "3.8"
+
+services:
+  ac-database:
+    image: mysql:8.0
+    restart: unless-stopped
+    # Bind MySQL to 127.0.0.1 ONLY - never expose 3306 to the internet.
+    ports:
+      - "127.0.0.1:3306:3306"
+    environment:
+      MYSQL_ROOT_PASSWORD: "change-me-strong"
+    volumes:
+      - ac-db-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  ac-authserver:
+    image: acore/ac-wotlk-authserver:master
+    restart: unless-stopped
+    depends_on:
+      ac-database:
+        condition: service_healthy
+    # AUTH port - MUST be reachable from the internet.
+    ports:
+      - "3724:3724"
+    environment:
+      AC_LOGIN_DATABASE_INFO: "ac-database;3306;root;change-me-strong;acore_auth"
+
+  ac-worldserver:
+    image: acore/ac-wotlk-worldserver:master
+    restart: unless-stopped
+    depends_on:
+      ac-database:
+        condition: service_healthy
+    # WORLD port - MUST be reachable from the internet.
+    ports:
+      - "8085:8085"
+    # worldserver needs a console; keep STDIN open so you can attach.
+    stdin_open: true
+    tty: true
+    environment:
+      AC_WORLD_DATABASE_INFO:      "ac-database;3306;root;change-me-strong;acore_world"
+      AC_CHARACTER_DATABASE_INFO:  "ac-database;3306;root;change-me-strong;acore_characters"
+      AC_LOGIN_DATABASE_INFO:      "ac-database;3306;root;change-me-strong;acore_auth"
+    volumes:
+      - ac-world-data:/azerothcore/env/dist/data   # maps/dbc/vmaps/mmaps
+
+volumes:
+  ac-db-data:
+  ac-world-data:
+
+# Attach to the world console for GM commands:
+#   docker attach <project>-ac-worldserver-1
+#   (detach without stopping: Ctrl-p Ctrl-q)

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 240" font-family="Segoe UI, sans-serif">
+  <defs>
+    <marker id="ac" markerWidth="9" markerHeight="9" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#f43438"/></marker>
+    <style>
+      .b{fill:#1b1e26;stroke:#2b303c;stroke-width:1.5;} .t{fill:#fff;font-weight:700;font-size:12.5px;}
+      .s{fill:#9aa3b2;font-size:10.5px;} .ar{stroke:#f43438;stroke-width:2;fill:none;} .lk{fill:#ffb454;font-size:10px;font-weight:700;}
+    </style>
+  </defs>
+  <rect width="780" height="240" fill="#0e0f13"/>
+  <text x="390" y="24" fill="#fff" font-size="14" font-weight="800" text-anchor="middle">The Creature DisplayID Chain</text>
+
+  <rect class="b" x="14"  y="60" width="150" height="64" rx="10" stroke="#f43438"/>
+  <text class="t" x="28" y="86">creature_template</text><text class="s" x="28" y="104">(SQL · the NPC)</text>
+
+  <rect class="b" x="216" y="60" width="160" height="64" rx="10"/>
+  <text class="t" x="230" y="86">CreatureDisplayInfo</text><text class="s" x="230" y="104">.dbc · texture + scale</text>
+
+  <rect class="b" x="430" y="60" width="160" height="64" rx="10"/>
+  <text class="t" x="444" y="86">CreatureModelData</text><text class="s" x="444" y="104">.dbc · the .m2 path</text>
+
+  <rect class="b" x="642" y="60" width="124" height="64" rx="10"/>
+  <text class="t" x="656" y="86">Creature\X.m2</text><text class="s" x="656" y="104">+ texture .blp</text>
+
+  <path class="ar" d="M166,92 L214,92" marker-end="url(#ac)"/>
+  <text class="lk" x="170" y="84">displayid</text>
+  <path class="ar" d="M378,92 L428,92" marker-end="url(#ac)"/>
+  <text class="lk" x="384" y="84">ModelID</text>
+  <path class="ar" d="M592,92 L640,92" marker-end="url(#ac)"/>
+  <text class="lk" x="598" y="84">ModelName</text>
+
+  <!-- AC vs TC note -->
+  <rect class="b" x="14" y="160" width="752" height="56" rx="10" fill="#14161c"/>
+  <text class="lk" x="28" y="182">Linking the display id to the creature:</text>
+  <text class="s" x="28" y="200" font-size="11.5">AzerothCore → row in  creature_template_model        TrinityCore → set  creature_template.modelid1</text>
+</svg>

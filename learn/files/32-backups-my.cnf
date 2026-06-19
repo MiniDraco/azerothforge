@@ -1,0 +1,21 @@
+# =============================================================================
+# 32-backups-my.cnf  —  credentials file so passwords never appear on the
+# command line (where they'd leak into shell history / process lists).
+#
+# Linux:   save as ~/.my.cnf   then  chmod 600 ~/.my.cnf
+# Windows: save anywhere readable only by the backup user, point the script at it
+#          with  --defaults-file=C:\wow\backup-my.cnf
+#
+# Then run mysqldump/mysql with NO -u/-p flags (or --defaults-file=...).
+# =============================================================================
+
+[client]
+user = backup
+password = put-a-strong-password-here
+# host = 127.0.0.1
+# port = 3306
+
+[mysqldump]
+# section-specific defaults are also honored by mysqldump
+single-transaction
+quick

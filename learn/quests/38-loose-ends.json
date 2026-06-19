@@ -1,0 +1,42 @@
+{
+  "lesson": "38-loose-ends",
+  "title": "Wire a custom-zone graveyard + spirit healer",
+  "intro": "Almost every 'small' 3.3.5 system is a few DB rows hung off a creature or zone. You'll wire the most common one end-to-end: a graveyard for a custom zone (id `9999`), a zone->graveyard link, and a greeting spirit healer, then die in the zone and confirm you release to it.",
+  "steps": [
+    {
+      "text": "Stand where the graveyard should be and run `.gps` in the console. It prints map, zone, area, and your exact x/y/z. Copy the zone id and coords straight into the next steps (this example uses Map 0, coords -8920/560/95).",
+      "panel": "console",
+      "cmd": ".gps"
+    },
+    {
+      "text": "In the Database panel, register the graveyard location (id `9001` should also be a WorldSafeLocs.dbc row; on stock maps you can reuse an existing WorldSafeLocs id): `DELETE FROM game_graveyard WHERE ID=9001; INSERT INTO game_graveyard (ID,Map,x,y,z,Comment) VALUES (9001,0,-8920.0,560.0,95.0,'Cheekymoor graveyard');`",
+      "panel": "database",
+      "cmd": "DELETE FROM game_graveyard WHERE ID=9001; INSERT INTO game_graveyard (ID,Map,x,y,z,Comment) VALUES (9001,0,-8920.0,560.0,95.0,'Cheekymoor graveyard');"
+    },
+    {
+      "text": "Link your zone to that graveyard (`GhostZone` = your real zone id from `.gps`, `Faction` = 0 for both factions): `DELETE FROM graveyard_zone WHERE ID=9001 AND GhostZone=9999; INSERT INTO graveyard_zone (ID,GhostZone,Faction) VALUES (9001,9999,0);`",
+      "panel": "database",
+      "cmd": "DELETE FROM graveyard_zone WHERE ID=9001 AND GhostZone=9999; INSERT INTO graveyard_zone (ID,GhostZone,Faction) VALUES (9001,9999,0);"
+    },
+    {
+      "text": "In the Scaffold panel, generate the spirit-healer creature template (entry `900190`): `npcflag = 16385` (spirit healer 16384 + gossip 1), `faction = 35` (friendly to all), `unit_flags = 33554432` (hidden from the living), model display `16542` (the translucent angel). Scaffold emits the right model shape for your core (AC `creature_template_model` vs TC `modelid1`).",
+      "panel": "scaffold"
+    },
+    {
+      "text": "In the Database panel, review/apply the generated template and model rows, then spawn it ON the graveyard coords so the ghost arrives next to it. AzerothCore uses `id1`: `INSERT INTO creature (id1,map,position_x,position_y,position_z,orientation,spawntimesecs) VALUES (900190,0,-8920.0,560.0,95.0,0.0,300);` (TrinityCore: swap `id1` -> `id`).",
+      "panel": "database",
+      "cmd": "INSERT INTO creature (id1,map,position_x,position_y,position_z,orientation,spawntimesecs) VALUES (900190,0,-8920.0,560.0,95.0,0.0,300);"
+    },
+    {
+      "text": "Apply changes without a restart — graveyard/creature tables hot-reload. In the console run `.reload graveyard_zone` and `.reload creature_template` (on TrinityCore use `.reload all` or restart for graveyards), then `.respawn` near the spawn point.",
+      "panel": "console",
+      "cmd": ".reload graveyard_zone"
+    },
+    {
+      "text": "Walk into the custom zone, `.die` as a GM, and click Release Spirit.",
+      "panel": "in-game",
+      "cmd": ".die",
+      "verify": "You reappear as a ghost AT -8920/560/95 standing in front of the translucent Spirit Healer; clicking it resurrects you with res sickness. If you release elsewhere, your GhostZone doesn't match the real zone id from .gps — re-check and reload."
+    }
+  ]
+}

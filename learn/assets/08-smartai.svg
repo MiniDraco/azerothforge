@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 300" font-family="Segoe UI, sans-serif">
+  <defs>
+    <marker id="sa" markerWidth="9" markerHeight="9" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#f43438"/></marker>
+    <style>
+      .b{fill:#1b1e26;stroke:#2b303c;stroke-width:1.5;}
+      .t{fill:#fff;font-weight:700;font-size:13px;} .s{fill:#9aa3b2;font-size:11px;}
+      .ar{stroke:#f43438;stroke-width:2;fill:none;} .hd{fill:#ffb454;font-size:11px;font-weight:700;}
+    </style>
+  </defs>
+  <rect width="780" height="300" fill="#0e0f13"/>
+  <text x="390" y="26" fill="#fff" font-size="14" font-weight="800" text-anchor="middle">The SmartAI Row: EVENT &#8594; ACTION &#8594; TARGET</text>
+
+  <!-- EVENT -->
+  <rect class="b" x="20" y="60" width="200" height="92" rx="10" stroke="#f43438"/>
+  <text class="hd" x="36" y="84">EVENT  (when?)</text>
+  <text class="s" x="36" y="106">event_type + chance</text>
+  <text class="s" x="36" y="124">+ event_param1..4</text>
+  <text class="s" x="36" y="142" fill="#6bb3ff">e.g. 4 = AGGRO</text>
+
+  <!-- ACTION -->
+  <rect class="b" x="290" y="60" width="200" height="92" rx="10"/>
+  <text class="hd" x="306" y="84">ACTION  (do what?)</text>
+  <text class="s" x="306" y="106">action_type</text>
+  <text class="s" x="306" y="124">+ action_param1..6</text>
+  <text class="s" x="306" y="142" fill="#6bb3ff">e.g. 11 = CAST</text>
+
+  <!-- TARGET -->
+  <rect class="b" x="560" y="60" width="200" height="92" rx="10"/>
+  <text class="hd" x="576" y="84">TARGET  (on whom?)</text>
+  <text class="s" x="576" y="106">target_type</text>
+  <text class="s" x="576" y="124">+ target_param1..4</text>
+  <text class="s" x="576" y="142" fill="#6bb3ff">e.g. 2 = VICTIM</text>
+
+  <path class="ar" d="M222,106 L288,106" marker-end="url(#sa)"/>
+  <path class="ar" d="M492,106 L558,106" marker-end="url(#sa)"/>
+
+  <!-- one row -->
+  <rect class="b" x="20" y="180" width="740" height="44" rx="10" fill="#14161c"/>
+  <text class="hd" x="36" y="200">One smart_scripts row =</text>
+  <text class="s" x="36" y="216" font-size="11.5">entryorguid &#183; source_type &#183; id &#183; event_type+params &#183; action_type+params &#183; target_type+params &#183; comment</text>
+
+  <!-- source_type note -->
+  <rect class="b" x="20" y="240" width="740" height="44" rx="10" fill="#14161c"/>
+  <text class="hd" x="36" y="260">source_type:</text>
+  <text class="s" x="36" y="276" font-size="11.5">0 = creature &#160;&#160; 1 = gameobject &#160;&#160; 2 = areatrigger &#160;&#160; 9 = timed_actionlist (a reusable named sequence)</text>
+</svg>

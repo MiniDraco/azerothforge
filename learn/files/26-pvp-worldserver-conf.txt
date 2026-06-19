@@ -1,0 +1,70 @@
+# ==================================================================
+#  REFERENCE - PvP / Battleground / Arena settings (worldserver.conf)
+#  Course: WoW 3.3.5a ModKit - Lesson 26 (PvP)
+#
+#  These are the PvP-relevant keys from worldserver.conf (AzerothCore
+#  names; TrinityCore is nearly identical - search your .conf.dist for
+#  the closest match). DO NOT paste this whole file over your conf -
+#  instead FIND each key in your live worldserver.conf and edit it.
+#
+#  APPLY:
+#    1) edit worldserver.conf (NOT the .dist - the .dist is the template)
+#    2) restart worldserver (these are read at startup, not reloadable)
+#    3) verify in-game: queue a BG with .bg-style commands or two test
+#       accounts; watch the worldserver console for bracket/start logs.
+# ==================================================================
+
+# ---- Starting a match: how many players are required ----
+# For a LIVE realm keep these near retail. For TESTING set the minimums
+# to 1 so you can start a BG/arena solo.
+Battleground.PrematureFinishTimer        = 300000   # ms before an emptying BG ends (5 min)
+BattleGround.PremadeGroupWaitForMatch    = 1800000  # ms a premade waits to match a premade
+Battleground.GiveXPForKills              = 0        # 1 = honor kills grant XP (leveling BGs)
+Battleground.QueueAnnouncer.Enable       = 0        # announce queue sizes in chat
+Battleground.QueueAnnouncer.PlayerOnly   = 0        # only the queuing player sees the announce
+Battleground.StoreStatistics.Enable      = 1        # save BG stats to the characters DB
+
+# ---- Instant queue / testing helpers (AzerothCore + many modules) ----
+# These let a single tester pop a battleground. Turn OFF on a live realm.
+Battleground.InvitationType              = 0        # 0 = invite when min reached; tweak for instant
+# (mod-instanced-battlegrounds / mod-1v1-arena expose extra "instant" toggles)
+
+# ---- Cross-faction battlegrounds (module or newer core) ----
+# Lets Horde+Alliance share queues / fill teams. Requires mod-cfbg on AC.
+# CFBG.Enable                            = 1
+# CFBG.Include.Avg.Ilvl.MaxLevel        = 1
+# CFBG.EvenTeams.Enabled                = 1         # balance team sizes
+
+# ---- Honor & arena POINT rates (the grind speed) ----
+Rate.Honor                               = 1        # multiplier on ALL honor gains
+# Arena point rate is driven by ArenaSeason settings + the weekly cap below.
+Arena.ArenaSeason.ID                     = 1        # which arena season is active
+Arena.ArenaSeason.InProgress             = 1        # 1 = season running (points flow)
+Arena.ArenaStartRating                   = 0        # personal rating new teams start at
+Arena.ArenaStartPersonalRating           = 0        # starting personal rating
+Arena.ArenaStartMatchmakerRating         = 1500     # starting matchmaking rating (MMR)
+
+# ---- Arena rating mechanics ----
+Arena.QueueAnnouncer.Enable              = 0        # announce arena queue pops
+Arena.ArenaSeason.InProgress             = 1
+# Rated arenas use the characters DB arena_team* tables; ratings update
+# automatically after each rated match.
+
+# ---- Honor / kill behaviour ----
+PvPToken.Enable                          = 0        # mod-pvp-token: drop a token on honorable kill
+PvPToken.MapAllowType                    = 4        # where tokens drop (4 = everywhere)
+PvPToken.ItemID                          = 29434    # the token item granted
+PvPToken.ItemCount                       = 1
+Death.CorpseReclaimDelay.PvP             = 1        # corpse run delay after PvP death
+
+# ---- Level brackets ----
+# Brackets are fixed 10-level bands (10-19, 20-29 ... 70-79, 80). They are
+# engine logic, NOT a single conf key. To make low levels matter:
+DungeonFinder.OptionsMask                = 1
+# Twink control (stop max-of-bracket gear stomping):
+# (handled by mod-low-level-arena / mod-junkremover style modules)
+
+# ==================================================================
+#  END.  See lesson 30-server-config for the full conf walkthrough and
+#  lesson 33-security for anti-cheat that matters in PvP.
+# ==================================================================

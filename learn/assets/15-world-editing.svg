@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 360" font-family="Segoe UI, sans-serif">
+  <defs>
+    <marker id="aw" markerWidth="9" markerHeight="9" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#f43438"/></marker>
+    <style>
+      .b{fill:#1b1e26;stroke:#2b303c;stroke-width:1.5;}
+      .t{fill:#fff;font-weight:700;font-size:13px;} .s{fill:#9aa3b2;font-size:10.5px;}
+      .ar{stroke:#f43438;stroke-width:2;fill:none;} .hd{fill:#ffb454;font-size:11px;font-weight:700;}
+    </style>
+  </defs>
+  <rect width="820" height="360" fill="#0e0f13"/>
+  <text x="410" y="26" fill="#fff" font-size="14" font-weight="800" text-anchor="middle">World Editing — one edit, two destinations (client AND server)</text>
+
+  <!-- Noggit edit -->
+  <rect class="b" x="16" y="130" width="180" height="110" rx="10" stroke="#f43438"/>
+  <text class="hd" x="30" y="154">Noggit</text>
+  <text class="s" x="30" y="176">sculpt terrain · paint</text>
+  <text class="s" x="30" y="194">place M2 / WMO · water</text>
+  <text class="s" x="30" y="212">area IDs · holes</text>
+  <text class="s" x="30" y="232" fill="#6bb3ff">edits the ADT tiles</text>
+
+  <!-- ADT output -->
+  <rect class="b" x="250" y="135" width="150" height="100" rx="10"/>
+  <text class="hd" x="266" y="159">Edited ADTs</text>
+  <text class="s" x="266" y="181">.adt heightmap +</text>
+  <text class="s" x="266" y="199">textures + placement</text>
+  <text class="s" x="266" y="219">World\Maps\&lt;Map&gt;\</text>
+
+  <!-- CLIENT path -->
+  <rect class="b" x="470" y="50" width="330" height="100" rx="10"/>
+  <text class="hd" x="486" y="74">CLIENT  →  patch-MOD.MPQ</text>
+  <text class="s" x="486" y="96">pack ADTs (+ WMO/M2/textures) into the MPQ</text>
+  <text class="s" x="486" y="114">drops into game Data\</text>
+  <text class="s" x="486" y="134" fill="#4ec977">→ the player SEES your terrain</text>
+
+  <!-- SERVER path -->
+  <rect class="b" x="470" y="220" width="330" height="115" rx="10" stroke="#f43438"/>
+  <text class="hd" x="486" y="244">SERVER  →  re-extract collision</text>
+  <text class="s" x="486" y="266">mapextractor → maps\</text>
+  <text class="s" x="486" y="284">vmap4extractor + assembler → vmaps\  (collision)</text>
+  <text class="s" x="486" y="302">mmaps_generator → mmaps\  (NPC pathing)</text>
+  <text class="s" x="486" y="322" fill="#ff7a7e">SKIP THIS = fall through floor / NPCs frozen</text>
+
+  <!-- arrows -->
+  <path class="ar" d="M198,185 L248,185" marker-end="url(#aw)"/>
+  <path class="ar" d="M402,160 C436,160 436,100 468,100" marker-end="url(#aw)"/>
+  <path class="ar" d="M402,210 C436,210 436,275 468,275" marker-end="url(#aw)"/>
+</svg>

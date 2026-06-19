@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 300" font-family="Segoe UI, sans-serif">
+  <defs>
+    <marker id="m16" markerWidth="9" markerHeight="9" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#f43438"/></marker>
+    <style>
+      .b{fill:#1b1e26;stroke:#2b303c;stroke-width:1.5;}
+      .t{fill:#fff;font-weight:700;font-size:13px;} .s{fill:#9aa3b2;font-size:10.5px;}
+      .ar{stroke:#f43438;stroke-width:2;fill:none;} .hd{fill:#ffb454;font-size:11px;font-weight:700;}
+    </style>
+  </defs>
+  <rect width="820" height="300" fill="#0e0f13"/>
+  <text x="410" y="24" fill="#fff" font-size="14" font-weight="800" text-anchor="middle">The AzerothCore Module Lifecycle</text>
+
+  <!-- 1 clone -->
+  <rect class="b" x="16" y="60" width="150" height="86" rx="10"/>
+  <text class="hd" x="30" y="82">1 · git clone</text>
+  <text class="s" x="30" y="102">into modules/</text>
+  <text class="s" x="30" y="120">mod-transmog/</text>
+  <text class="s" x="30" y="138">mod-eluna/ ...</text>
+
+  <!-- 2 rebuild -->
+  <rect class="b" x="200" y="60" width="150" height="86" rx="10" stroke="#f43438"/>
+  <text class="hd" x="214" y="82">2 · cmake + build</text>
+  <text class="s" x="214" y="102">compiled INTO</text>
+  <text class="s" x="214" y="120">worldserver</text>
+  <text class="s" x="214" y="138">Docker: --build</text>
+
+  <!-- 3 sql -->
+  <rect class="b" x="384" y="60" width="150" height="86" rx="10"/>
+  <text class="hd" x="398" y="82">3 · import SQL</text>
+  <text class="s" x="398" y="102">auto on boot, or</text>
+  <text class="s" x="398" y="120">data/sql/ files</text>
+  <text class="s" x="398" y="138">into world/char DB</text>
+
+  <!-- 4 conf -->
+  <rect class="b" x="568" y="60" width="150" height="86" rx="10"/>
+  <text class="hd" x="582" y="82">4 · .conf.dist</text>
+  <text class="s" x="582" y="102">copy → .conf</text>
+  <text class="s" x="582" y="120">edit toggles</text>
+  <text class="s" x="582" y="138">restart world</text>
+
+  <!-- result -->
+  <rect class="b" x="200" y="196" width="518" height="74" rx="10" stroke="#2f6b3f"/>
+  <text x="459" y="222" fill="#4ec977" font-size="13" font-weight="800" text-anchor="middle">FEATURE LIVE</text>
+  <text class="s" x="220" y="244" fill="#bfe9c9">transmog NPC · AI bots · solo scaling · AH bot — no client patch needed</text>
+  <text class="s" x="220" y="260" fill="#9aa3b2">⚠ TrinityCore has no drop-in modules — write C++ scripts (Lesson 20)</text>
+
+  <!-- arrows -->
+  <path class="ar" d="M168,103 L198,103" marker-end="url(#m16)"/>
+  <path class="ar" d="M352,103 L382,103" marker-end="url(#m16)"/>
+  <path class="ar" d="M536,103 L566,103" marker-end="url(#m16)"/>
+  <path class="ar" d="M643,148 C643,175 530,175 459,193" marker-end="url(#m16)"/>
+</svg>

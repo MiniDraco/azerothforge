@@ -1,0 +1,39 @@
+{
+  "lesson": "37-reference",
+  "title": "Tour the toolchain: map every panel to the cheat-sheet",
+  "intro": "Every mod is a chain — a number in a SQL table points at a DBC row which points at a client file. This is a quick **tour quest**: open each key AzerothForge panel once so the reference cheat-sheet stops being abstract and becomes 'which tool do I open for this'. You'll trace one real chain (Hogger, entry `448`) along the way.",
+  "steps": [
+    {
+      "text": "Open the Assets panel and browse the project. Locate `worldserver.conf` and the `data/dbc/` folder — this is where the server reads its config and its mirror of the shared DBCs. The deploy map starts here: SQL goes to the DB, DBC goes to both client MPQ and `data/dbc/`.",
+      "panel": "assets"
+    },
+    {
+      "text": "Open the Database panel and run a Raw SQL lookup on the creature template that anchors a DisplayID chain: `SELECT entry, name, faction, npcflag FROM creature_template WHERE entry = 448;` (Hogger). The `*_template` table defines what a thing IS; the spawn table defines where copies exist.",
+      "panel": "database",
+      "cmd": "SELECT entry, name, faction, npcflag FROM creature_template WHERE entry = 448;"
+    },
+    {
+      "text": "Find Hogger's display id, then in the DBC panel open `CreatureDisplayInfo.dbc` and look that id up to see it point at `CreatureModelData.dbc`, which names the `Creature\\*.m2` file. That is one full SQL -> DBC -> client-file chain, walked by hand.",
+      "panel": "dbc"
+    },
+    {
+      "text": "Open the Scaffold panel and generate a core-aware creature template for a new custom NPC in your reserved high id range (e.g. entry `100050`). Notice it emits the right column shape for your selected core (AC `creature_template_model` vs TC inline `modelid1`).",
+      "panel": "scaffold"
+    },
+    {
+      "text": "Open the Scripts panel and skim the Eluna + SQL snippets. This is where `lua_scripts/` hooks (e.g. `RegisterCreatureGossipEvent`) and maintenance SQL live; Eluna applies with `.reload eluna`, not a restart.",
+      "panel": "scripts"
+    },
+    {
+      "text": "Open the console panel and run `.gps` then `.lookup creature Hogger`. `.gps` is THE tool for spawn coords; `.lookup` finds ids without SQL. Remember the AC-vs-TC trap: `.account set gmlevel <user> 3 -1` needs the trailing realm id `-1`.",
+      "panel": "console",
+      "cmd": ".lookup creature Hogger"
+    },
+    {
+      "text": "Back in the console, exercise the deploy map's hot-reload path: `.reload creature_template`. SQL world tables reload live; DBC / `worldserver.conf` / C++ changes still need a full worldserver restart.",
+      "panel": "console",
+      "cmd": ".reload creature_template",
+      "verify": "You've opened Assets, Database, DBC, Scaffold, Scripts, and Console once each, traced the Hogger (448) SQL -> CreatureDisplayInfo.dbc -> CreatureModelData.dbc -> .m2 chain, and can now name which panel owns each step of the deploy map (SQL -> DB + .reload; DBC -> both client MPQ and server data/dbc + restart; Lua -> .reload eluna)."
+    }
+  ]
+}

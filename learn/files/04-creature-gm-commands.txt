@@ -1,0 +1,63 @@
+==================================================================
+ GM COMMAND CHEAT SHEET - creatures / NPCs (AzerothCore & TrinityCore)
+ Type these in the worldserver console or in-game chat as a GM.
+==================================================================
+
+-- SPAWNING ---------------------------------------------------------
+.npc add <entry>            spawn AND save at your feet (survives restart)
+.npc add temp <entry>       spawn WITHOUT saving (gone on restart)
+.npc delete                 delete the selected spawn
+.npc delete <guid>          delete a specific spawn by guid
+
+-- INSPECTING (your #1 debug tools) --------------------------------
+.npc info                   dump selected NPC: guid, entry, displayid,
+                            faction, level, flags, position - USE THIS
+                            when something looks wrong
+.lookup creature <name>     find a creature entry by name
+.go creature <guid>         teleport to a spawned creature
+.target / select            click the NPC to select it first
+
+-- LIVE TUNING (no DB edit needed for a quick test) -----------------
+.npc set model <displayid>  live-swap the model/skin to preview
+.npc set level <level>      change level on the fly
+.npc set faction <id>       change reaction (14 hostile, 35 friendly)
+.npc set flag <npcflag>     set interaction bits (1 gossip,128 vendor..)
+.npc set movetype <0/1/2>   idle / random roam / waypoints
+.npc set phase <n>          move it to a phase (lesson 13)
+.npc set scale <f>          quick size test
+.npc set spawntime <secs>   respawn delay
+
+-- POSITIONING / FOLLOW (great for screenshots) ---------------------
+.npc follow                 NPC follows you
+.npc unfollow               stop following
+.npc move                   move spawn to your current position
+.modify rotate              face it where you want
+
+-- WAYPOINTS (for MovementType 2 patrols) ---------------------------
+.wp add                     add a waypoint at your position
+.wp show on                 visualize the path
+.wp show off                hide it
+.wp load <pathid>           load a waypoint_data path onto the NPC
+
+-- RELOADING --------------------------------------------------------
+.reload creature_template          re-read template SQL (NO restart)
+.reload creature_template_model    re-read AC display links
+.respawn                           force nearby respawn to see edits
+   NOTE: .reload affects SQL ONLY. DBC files (CreatureDisplayInfo /
+   CreatureModelData) require a FULL worldserver RESTART.
+
+==================================================================
+ COMMON npcflag BITS (add together):
+   1 Gossip   2 QuestGiver   16 Trainer   128 Vendor
+   4096 Banker  8192 Petitioner  65536 Auctioneer
+   131072 StableMaster   1048576 GuildBanker
+   Example: vendor + quest = 128 + 2 = 130
+
+ COMMON faction ids (FactionTemplate.dbc):
+   14  hostile to everyone (good for bosses)
+   35  friendly to everyone (players CANNOT attack it)
+   7   neutral creature
+   1801/2003 example guard factions
+
+ rank: 0 normal  1 Elite  2 Rare Elite  3 Boss  4 Rare
+==================================================================

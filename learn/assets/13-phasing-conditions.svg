@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 340" font-family="Segoe UI, sans-serif">
+  <defs>
+    <marker id="pc" markerWidth="9" markerHeight="9" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#f43438"/></marker>
+    <style>
+      .b{fill:#1b1e26;stroke:#2b303c;stroke-width:1.5;}
+      .t{fill:#fff;font-weight:700;font-size:13px;} .s{fill:#9aa3b2;font-size:11px;}
+      .ar{stroke:#f43438;stroke-width:2;fill:none;} .hd{fill:#ffb454;font-size:11px;font-weight:700;}
+    </style>
+  </defs>
+  <rect width="780" height="340" fill="#0e0f13"/>
+  <text x="390" y="26" fill="#fff" font-size="14" font-weight="800" text-anchor="middle">Phasing &amp; Conditions: one place, many players, many states</text>
+
+  <!-- The world / same coords -->
+  <rect class="b" x="20" y="56" width="200" height="120" rx="10" stroke="#f43438"/>
+  <text class="hd" x="36" y="80">SAME COORDINATES</text>
+  <text class="s" x="36" y="102">two spawn sets:</text>
+  <text class="s" x="36" y="120" fill="#6bb3ff">burning village = phase 1</text>
+  <text class="s" x="36" y="138" fill="#4ec977">rebuilt village = phase 2</text>
+  <text class="s" x="36" y="160">phaseMask picks which</text>
+
+  <!-- player A -->
+  <rect class="b" x="290" y="50" width="200" height="58" rx="10"/>
+  <text class="hd" x="306" y="72">Player A  (phaseMask 1)</text>
+  <text class="s" x="306" y="92" fill="#6bb3ff">sees the village burning</text>
+
+  <!-- player B -->
+  <rect class="b" x="290" y="124" width="200" height="58" rx="10"/>
+  <text class="hd" x="306" y="146">Player B  (phaseMask 2)</text>
+  <text class="s" x="306" y="166" fill="#4ec977">sees it rebuilt - quest done</text>
+
+  <path class="ar" d="M222,96 C255,96 255,79 288,79" marker-end="url(#pc)"/>
+  <path class="ar" d="M222,136 C255,136 255,153 288,153" marker-end="url(#pc)"/>
+
+  <!-- conditions gate -->
+  <rect class="b" x="560" y="50" width="200" height="132" rx="10"/>
+  <text class="hd" x="576" y="72">conditions table</text>
+  <text class="s" x="576" y="94">a universal gate:</text>
+  <text class="s" x="576" y="112">SourceType  = what to gate</text>
+  <text class="s" x="576" y="130">ConditionType = the test</text>
+  <text class="s" x="576" y="148" fill="#6bb3ff">hide gossip until</text>
+  <text class="s" x="576" y="164" fill="#6bb3ff">quest is rewarded</text>
+
+  <path class="ar" d="M492,79 C525,79 525,110 558,110" marker-end="url(#pc)"/>
+  <path class="ar" d="M492,153 C525,153 525,130 558,130" marker-end="url(#pc)"/>
+
+  <!-- bitmask strip -->
+  <rect class="b" x="20" y="200" width="740" height="50" rx="10" fill="#14161c"/>
+  <text class="hd" x="36" y="222">phaseMask is a BITMASK:</text>
+  <text class="s" x="36" y="240" font-size="11.5">1 (phase 1) &#183; 2 (phase 2) &#183; 4 (phase 3) &#183; 8 &#183; 16 ...  -  a player sees an object only if their mask shares a bit.  mask 3 = 1+2 = both.</text>
+
+  <!-- pipeline strip -->
+  <rect class="b" x="20" y="266" width="740" height="56" rx="10" fill="#14161c"/>
+  <text class="hd" x="36" y="288">The living-story loop:</text>
+  <text class="s" x="36" y="306" font-size="11.5">accept quest &#8594; SmartAI/Eluna sets phase &#8594; see the event &#8594; turn in &#8594; SetPhaseMask to aftermath (persist on login) &#8594; conditions reveal next chapter</text>
+</svg>

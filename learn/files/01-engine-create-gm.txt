@@ -1,0 +1,42 @@
+============================================================================
+01-engine-create-gm.txt
+Create a GM (game-master) account and grant it admin power.
+Type these at the worldserver "AC>" console (NOT in-game, NOT in MySQL).
+
+Docker: first attach to the console:
+    docker attach azerothcore-wotlk-ac-worldserver-1
+    (detach later with Ctrl+P then Ctrl+Q  -- do NOT press Ctrl+C)
+Repack / source: the worldserver.exe window IS the console.
+============================================================================
+
+# 1. Create the account (this writes a SRP6-hashed password to acore_auth.account)
+account create modadmin yourStrongPassword
+
+# 2. Grant GM/admin level. Syntax: account set gmlevel <user> <level> <realmID>
+#    -1 = ALL realms.  Levels (AzerothCore default rbac mapping):
+#       0 = Player        1 = Moderator
+#       2 = Game Master   3 = Administrator (full power)
+account set gmlevel modadmin 3 -1
+
+# 3. (Optional) set account security/expansion if needed
+account set addon modadmin 2          # 2 = Wrath of the Lich King content unlocked
+
+# 4. Verify
+account onlinelist
+# ...or check the table directly in MySQL:
+#   SELECT a.id, a.username, aa.gmlevel, aa.RealmID
+#   FROM acore_auth.account a
+#   JOIN acore_auth.account_access aa ON aa.AccountID = a.id;
+
+============================================================================
+TrinityCore differences:
+  - Same 'account create' / 'account set gmlevel' commands.
+  - GM level is stored in the 'account_access' table just like AzerothCore.
+  - TrinityCore's top level is also 3 (Administrator); ranks are configurable.
+============================================================================
+
+Once logged in to the game with this account, confirm power in-game:
+  .gm on            enable GM mode (god, see invisible, etc.)
+  .gmlist           list online GMs
+  .account          show your account info
+============================================================================

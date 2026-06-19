@@ -1,0 +1,14 @@
+{
+  "lesson": "16-modules",
+  "title": "Install mod-transmog (AzerothCore)",
+  "intro": "AzerothCore's module system lets you bolt on huge features by dropping a `modules/mod-*` folder and rebuilding. Every module is the same four steps — **clone → rebuild → SQL → conf** — and because the C++ compiles into the worldserver, adding one always means a rebuild (no hot-reload). You'll install transmog end-to-end.",
+  "steps": [
+    { "text": "Confirm **Core** is **AzerothCore** (top-right). This is an AzerothCore superpower — TrinityCore has no `modules/` folder; the equivalent is hand-written compiled C++.", "panel": "dashboard" },
+    { "text": "**Clone** the module into the build tree. The folder name must start with `mod-`.", "panel": "tools", "cmd": "git clone https://github.com/azerothcore/mod-transmog.git azerothcore-wotlk/modules/mod-transmog" },
+    { "text": "**Rebuild** so CMake discovers the new folder and compiles it into the worldserver. Source: re-run `cmake ../ -DCMAKE_INSTALL_PREFIX=$HOME/azeroth-server/ -DSCRIPTS=static -DMODULES=static` then `make -j$(nproc) && make install`. Docker: `docker compose up -d --build` (the `--build` flag re-runs CMake AND rebuilds the image).", "panel": "build" },
+    { "text": "**Config**: copy the dist file and review its keys — set `Transmogrification.Enable = 1`, and optionally `RequireToken`/`AllowMixedArmorTypes`.", "panel": "tools", "cmd": "cp $HOME/azeroth-server/etc/modules/transmog.conf.dist $HOME/azeroth-server/etc/modules/transmog.conf" },
+    { "text": "Boot the worldserver and confirm the **SQL** auto-applied: in **Database** → **Raw SQL** run `SELECT * FROM acore_world.updates WHERE name LIKE '%transmog%';` (rows present = applied) and check the transmog NPC exists: `SELECT entry, name FROM creature_template WHERE entry = 190010;`.", "panel": "database" },
+    { "text": "Watch the **Console** on boot for the load line confirming the module compiled in.", "panel": "console", "cmd": ".server info" },
+    { "text": "Visit the transmog NPC in-game (it spawns in capital cities, or summon it).", "panel": "in-game", "cmd": ".npc add 190010", "verify": "Talk to it → Transmogrify → put a plain weapon in the slot, pick a fancy appearance you own, Apply — the weapon's stats are unchanged but its model is now the fancy one." }
+  ]
+}

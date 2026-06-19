@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 330" font-family="Segoe UI, sans-serif">
+  <defs>
+    <marker id="a2" markerWidth="9" markerHeight="9" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#f43438"/></marker>
+    <style>
+      .b{fill:#1b1e26;stroke:#2b303c;stroke-width:1.5;}
+      .t{fill:#fff;font-weight:700;font-size:13px;} .s{fill:#9aa3b2;font-size:11px;}
+      .ar{stroke:#f43438;stroke-width:2;fill:none;} .hd{fill:#ffb454;font-size:11px;font-weight:700;}
+    </style>
+  </defs>
+  <rect width="820" height="330" fill="#0e0f13"/>
+  <text x="410" y="24" fill="#fff" font-size="14" font-weight="800" text-anchor="middle">Mount / Pet / Sound — the reuse chain</text>
+
+  <!-- MOUNT ROW -->
+  <text class="hd" x="20" y="58">MOUNT</text>
+  <rect class="b" x="20" y="66" width="150" height="56" rx="10"/>
+  <text class="t" x="34" y="90">item_template</text>
+  <text class="s" x="34" y="110">Reins of the …</text>
+
+  <rect class="b" x="240" y="66" width="180" height="56" rx="10" stroke="#f43438"/>
+  <text class="t" x="254" y="90">Spell.dbc</text>
+  <text class="s" x="254" y="110">SummonMount + speed aura</text>
+
+  <rect class="b" x="500" y="66" width="180" height="56" rx="10"/>
+  <text class="t" x="514" y="90">CreatureDisplayInfo</text>
+  <text class="s" x="514" y="110">the mount model</text>
+
+  <path class="ar" d="M172,94 L238,94" marker-end="url(#a2)"/>
+  <text class="hd" x="178" y="86">spellid_1</text>
+  <path class="ar" d="M422,94 L498,94" marker-end="url(#a2)"/>
+  <text class="hd" x="428" y="86">DisplayID</text>
+
+  <!-- PET ROW -->
+  <text class="hd" x="20" y="156">PET</text>
+  <rect class="b" x="20" y="164" width="150" height="56" rx="10"/>
+  <text class="t" x="34" y="188">item_template</text>
+  <text class="s" x="34" y="208">a vanity item</text>
+
+  <rect class="b" x="240" y="164" width="180" height="56" rx="10" stroke="#f43438"/>
+  <text class="t" x="254" y="188">Spell.dbc</text>
+  <text class="s" x="254" y="208">SummonCritter (effect 42)</text>
+
+  <rect class="b" x="500" y="164" width="180" height="56" rx="10"/>
+  <text class="t" x="514" y="188">creature_template</text>
+  <text class="s" x="514" y="208">tiny critter (npcflag 0)</text>
+
+  <path class="ar" d="M172,192 L238,192" marker-end="url(#a2)"/>
+  <text class="hd" x="178" y="184">spellid_1</text>
+  <path class="ar" d="M422,192 L498,192" marker-end="url(#a2)"/>
+  <text class="hd" x="428" y="184">summon entry</text>
+
+  <!-- SOUND ROW -->
+  <text class="hd" x="20" y="254">SOUND</text>
+  <rect class="b" x="20" y="262" width="200" height="56" rx="10"/>
+  <text class="t" x="34" y="286">.ogg / .mp3 file</text>
+  <text class="s" x="34" y="306">Sound\Custom\ (in MPQ)</text>
+
+  <rect class="b" x="290" y="262" width="180" height="56" rx="10" stroke="#f43438"/>
+  <text class="t" x="304" y="286">SoundEntries.dbc</text>
+  <text class="s" x="304" y="306">row = a SoundEntry ID</text>
+
+  <rect class="b" x="540" y="262" width="260" height="56" rx="10"/>
+  <text class="t" x="554" y="286">referenced by</text>
+  <text class="s" x="554" y="306">creature_text · ZoneMusic · Eluna · spells</text>
+
+  <path class="ar" d="M222,290 L288,290" marker-end="url(#a2)"/>
+  <text class="hd" x="226" y="282">File[0]</text>
+  <path class="ar" d="M472,290 L538,290" marker-end="url(#a2)"/>
+  <text class="hd" x="478" y="282">by ID</text>
+</svg>

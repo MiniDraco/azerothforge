@@ -1,0 +1,61 @@
+-- ==================================================================
+--  REFERENCE — CharSections.dbc row layout (3.3.5a / build 12340)
+--
+--  CharSections.dbc is a CLIENT DBC, not a SQL table. You edit it in a
+--  DBC editor (WDBX / DBCUtil), not MySQL. This file documents the
+--  exact column order and the BaseSection / flag values so you can fill
+--  rows correctly, plus a worked set of rows for a re-themed race.
+--
+--  COLUMN ORDER (12340):
+--    0  ID                 unique row id (just keep it unique & ascending)
+--    1  RaceID             ChrRaces.dbc id   (e.g. 1 = Human / your slot)
+--    2  SexID              0 = male, 1 = female
+--    3  BaseSection        WHICH customization category (see table below)
+--    4  TextureName_1      .blp path, body/upper  (e.g. Character\Human\Male\HumanMaleSkin00_00.blp)
+--    5  TextureName_2      .blp path, lower (legs/feet) — often the pelvis/leg sheet
+--    6  TextureName_3      .blp path, extra (scalp/underwear) — may be blank
+--    7  Flags              bitmask, see below
+--    8  VariationIndex     the swatch number WITHIN the category (face #, hair style #, skin tone #)
+--    9  ColorIndex         the color sub-option (hair color, skin shade)
+--
+--  BaseSection values (column 3):
+--    0  Skin            (body skin tone)                VariationIndex = skin tone, ColorIndex usually 0
+--    1  Face            (face overlay on skin)          VariationIndex = face #, ColorIndex = skin tone it pairs with
+--    2  Facial Hair     (beard/markings)                VariationIndex = style #, ColorIndex = hair color
+--    3  Hair            (scalp hair)                    VariationIndex = style #, ColorIndex = hair color
+--    4  Underwear       (the create-screen undies)      one row per skin tone is enough
+--
+--  Flags (column 7) bitmask — combine with OR:
+--    0x01  Character creation screen (option is OFFERED in the creator)  <-- you almost always want this
+--    0x02  Barber shop selectable
+--    0x04  Death Knight only (npc/dk variants)
+--  A normal selectable option = 0x01 (often 1). DK-restricted = 0x05.
+--
+--  HOW THE CREATOR COUNTS OPTIONS:
+--    The number of FACE swatches a player can scroll = number of
+--    BaseSection=1 rows for that RaceID+SexID with the same skin ColorIndex.
+--    The number of SKIN tones = number of BaseSection=0 rows.
+--    Hair styles = distinct VariationIndex among BaseSection=3 rows;
+--    hair colors = distinct ColorIndex. MISMATCHED counts between male and
+--    female, or between Face and Skin color indices, cause "blank face"
+--    or a customizer that refuses to scroll. Keep them consistent.
+-- ==================================================================
+
+--  ---- Worked example (pseudo-rows you transcribe into the DBC editor) ----
+--  Re-theming race 1 (Human slot). Give it 3 skin tones, 2 faces per tone,
+--  2 hair styles x 2 hair colors, for BOTH sexes. Add Death Knight nothing.
+--
+--  These are NOT runnable SQL — they show exactly what each DBC row holds.
+--
+--  ID  Race Sex BaseSec  Tex1                                          Flags Var Color
+--  9001  1   0   0   Character\Human\Male\HumanMaleSkin00_00.blp        1    0   0   -- skin tone 0
+--  9002  1   0   0   Character\Human\Male\HumanMaleSkin00_01.blp        1    1   0   -- skin tone 1
+--  9003  1   0   0   Character\Human\Male\HumanMaleSkin00_02.blp        1    2   0   -- skin tone 2
+--  9010  1   0   1   Character\Human\Male\HumanMaleFaceLower00_00.blp   1    0   0   -- face 0 / tone 0
+--  9011  1   0   1   Character\Human\Male\HumanMaleFaceLower01_00.blp   1    1   0   -- face 1 / tone 0
+--  9020  1   0   3   Character\Human\Male\Hair00_00.blp                 1    0   0   -- hair style 0 / color 0
+--  9021  1   0   3   Character\Human\Male\Hair00_01.blp                 1    0   1   -- hair style 0 / color 1
+--  9022  1   0   3   Character\Human\Male\Hair01_00.blp                 1    1   0   -- hair style 1 / color 0
+--  -- ...repeat the whole block with Sex = 1 for female (REQUIRED — a race
+--  --    with no female rows shows a broken/empty female creator).
+-- ==================================================================

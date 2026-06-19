@@ -1,0 +1,30 @@
+// ===========================================================================
+// 01-engine-realmlist.wtf
+// CLIENT-side file that tells Wow.exe which auth server to talk to.
+// Goes in your 3.3.5a client at:  <WoW>\Data\enUS\realmlist.wtf
+//   (locale folder may be enGB, deDE, etc. -- use the one your client has)
+//
+// IMPORTANT: use a COPY of your client for dev so you don't disturb your
+// main install. This file is per-install.
+// ===========================================================================
+
+// Local dev (client and server on the same PC):
+set realmlist 127.0.0.1
+
+// LAN dev (server on another PC): use that PC's LAN IP instead, e.g.:
+// set realmlist 192.168.1.50
+
+// Public server: use the domain/IP, e.g.:
+// set realmlist play.myrealm.net
+
+// Optional: pre-fill a patch list URL (most repacks leave this default).
+// set patchlist 127.0.0.1
+
+// ---------------------------------------------------------------------------
+// Gotchas:
+//   * 3.3.5a build MUST be 12340. Other builds will be rejected (gamebuild).
+//   * If login works but "world server is down" appears, the realmlist DB row
+//     'address' is wrong -- fix it with 01-engine-realmlist.sql.
+//   * Some clients ALSO read Config.wtf -- if realmlist.wtf is ignored, set
+//     `SET realmList "127.0.0.1"` in Config.wtf and delete the cache (Cache/).
+// ---------------------------------------------------------------------------

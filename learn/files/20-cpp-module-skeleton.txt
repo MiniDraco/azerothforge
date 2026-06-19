@@ -1,0 +1,136 @@
+================================================================================
+ mod-cheeky — a COMPLETE AzerothCore module skeleton (every file, in order)
+================================================================================
+This is the full set of files for a minimal-but-real module that compiles a
+ScriptedAI boss into worldserver. Create the tree exactly as shown under
+azerothcore-wotlk/modules/. Filenames and the AddSC_* / ScriptLoader names are
+load-bearing — the build glue finds your code by these names.
+
+Final tree:
+  modules/mod-cheeky/
+  ├── CMakeLists.txt
+  ├── conf/
+  │   └── mod_cheeky.conf.dist
+  ├── data/
+  │   └── sql/
+  │       └── db-world/
+  │           └── base/
+  │               └── 2026_06_06_00_mod_cheeky.sql
+  └── src/
+      ├── mod_cheeky.cpp          (the ScriptLoader entry the core calls)
+      ├── cheeky_boss.cpp         (your ScriptedAI)
+      └── cheeky_player.cpp       (your PlayerScript)
+
+NOTE (TrinityCore): TC has no modules/ plug-in system. Put cheeky_boss.cpp and
+cheeky_player.cpp directly under src/server/scripts/Custom/, add their AddSC_*()
+calls to src/server/scripts/Custom/custom_script_loader.cpp, and skip every
+module-only file below (CMakeLists.txt, mod_cheeky.cpp, the .conf, the module
+SQL auto-loader). The .cpp bodies themselves are identical across both cores.
+
+--------------------------------------------------------------------------------
+ FILE 1 — modules/mod-cheeky/CMakeLists.txt
+--------------------------------------------------------------------------------
+# The AzerothCore module CMake convention: just collect our .cpp files.
+# AC's top-level CMake auto-discovers any modules/*/CMakeLists.txt — there is
+# nothing to register globally. Re-running cmake is what picks up NEW files.
+
+CollectSourceFiles(
+  ${CMAKE_CURRENT_SOURCE_DIR}/src
+  PRIVATE_SOURCES
+  # Exclude nothing
+)
+
+if (WIN32)
+  if (MSVC)
+    GroupSources(${CMAKE_CURRENT_SOURCE_DIR})
+  endif()
+endif()
+
+add_library(mod-cheeky STATIC ${PRIVATE_SOURCES})
+
+target_include_directories(mod-cheeky
+  PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/src
+  PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
+
+target_link_libraries(mod-cheeky PRIVATE acore-core-interface)
+
+add_dependencies(mod-cheeky game)
+
+--------------------------------------------------------------------------------
+ FILE 2 — modules/mod-cheeky/src/mod_cheeky.cpp  (the ScriptLoader)
+--------------------------------------------------------------------------------
+// The core calls Addmod_cheekyScripts() automatically. The function name MUST be
+// Add<foldername-without-mod->Scripts — AC derives it from the module dir name.
+// Inside, call every AddSC_* loader from your other .cpp files.
+
+void Addcheeky_bossScripts();     // forward-declared; defined in cheeky_boss.cpp
+void Addcheeky_playerScripts();   // defined in cheeky_player.cpp
+
+void Addmod_cheekyScripts()
+{
+    Addcheeky_bossScripts();
+    Addcheeky_playerScripts();
+}
+
+--------------------------------------------------------------------------------
+ FILE 3 — modules/mod-cheeky/src/cheeky_boss.cpp
+--------------------------------------------------------------------------------
+// (full body: see 20-cpp-boss.cpp). The only required wiring is that the bottom
+// AddSC_* function is reachable from mod_cheeky.cpp. Rename the loader to match:
+//
+//   void Addcheeky_bossScripts() { RegisterCreatureAI(npc_cheeky_wolf); }
+
+--------------------------------------------------------------------------------
+ FILE 4 — modules/mod-cheeky/src/cheeky_player.cpp
+--------------------------------------------------------------------------------
+//   void Addcheeky_playerScripts() { new cheeky_player(); }
+
+--------------------------------------------------------------------------------
+ FILE 5 — modules/mod-cheeky/conf/mod_cheeky.conf.dist
+--------------------------------------------------------------------------------
+[worldserver]
+
+# Master on/off switch your WorldScript reads in OnConfigLoad().
+Cheeky.Enable = 1
+
+# Honor-token item granted on PvP kill (see cheeky_player.cpp).
+Cheeky.HonorToken.Entry = 900200
+Cheeky.HonorToken.Count = 1
+
+# AC copies *.conf.dist to env/dist/etc/ on build. Players override by copying
+# to mod_cheeky.conf (no .dist) and editing. NEVER edit the .dist live; it is
+# overwritten on every rebuild.
+
+--------------------------------------------------------------------------------
+ FILE 6 — .../data/sql/db-world/base/2026_06_06_00_mod_cheeky.sql
+--------------------------------------------------------------------------------
+-- AC auto-applies module SQL on worldserver startup IF Updates.EnableDatabases
+-- includes the world DB and Updates.AutoSetup = 1 in worldserver.conf.
+-- The base/ folder = applied to a FRESH install; updates/ = applied to existing.
+-- Place idempotent statements here.
+
+UPDATE `creature_template` SET `ScriptName` = 'npc_cheeky_wolf' WHERE `entry` = 900100;
+
+================================================================================
+ BUILD (AzerothCore, Linux source build)
+================================================================================
+  cd ~/azerothcore-wotlk/build
+  cmake ../ -DCMAKE_INSTALL_PREFIX=$HOME/azeroth-server   # re-run to see new .cpp
+  make -j$(nproc)
+  make install
+  # restart worldserver; on boot it auto-applies the module SQL + copies the .conf.dist
+
+ BUILD (AzerothCore, Docker)
+  ./acore.sh docker build     # or: docker compose up -d --build
+
+ BUILD (Windows / Visual Studio)
+  Re-run CMake (CMake GUI: Configure + Generate), open AzerothCore.sln,
+  Build Solution (Release|x64), then run the freshly built worldserver.exe.
+
+================================================================================
+ VERIFY IT LOADED
+================================================================================
+  worldserver console should print, near startup:
+    "Loading C++ scripts" ... and NO "ScriptName 'npc_cheeky_wolf' ... not found"
+  In-game (GM):
+    .go creature  -or-  spawn entry 900100, then pull it; you should hear SAY_AGGRO

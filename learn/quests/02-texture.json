@@ -1,0 +1,14 @@
+{
+  "lesson": "02-texture",
+  "title": "Reskin a murloc and ship it as a patch",
+  "intro": "Recolor a creature skin green → blue, convert it to **BLP2**, pack it into `patch-Z.MPQ`, and see every murloc turn blue in-game. This is the full **find → paint → convert → pack → deploy** loop, 100% client-side.",
+  "steps": [
+    { "text": "In **Tools**, launch **wow.export**, open the **Textures** tab, search `murloc`, select a skin and copy its exact internal path: `Creature\\Murloc\\MurlocSkinGreen.blp`. Export it to **PNG**.", "panel": "tools" },
+    { "text": "Recolor the PNG (in your image editor: Select All → Hue −120° turns green to blue). Keep it **256×256** (power of two). Save it into the ModKit mirroring the WoW path exactly: `20-source/textures/Creature/Murloc/MurlocSkinGreen.png`.", "panel": "assets" },
+    { "text": "Open the **Textures** panel, load your repainted PNG, and convert **PNG→BLP** with format **DXT1** and **mipmaps on** (world art shimmers without mips). Confirm the preview looks right — not a purple checkerboard.", "panel": "textures" },
+    { "text": "Open the **Build** panel. It converts every PNG under `20-source/textures/` to BLP and packs them into a v1 `patch-MOD.MPQ` (name it with a high letter like `patch-Z` so it loads last and wins).", "panel": "build" },
+    { "text": "Run the build. Watch the **Console**/build log show the PNG→BLP conversions and the MPQ write with a valid `(listfile)`.", "panel": "build" },
+    { "text": "Drop the produced `patch-Z.MPQ` into `World of Warcraft\\Data\\` (the Build panel can push it via the launcher), then fully **relaunch the client** — MPQs load only at startup.", "panel": "in-game" },
+    { "text": "In-game, find any green murloc.", "panel": "in-game", "verify": "Every murloc in the world is now blue — they all share that texture, so this is a global reskin. A purple checkerboard means a wrong path or non-power-of-two size." }
+  ]
+}

@@ -1,0 +1,74 @@
+============================================================================
+29-currencies-extendedcost.txt
+How to add an ItemExtendedCost.dbc row so a vendor charges your token item
+(WoW 3.3.5a / 12340 client). Plain-text walkthrough + column reference.
+============================================================================
+
+WHAT IT IS
+----------
+npc_vendor.ExtendedCost is a foreign key into ItemExtendedCost.dbc. Each DBC
+row describes a NON-GOLD price: a mix of items, honor, arena points, and an
+optional required arena rating / PvP rank. This is exactly how Blizzard's
+emblem/badge/honor vendors work. To charge "50 Cheeky Coins" you add ONE row.
+
+ItemExtendedCost.dbc COLUMN LAYOUT (3.3.5a, build 12340)
+-------------------------------------------------------
+Col  Field                  Meaning
+0    ID                     the row id you reference in npc_vendor.ExtendedCost
+1    HonorPoints            honor cost (0 if none)
+2    ArenaPoints            arena point cost (0 if none)
+3    ArenaBracket           0 none / 1 = 2v2 / 2 = 3v3 / 3 = 5v5 rating gate
+4    RequiredArenaSlot      legacy, usually 0
+5    RequiredItem[0]        item entry charged in slot 0  <-- your token, 91000
+6    RequiredItem[1]        item entry, slot 1
+7    RequiredItem[2]        slot 2
+8    RequiredItem[3]        slot 3
+9    RequiredItem[4]        slot 4   (up to 5 different items per price)
+10   RequiredItemCount[0]   how many of slot-0 item    <-- e.g. 50
+11   RequiredItemCount[1]   count for slot 1
+12   RequiredItemCount[2]   count for slot 2
+13   RequiredItemCount[3]   count for slot 3
+14   RequiredItemCount[4]   count for slot 4
+15   RequiredPersonalArenaRating  min personal rating to buy (0 = none)
+16   ItemPurchaseGroup      reserved / 0
+
+EXAMPLE ROW: "costs 50 Cheeky Coins (item 91000), nothing else"
+---------------------------------------------------------------
+ID                          = 5000        (pick a free id; existing rows end ~2999)
+HonorPoints                 = 0
+ArenaPoints                 = 0
+ArenaBracket                = 0
+RequiredArenaSlot           = 0
+RequiredItem[0]             = 91000
+RequiredItem[1..4]          = 0
+RequiredItemCount[0]        = 50
+RequiredItemCount[1..4]     = 0
+RequiredPersonalArenaRating = 0
+ItemPurchaseGroup           = 0
+
+EXAMPLE ROW: "30 Cheeky Coins + 1500 honor" (hybrid price)
+----------------------------------------------------------
+ID=5001  HonorPoints=1500  RequiredItem[0]=91000  RequiredItemCount[0]=30
+
+HOW TO EDIT THE DBC
+-------------------
+1. Extract DBFilesClient\ItemExtendedCost.dbc from your client MPQ (use the
+   MPQ tools / CASCExplorer / your _HD-Tools extractor).
+2. Open it in WDBX Editor (or DBC2CSV -> edit CSV -> CSV2DBC).
+3. Append your new row(s) with the values above. SAVE.
+4. Repackage into a patch MPQ (e.g. patch-W.MPQ) in the client's Data folder
+   so EVERY player has the same DBC. (See lesson 02-texture / 18-packaging.)
+5. Put the SAME edited DBC on the SERVER at:
+      AzerothCore:  <build>/data/dbc/ItemExtendedCost.dbc
+      TrinityCore:  <datadir>/dbc/ItemExtendedCost.dbc
+   The server reads dbc/ on startup. Restart worldserver.
+
+CRITICAL: client DBC and server DBC must MATCH. If only one side has row 5000,
+the vendor either shows the wrong price or the purchase silently fails.
+
+VERIFY
+------
+After restart, open the vendor: the item should show its price as a stack of
+your token icon with "50". Buying it consumes 50 tokens. If it shows gold or
+errors, the ExtendedCost id on the npc_vendor row doesn't match the DBC row.
+============================================================================

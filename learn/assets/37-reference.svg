@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="640" viewBox="0 0 1100 640" font-family="Segoe UI, Arial, sans-serif">
+  <rect width="1100" height="640" fill="#0e0f13"/>
+  <text x="550" y="40" fill="#ffb454" font-size="26" font-weight="bold" text-anchor="middle">The Master Map — how a mod flows from a DB id to pixels on screen</text>
+  <text x="550" y="66" fill="#e6e6e6" font-size="14" text-anchor="middle">Every chain starts with a numeric id in a SQL table and ends in a client file (.m2 / .blp / .wmo). DBC is the bridge.</text>
+
+  <!-- column headers -->
+  <text x="150" y="110" fill="#ffb454" font-size="16" font-weight="bold" text-anchor="middle">1. SQL TABLE</text>
+  <text x="420" y="110" fill="#ffb454" font-size="16" font-weight="bold" text-anchor="middle">2. DBC (the bridge)</text>
+  <text x="700" y="110" fill="#ffb454" font-size="16" font-weight="bold" text-anchor="middle">3. MODEL DATA</text>
+  <text x="960" y="110" fill="#ffb454" font-size="16" font-weight="bold" text-anchor="middle">4. CLIENT FILE</text>
+
+  <!-- arrow marker -->
+  <defs>
+    <marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#f43438"/>
+    </marker>
+  </defs>
+
+  <!-- Creature row -->
+  <rect x="30" y="130" width="240" height="58" rx="6" fill="#1b1e26" stroke="#2a2f3a"/>
+  <text x="150" y="155" fill="#e6e6e6" font-size="13" text-anchor="middle">creature_template</text>
+  <text x="150" y="174" fill="#8a93a3" font-size="11" text-anchor="middle">.modelid / creature_template_model</text>
+  <line x1="270" y1="159" x2="300" y2="159" stroke="#f43438" stroke-width="2" marker-end="url(#a)"/>
+  <rect x="300" y="130" width="240" height="58" rx="6" fill="#1b1e26" stroke="#2a2f3a"/>
+  <text x="420" y="155" fill="#e6e6e6" font-size="13" text-anchor="middle">CreatureDisplayInfo.dbc</text>
+  <text x="420" y="174" fill="#8a93a3" font-size="11" text-anchor="middle">+ skin/texture variation</text>
+  <line x1="540" y1="159" x2="570" y2="159" stroke="#f43438" stroke-width="2" marker-end="url(#a)"/>
+  <rect x="570" y="130" width="240" height="58" rx="6" fill="#1b1e26" stroke="#2a2f3a"/>
+  <text x="690" y="162" fill="#e6e6e6" font-size="13" text-anchor="middle">CreatureModelData.dbc</text>
+  <line x1="810" y1="159" x2="840" y2="159" stroke="#f43438" stroke-width="2" marker-end="url(#a)"/>
+  <rect x="840" y="130" width="230" height="58" rx="6" fill="#1b1e26" stroke="#2a2f3a"/>
+  <text x="955" y="162" fill="#e6e6e6" font-size="13" text-anchor="middle">Creature\X.m2 (+ .blp)</text>
+
+  <!-- Item row -->
+  <rect x="30" y="206" width="240" height="58" rx="6" fill="#1b1e26" stroke="#2a2f3a"/>
+  <text x="150" y="231" fill="#e6e6e6" font-size="13" text-anchor="middle">item_template</text>
+  <text x="150" y="250" fill="#8a93a3" font-size="11" text-anchor="middle">.displayid</text>
+  <line x1="270" y1="235" x2="300" y2="235" stroke="#f43438" stroke-width="2" marker-end="url(#a)"/>
+  <rect x="300" y="206" width="240" height="58" rx="6" fill="#1b1e26" stroke="#2a2f3a"/>
+  <text x="420" y="231" fill="#e6e6e6" font-size="13" text-anchor="middle">ItemDisplayInfo.dbc</text>
+  <text x="420" y="250" fill="#8a93a3" font-size="11" text-anchor="middle">model + icon name</text>
+  <line x1="540" y1="235" x2="570" y2="235" stroke="#f43438" stroke-width="2" marker-end="url(#a)"/>
+  <rect x="570" y="206" width="240" height="58" rx="6" fill="#1b1e26" stroke="#2a2f3a"/>
+  <text x="690" y="238" fill="#e6e6e6" font-size="13" text-anchor="middle">Item .m2 + ICONS\*.blp</text>
+  <line x1="810" y1="235" x2="840" y2="235" stroke="#f43438" stroke-width="2" marker-end="url(#a)"/>
+  <rect x="840" y="206" width="230" height="58" rx="6" fill="#1b1e26" stroke="#2a2f3a"/>
+  <text x="955" y="238" fill="#e6e6e6" font-size="13" text-anchor="middle">3D item + paperdoll icon</text>
+
+  <!-- GameObject row -->
+  <rect x="30" y="282" width="240" height="58" rx="6" fill="#1b1e26" stroke="#2a2f3a"/>
+  <text x="150" y="307" fill="#e6e6e6" font-size="13" text-anchor="middle">gameobject_template</text>
+  <text x="150" y="326" fill="#8a93a3" font-size="11" text-anchor="middle">.displayId</text>
+  <line x1="270" y1="311" x2="300" y2="311" stroke="#f43438" stroke-width="2" marker-end="url(#a)"/>
+  <rect x="300" y="282" width="240" height="58" rx="6" fill="#1b1e26" stroke="#2a2f3a"/>
+  <text x="420" y="314" fill="#e6e6e6" font-size="13" text-anchor="middle">GameObjectDisplayInfo.dbc</text>
+  <line x1="540" y1="311" x2="570" y2="311" stroke="#f43438" stroke-width="2" marker-end="url(#a)"/>
+  <rect x="570" y="282" width="240" height="58" rx="6" fill="#1b1e26" stroke="#2a2f3a"/>
+  <text x="690" y="314" fill="#e6e6e6" font-size="13" text-anchor="middle">filename path</text>
+  <line x1="810" y1="311" x2="840" y2="311" stroke="#f43438" stroke-width="2" marker-end="url(#a)"/>
+  <rect x="840" y="282" width="230" height="58" rx="6" fill="#1b1e26" stroke="#2a2f3a"/>
+  <text x="955" y="314" fill="#e6e6e6" font-size="13" text-anchor="middle">.m2 / .wmo (building)</text>
+
+  <!-- Spell row -->
+  <rect x="30" y="358" width="240" height="58" rx="6" fill="#1b1e26" stroke="#2a2f3a"/>
+  <text x="150" y="383" fill="#e6e6e6" font-size="13" text-anchor="middle">Spell.dbc</text>
+  <text x="150" y="402" fill="#8a93a3" font-size="11" text-anchor="middle">SpellVisualID / SpellIconID</text>
+  <line x1="270" y1="387" x2="300" y2="387" stroke="#f43438" stroke-width="2" marker-end="url(#a)"/>
+  <rect x="300" y="358" width="240" height="58" rx="6" fill="#1b1e26" stroke="#2a2f3a"/>
+  <text x="420" y="383" fill="#e6e6e6" font-size="13" text-anchor="middle">SpellVisual / SpellVisualKit</text>
+  <text x="420" y="402" fill="#8a93a3" font-size="11" text-anchor="middle">SpellIcon.dbc</text>
+  <line x1="540" y1="387" x2="570" y2="387" stroke="#f43438" stroke-width="2" marker-end="url(#a)"/>
+  <rect x="570" y="358" width="240" height="58" rx="6" fill="#1b1e26" stroke="#2a2f3a"/>
+  <text x="690" y="390" fill="#e6e6e6" font-size="13" text-anchor="middle">SpellVisualEffectName</text>
+  <line x1="810" y1="387" x2="840" y2="387" stroke="#f43438" stroke-width="2" marker-end="url(#a)"/>
+  <rect x="840" y="358" width="230" height="58" rx="6" fill="#1b1e26" stroke="#2a2f3a"/>
+  <text x="955" y="390" fill="#e6e6e6" font-size="13" text-anchor="middle">Spells\X.m2 + icon.blp</text>
+
+  <!-- golden rule banner -->
+  <rect x="30" y="450" width="1040" height="64" rx="8" fill="#1b1e26" stroke="#f43438" stroke-width="2"/>
+  <text x="550" y="478" fill="#ffb454" font-size="16" font-weight="bold" text-anchor="middle">GOLDEN RULE</text>
+  <text x="550" y="502" fill="#e6e6e6" font-size="14" text-anchor="middle">Custom DBC rows must live in BOTH the client patch-MOD.MPQ AND the server data/dbc/ — or the id desyncs and you get the cube of doom.</text>
+
+  <!-- deploy footer -->
+  <text x="60" y="552" fill="#ffb454" font-size="14" font-weight="bold">Deploy targets:</text>
+  <text x="60" y="576" fill="#e6e6e6" font-size="13">patch-MOD.MPQ  →  client Data\        sql  →  world DB + .reload        lua  →  lua_scripts\ + .reload eluna        dbc  →  core data\dbc\ + restart</text>
+  <text x="60" y="608" fill="#8a93a3" font-size="12">SQL ids (left) are server-side truth. DBC (middle) is shared truth. Client files (right) are pixels. Break any link → invisible model or disconnect.</text>
+</svg>

@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 420" font-family="Segoe UI, sans-serif">
+  <defs>
+    <marker id="ar" markerWidth="9" markerHeight="9" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#f43438"/></marker>
+    <style>
+      .t{fill:#ffb454;font-size:12.5px;font-weight:700;}
+      .s{fill:#e6e6e6;font-size:10.5px;}
+      .m{fill:#9aa3b2;font-size:10px;}
+    </style>
+  </defs>
+  <rect width="820" height="420" fill="#0e0f13"/>
+  <text x="410" y="26" fill="#ffb454" font-size="14" font-weight="800" text-anchor="middle">The Risk Ladder &amp; Operating Posture of a Private Realm</text>
+  <text x="410" y="44" fill="#9aa3b2" font-size="10.5" text-anchor="middle">information, not legal advice — consult a lawyer in your country</text>
+
+  <!-- LEFT: IP reality -->
+  <rect x="16" y="64" width="232" height="120" rx="10" fill="#241316" stroke="#5a2a2e"/>
+  <text x="30" y="88" fill="#ff7a7e" font-size="12" font-weight="700">THE IP REALITY</text>
+  <text class="s" x="30" y="110">WoW = Blizzard's copyright</text>
+  <text class="s" x="30" y="128">Server emu + client assets</text>
+  <text class="s" x="30" y="146">= legal grey-to-red area</text>
+  <text class="m" x="30" y="166">You own YOUR custom content;</text>
+  <text class="m" x="30" y="180">you do NOT own Blizzard's.</text>
+
+  <!-- MIDDLE: the risk ladder -->
+  <text x="410" y="80" fill="#ffb454" font-size="11.5" font-weight="700" text-anchor="middle">RISK MULTIPLIER (low → high)</text>
+
+  <rect x="300" y="92" width="220" height="34" rx="8" fill="#102015" stroke="#2f6b3f"/>
+  <text x="410" y="113" fill="#bfe9c9" font-size="11" text-anchor="middle">Quiet non-profit hobby realm</text>
+
+  <rect x="300" y="134" width="220" height="34" rx="8" fill="#1b1e26" stroke="#2a2f3a"/>
+  <text x="410" y="155" fill="#e6e6e6" font-size="11" text-anchor="middle">"Cover-costs" donations, no perks</text>
+
+  <rect x="300" y="176" width="220" height="34" rx="8" fill="#1b1e26" stroke="#2a2f3a"/>
+  <text x="410" y="197" fill="#e6e6e6" font-size="11" text-anchor="middle">Donations w/ cosmetic perks</text>
+
+  <rect x="300" y="218" width="220" height="34" rx="8" fill="#2a1d12" stroke="#a06a2a"/>
+  <text x="410" y="239" fill="#ffcf99" font-size="11" text-anchor="middle">Public profile / big advertising</text>
+
+  <rect x="300" y="260" width="220" height="34" rx="8" fill="#3a161a" stroke="#a02a30"/>
+  <text x="410" y="281" fill="#ff9a9e" font-size="11" text-anchor="middle">Selling power / pay-to-win = $$</text>
+
+  <path stroke="#f43438" stroke-width="2.5" fill="none" d="M535,109 L535,277" marker-end="url(#ar)"/>
+  <text x="556" y="200" fill="#f43438" font-size="10" transform="rotate(90 556 200)">more legal attention</text>
+
+  <!-- RIGHT: outcome -->
+  <rect x="592" y="64" width="212" height="120" rx="10" fill="#1b1e26" stroke="#2a2f3a"/>
+  <text x="606" y="88" fill="#ffb454" font-size="12" font-weight="700">TYPICAL WORST CASE</text>
+  <text class="s" x="606" y="110">Cease &amp; Desist letter</text>
+  <text class="s" x="606" y="128">→ "shut it down"</text>
+  <text class="m" x="606" y="148">Most hobby realms comply.</text>
+  <text class="m" x="606" y="164">Commercial ones risk more</text>
+  <text class="m" x="606" y="178">(damages / processor freeze).</text>
+
+  <path stroke="#f43438" stroke-width="2" fill="none" d="M248,124 L298,110" marker-end="url(#ar)"/>
+  <path stroke="#f43438" stroke-width="2" fill="none" d="M520,272 L591,150" marker-end="url(#ar)"/>
+
+  <!-- BOTTOM: player-first duties -->
+  <rect x="16" y="312" width="788" height="92" rx="10" fill="#102015" stroke="#2f6b3f"/>
+  <text x="30" y="336" fill="#4ec977" font-size="12.5" font-weight="800">PLAYER-FIRST DUTIES (what you actually owe the people who join)</text>
+  <text class="s" x="30" y="360" fill="#bfe9c9">· SRP6-hashed passwords, never plaintext</text>
+  <text class="s" x="300" y="360" fill="#bfe9c9">· Collect minimum data (user + maybe email)</text>
+  <text class="s" x="560" y="360" fill="#bfe9c9">· Short, honest privacy note</text>
+  <text class="s" x="30" y="382" fill="#bfe9c9">· Secure DB &amp; host (security = safety)</text>
+  <text class="s" x="300" y="382" fill="#bfe9c9">· Clear rules + real moderation</text>
+  <text class="s" x="560" y="382" fill="#bfe9c9">· Way to report abuse; protect minors</text>
+</svg>

@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 540" font-family="Segoe UI, sans-serif">
+  <defs>
+    <marker id="ar" markerWidth="9" markerHeight="9" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#f43438"/></marker>
+    <marker id="ag" markerWidth="9" markerHeight="9" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#4ec977"/></marker>
+    <style>
+      .box{fill:#1b1e26;stroke:#2a2f3a;}
+      .title{fill:#ffb454;font-size:12px;font-weight:700;}
+      .body{fill:#e6e6e6;font-size:10px;}
+      .sub{fill:#9aa3b2;font-size:9.5px;}
+      .h{fill:#ffffff;font-size:13px;font-weight:800;}
+    </style>
+  </defs>
+  <rect width="900" height="540" fill="#0e0f13"/>
+  <text x="450" y="28" class="h" text-anchor="middle">3.3.5a Server Architecture &amp; the Client ↔ Server Deploy Map</text>
+
+  <!-- CLIENT side -->
+  <rect x="20" y="56" width="250" height="180" rx="10" class="box"/>
+  <text x="32" y="80" class="title">CLIENT (player's PC)</text>
+  <rect x="36" y="92" width="218" height="34" rx="6" fill="#241316" stroke="#5a2a2e"/>
+  <text x="46" y="106" class="body">Wow.exe (4GB-patched)</text>
+  <text x="46" y="120" class="sub">reads realmlist.wtf → finds auth</text>
+  <rect x="36" y="134" width="218" height="40" rx="6" fill="#102015" stroke="#2f6b3f"/>
+  <text x="46" y="150" class="body">Data\ MPQ archives</text>
+  <text x="46" y="164" class="sub">patch-W.MPQ: client DBC, models, BLP textures</text>
+  <rect x="36" y="182" width="218" height="44" rx="6" fill="#16202b" stroke="#27506b"/>
+  <text x="46" y="198" class="body">realmlist.wtf</text>
+  <text x="46" y="212" class="sub">set realmlist 127.0.0.1</text>
+
+  <!-- SERVER processes -->
+  <rect x="330" y="56" width="250" height="180" rx="10" class="box"/>
+  <text x="342" y="80" class="title">SERVER PROCESSES</text>
+  <rect x="346" y="92" width="218" height="46" rx="6" fill="#16202b" stroke="#27506b"/>
+  <text x="356" y="108" class="body">authserver  (port 3724)</text>
+  <text x="356" y="122" class="sub">checks login (SRP6), returns realm list</text>
+  <text x="356" y="134" class="sub">talks ONLY to auth DB</text>
+  <rect x="346" y="148" width="218" height="78" rx="6" fill="#16202b" stroke="#27506b"/>
+  <text x="356" y="164" class="body">worldserver  (port 8085)</text>
+  <text x="356" y="178" class="sub">the game: combat, AI, loot, GM cmds</text>
+  <text x="356" y="192" class="sub">loads data\dbc + maps/vmaps/mmaps</text>
+  <text x="356" y="206" class="sub">runs Eluna lua_scripts/</text>
+  <text x="356" y="220" class="sub">talks to characters + world DB</text>
+
+  <!-- DATABASES -->
+  <rect x="640" y="56" width="240" height="180" rx="10" class="box"/>
+  <text x="652" y="80" class="title">MySQL DATABASES</text>
+  <rect x="656" y="92" width="208" height="38" rx="6" fill="#1b1e26" stroke="#3a4150"/>
+  <text x="666" y="108" class="body">acore_auth</text>
+  <text x="666" y="122" class="sub">accounts, account_access, realmlist</text>
+  <rect x="656" y="138" width="208" height="38" rx="6" fill="#1b1e26" stroke="#3a4150"/>
+  <text x="666" y="154" class="body">acore_characters</text>
+  <text x="666" y="168" class="sub">your toons, mail, guilds, bans</text>
+  <rect x="656" y="184" width="208" height="42" rx="6" fill="#1b1e26" stroke="#3a4150"/>
+  <text x="666" y="200" class="body">acore_world</text>
+  <text x="666" y="214" class="sub">creatures, items, quests, gameobjects</text>
+
+  <!-- arrows top row -->
+  <path stroke="#f43438" stroke-width="2" fill="none" d="M270,150 L328,150" marker-end="url(#ar)"/>
+  <path stroke="#f43438" stroke-width="2" fill="none" d="M580,150 L638,150" marker-end="url(#ar)"/>
+
+  <!-- DEPLOY MAP -->
+  <text x="450" y="290" class="h" text-anchor="middle">Where your ModKit output lands</text>
+
+  <rect x="20" y="306" width="200" height="210" rx="10" class="box"/>
+  <text x="32" y="330" class="title">build.ps1 output</text>
+  <text x="32" y="354" class="body">server-deploy/dbc/*.dbc</text>
+  <text x="32" y="388" class="body">server-deploy/sql/*.sql</text>
+  <text x="32" y="422" class="body">server-deploy/lua/*.lua</text>
+  <text x="32" y="456" class="body">client-patch/patch-W.MPQ</text>
+  <text x="32" y="494" class="sub">one source → two destinations</text>
+
+  <rect x="300" y="306" width="280" height="210" rx="10" fill="#102015" stroke="#2f6b3f"/>
+  <text x="312" y="330" class="title">→ SERVER side</text>
+  <text x="312" y="356" class="body">core's data/dbc/  (restart to load)</text>
+  <text x="312" y="390" class="body">run into acore_world DB (.reload)</text>
+  <text x="312" y="424" class="body">lua_scripts/  (.reload eluna)</text>
+  <text x="312" y="494" class="sub">authoritative: combat &amp; rules live here</text>
+
+  <rect x="660" y="306" width="220" height="210" rx="10" fill="#241316" stroke="#5a2a2e"/>
+  <text x="672" y="330" class="title">→ CLIENT side</text>
+  <text x="672" y="356" class="body">DBC also into patch MPQ</text>
+  <text x="672" y="390" class="sub">(SQL does NOT go to client)</text>
+  <text x="672" y="424" class="sub">(Lua does NOT go to client)</text>
+  <text x="672" y="458" class="body">models / textures / DBC</text>
+  <text x="672" y="494" class="sub">what the player actually SEES</text>
+
+  <path stroke="#4ec977" stroke-width="2" fill="none" d="M220,354 L298,354" marker-end="url(#ag)"/>
+  <path stroke="#4ec977" stroke-width="2" fill="none" d="M220,388 L298,388" marker-end="url(#ag)"/>
+  <path stroke="#4ec977" stroke-width="2" fill="none" d="M220,422 L298,422" marker-end="url(#ag)"/>
+  <path stroke="#f43438" stroke-width="2" fill="none" d="M220,456 C500,456 560,400 658,372" marker-end="url(#ar)"/>
+  <path stroke="#ffb454" stroke-width="2" stroke-dasharray="4 3" fill="none" d="M150,360 C200,300 620,300 740,346" marker-end="url(#ar)"/>
+  <text x="430" y="298" class="sub" text-anchor="middle">DBC double-place ↑ (server data/dbc AND client MPQ must match)</text>
+</svg>

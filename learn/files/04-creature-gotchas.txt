@@ -1,0 +1,90 @@
+==================================================================
+ CUSTOM CREATURE - COMMON MISTAKES, GOTCHAS & FAQ (quick reference)
+ Companion to lesson 04-creature. Pin this next to your DBC editor.
+==================================================================
+
+--- TOP GOTCHAS (the ones that actually waste hours) ---------------
+
+1. DBCs DO NOT HOT-RELOAD.
+   .reload only re-reads SQL. ANY CreatureDisplayInfo / CreatureModelData
+   change = full worldserver RESTART. No exceptions.
+
+2. CLIENT + SERVER DBC BOTH NEEDED.
+   The SAME CreatureDisplayInfo.dbc must be in the client patch MPQ
+   (to draw) AND the server's data/dbc/ (to validate). If only one
+   side has the new ID: invisible NPC or "creature uses invalid
+   displayid" log spam.
+
+3. WRONG CORE'S DISPLAY TABLE.
+   AzerothCore reads creature_template_model. The modelid1 COLUMN still
+   exists on AC but is IGNORED. TrinityCore reads modelid1..4 columns.
+   Setting modelid1 on AC = invisible NPC. Classic rite of passage.
+
+4. faction 35 = friendly to ALL = you cannot attack it.
+   For a boss use 14 (hostile to all) or a real hostile faction.
+   Faction ids come from FactionTemplate.dbc, NOT Faction.dbc.
+
+5. npcflag is a BITMASK you ADD, not a single value.
+   Vendor + quest giver = 128 + 2 = 130. Not "128, 2".
+
+6. Custom IDs in a HIGH PRIVATE range.
+   Creature entries 900000+, DBC ids 90000+. Low ids collide with
+   the next core DB update or any imported dataset.
+
+7. SCALE STACKS.
+   final size = CreatureModelData.ModelScale (model base)
+              x CreatureDisplayInfo.CreatureModelScale (display)
+              x creature_template.ScaleModifier (template).
+   "It's gigantic" usually = you set scale in two places.
+
+8. TextureVariation is FILENAME ONLY.
+   No .blp extension, no folder. The folder is implied by the model's
+   own path. "CheekyDireWolf" not "Creature\Wolf\CheekyDireWolf.blp".
+
+9. AC column is id1 in the creature (spawn) table; older/TC is id.
+   Run DELETE/INSERT against the wrong column = "duplicate" or no-op.
+
+10. .npc add SAVES; .npc add temp does NOT.
+    A test spawn you forgot was temp vanishes on restart. A "stuck"
+    test NPC you can't delete was saved -- select it, .npc delete.
+
+--- FAQ -----------------------------------------------------------
+
+Q: Do I need a custom client patch for players to see my reskin?
+A: Yes. The .blp and the edited CreatureDisplayInfo.dbc must be in a
+   patch-X.MPQ that every player has. Server-only changes never reach
+   the client renderer. Ship the MPQ with your launcher (lesson 18).
+
+Q: Can I change a creature's model without touching DBCs at all?
+A: Only if you point it at an EXISTING displayid. Reusing a stock
+   look = pure SQL (creature_template_model / modelid1). A NEW skin or
+   model always needs a new CreatureDisplayInfo row = DBC + client patch.
+
+Q: My NPC shows the right model but the wrong texture. Why?
+A: Either TextureVariation[0] is blank/misspelled, the .blp isn't in
+   the MPQ at the path the model expects, or you edited the original
+   wolf row instead of your duplicate (you reskinned every wolf).
+
+Q: How do I make several wolves that each look a bit different?
+A: AC: add multiple creature_template_model rows, same CreatureID,
+   different Idx, weighted by Probability. TC: fill modelid1..4. The
+   engine rolls one display per spawn.
+
+Q: .npc info shows DisplayID 0. What happened?
+A: The display link is missing or unread: empty creature_template_model
+   (AC) / modelid1 (TC), or the server DBC lacks that id so it refused
+   it. Fix the link, confirm the DBC is in data/dbc/, restart.
+
+Q: Can I override the model on ONE placed spawn, not the whole species?
+A: Yes -- creature.modelid (the spawn table) overrides the template's
+   display for that single GUID. Leave 0 to inherit the template.
+
+Q: Why does my new .m2 crash the client with error #132?
+A: Wrong format version. A retail/Cata/Legion .m2 will not load in
+   3.3.5. Re-convert with the WotLK fork of M2Mod and re-export.
+
+Q: Weapons aren't showing on my custom guard.
+A: Need a creature_equip_template row AND creature.equipment_id set
+   to that set, AND a model with weapon attachment points (most beasts
+   have none). Item is referenced by item_template.entry, not displayid.
+==================================================================

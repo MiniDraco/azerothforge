@@ -1,0 +1,45 @@
+{
+  "lesson": "35-localization",
+  "title": "Translate a custom NPC into French",
+  "intro": "WoW serves text in two pipelines — server-side `*_locale` DB tables and client-side DBC `_Lang_` columns — both picked by the client's locale. You'll translate a custom wolf NPC (entry `900100`) and a custom spell into `frFR`, ship the DBC in a `patch-frFR.MPQ`, and verify a French client sees French while English clients still see English.",
+  "steps": [
+    {
+      "text": "In the Database panel, open a Raw SQL tab against the world DB and confirm the key column before bulk-inserting (it drifts between cores/commits): `SHOW COLUMNS FROM creature_template_locale;` and `SHOW COLUMNS FROM item_template_locale;`. Note whether the key is `entry` or `ID`.",
+      "panel": "database",
+      "cmd": "SHOW COLUMNS FROM creature_template_locale;"
+    },
+    {
+      "text": "In the Database panel, insert the French translation into the locale table (use `REPLACE` so re-runs are safe; the base table keeps English — never put English in a locale row): `REPLACE INTO creature_template_locale (entry,locale,Name,Title) VALUES (900100,'frFR','Loup Effronte','Predateur Supreme');`",
+      "panel": "database",
+      "cmd": "REPLACE INTO creature_template_locale (entry,locale,Name,Title) VALUES (900100,'frFR','Loup Effronte','Predateur Supreme');"
+    },
+    {
+      "text": "Add the item reward's French text too (locale column takes the code `'frFR'`, never the index `2`): `REPLACE INTO item_template_locale (entry,locale,Name,Description) VALUES (900200,'frFR','Croc Effronte','Arrache de la gueule d''un loup trop fier.');`",
+      "panel": "database",
+      "cmd": "REPLACE INTO item_template_locale (entry,locale,Name,Description) VALUES (900200,'frFR','Croc Effronte','Arrache de la gueule d''un loup trop fier.');"
+    },
+    {
+      "text": "For a custom spell's client-side text, open the DBC panel on `Spell.dbc`, find your custom spell row, and fill the `SpellName_Lang_frFR` (index 2) and `Description_Lang_frFR` columns with the French strings. Save the DBC.",
+      "panel": "dbc"
+    },
+    {
+      "text": "In the Build panel, pack the translated `Spell.dbc` into a locale patch — `patch-frFR.MPQ` — so it lands in the client's `Data\\frFR\\` folder (a French client reads from there, NOT root `Data\\`). Locale-neutral assets would go in root `patch-MOD.MPQ` instead.",
+      "panel": "build"
+    },
+    {
+      "text": "The `*_locale` DB tables hot-reload with their base table — no restart. In the console, reload the base tables: `.reload creature_template` and `.reload item_template`. (Custom DBC needs a worldserver restart + the client to relaunch with the new MPQ.)",
+      "panel": "console",
+      "cmd": ".reload creature_template"
+    },
+    {
+      "text": "In the Database panel, run the audit gap query so you know nothing is missing: `SELECT ct.entry FROM creature_template ct LEFT JOIN creature_template_locale cl ON cl.entry=ct.entry AND cl.locale='frFR' WHERE ct.entry>=900000 AND cl.entry IS NULL;` — it should return zero rows for your custom range.",
+      "panel": "database",
+      "cmd": "SELECT ct.entry FROM creature_template ct LEFT JOIN creature_template_locale cl ON cl.entry=ct.entry AND cl.locale='frFR' WHERE ct.entry>=900000 AND cl.entry IS NULL;"
+    },
+    {
+      "text": "Set a test client's `Config.wtf` to `SET locale \"frFR\"`, fully restart Wow.exe (a UI reload won't pick up a locale change), and log in to the NPC.",
+      "panel": "in-game",
+      "verify": "On the French client the wolf reads 'Loup Effronte <Predateur Supreme>' and the reward tooltip is 'Croc Effronte'; a second account on enUS still sees everything in English — proving the per-field English fallback."
+    }
+  ]
+}

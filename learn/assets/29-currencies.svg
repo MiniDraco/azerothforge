@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 470" font-family="Segoe UI, sans-serif">
+  <defs>
+    <marker id="a2" markerWidth="9" markerHeight="9" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#f43438"/></marker>
+    <style>
+      .b{fill:#1b1e26;stroke:#2a2f3a;stroke-width:1.5;}
+      .t{fill:#ffb454;font-weight:700;font-size:13px;} .s{fill:#e6e6e6;font-size:11px;}
+      .ar{stroke:#f43438;stroke-width:2;fill:none;} .lbl{fill:#9aa3b2;font-size:10px;font-style:italic;}
+    </style>
+  </defs>
+  <rect width="880" height="470" fill="#0e0f13"/>
+  <text x="440" y="26" fill="#ffffff" font-size="15" font-weight="800" text-anchor="middle">Two ways to make a currency &#8212; and the faucet/sink loop that keeps it alive</text>
+
+  <!-- LEFT: token-item path -->
+  <rect class="b" x="30" y="56" width="240" height="86" rx="10" stroke="#f43438"/>
+  <text class="t" x="46" y="80">PATH A &#183; Token ITEM (recommended)</text>
+  <text class="s" x="46" y="100">item_template: stackable, sellprice 0</text>
+  <text class="s" x="46" y="118">e.g. entry 91000 "Cheeky Coin"</text>
+  <text class="s" x="46" y="136">no core change &#183; pure SQL + 1 DBC row</text>
+
+  <!-- RIGHT: real currency path -->
+  <rect class="b" x="610" y="56" width="240" height="86" rx="10"/>
+  <text class="t" x="626" y="80">PATH B &#183; True CURRENCY</text>
+  <text class="s" x="626" y="100">CurrencyTypes.dbc + CurrencyCategory.dbc</text>
+  <text class="s" x="626" y="118">top-bar UI slot (like Emblems/Honor)</text>
+  <text class="s" x="626" y="136">needs custom client DBC patch</text>
+
+  <!-- FAUCETS -->
+  <rect class="b" x="30" y="186" width="240" height="100" rx="10"/>
+  <text class="t" x="46" y="208">FAUCETS (mint it)</text>
+  <text class="s" x="46" y="228">creature_loot_template (drops)</text>
+  <text class="s" x="46" y="246">quest RewardItem / RewardCurrency</text>
+  <text class="s" x="46" y="264">Eluna player:AddItem / ModifyCurrency</text>
+  <text class="s" x="46" y="282">daily/event/vote rewards</text>
+
+  <!-- SINKS -->
+  <rect class="b" x="610" y="186" width="240" height="100" rx="10"/>
+  <text class="t" x="626" y="208">SINKS (burn it)</text>
+  <text class="s" x="626" y="228">npc_vendor cosmetics / mounts</text>
+  <text class="s" x="626" y="246">repair, respec, transmog, AH cut</text>
+  <text class="s" x="626" y="264">high-cost token vendors</text>
+  <text class="s" x="626" y="282">RemoveItem / ModifyCurrency(-)</text>
+
+  <!-- CENTER: the wallet -->
+  <rect class="b" x="320" y="150" width="240" height="120" rx="12" stroke="#ffb454" stroke-width="2"/>
+  <text class="t" x="440" y="178" text-anchor="middle">PLAYER WALLET</text>
+  <text class="s" x="440" y="202" text-anchor="middle">item: bag stack (max 1000)</text>
+  <text class="s" x="440" y="222" text-anchor="middle">currency: character_currency row</text>
+  <text class="s" x="440" y="246" text-anchor="middle">balance grows = inflation</text>
+
+  <!-- VENDOR + EXTENDEDCOST bottom -->
+  <rect class="b" x="240" y="330" width="400" height="110" rx="10" stroke="#f43438"/>
+  <text class="t" x="260" y="354">SPENDING IT &#183; npc_vendor.ExtendedCost</text>
+  <text class="s" x="260" y="376">npc_vendor row -&gt; ExtendedCost = N</text>
+  <text class="s" x="260" y="396">ItemExtendedCost.dbc row N: RequiredItem[0]=91000,</text>
+  <text class="s" x="260" y="414">RequiredItemCount[0]=50, +honor/arena cols</text>
+  <text class="lbl" x="260" y="432">true currencies use RequiredCurrency[] columns instead</text>
+
+  <!-- arrows -->
+  <path class="ar" d="M150,142 L150,184" marker-end="url(#a2)"/>
+  <path class="ar" d="M730,142 L730,184" marker-end="url(#a2)"/>
+  <path class="ar" d="M270,236 L318,210" marker-end="url(#a2)"/>
+  <text class="lbl" x="276" y="232">earn</text>
+  <path class="ar" d="M560,210 C590,210 590,236 608,236" marker-end="url(#a2)"/>
+  <text class="lbl" x="566" y="206">spend</text>
+  <path class="ar" d="M440,272 L440,328" marker-end="url(#a2)"/>
+  <text class="lbl" x="448" y="300">pay vendor</text>
+  <path class="ar" d="M270,80 C295,80 295,150 318,160" marker-end="url(#a2)"/>
+  <path class="ar" d="M610,80 C585,80 585,150 562,160" marker-end="url(#a2)"/>
+</svg>

@@ -1,0 +1,99 @@
+; =====================================================================
+;  19-debugging-gm-commands.txt
+;  GM / debug command cheat-sheet for WoW 3.3.5a cores
+;  (AzerothCore + TrinityCore). Type these in the in-game chat box
+;  on a GM-enabled account (.account set gmlevel <user> 3 -1).
+;
+;  HOW TO USE: paste a line (without the leading "."? no — keep the dot)
+;  into chat. Most require GM level 1-3. Notes mark AC-only / TC-only.
+; =====================================================================
+
+; ---- APPLY CHANGES WITHOUT A RESTART (the #1 debugging time-saver) ----
+.reload                              ; lists every reloadable table
+.reload creature_template            ; re-read creature stats/flags/model links
+.reload creature_template_model      ; AC: re-read DisplayID links (after model edits)
+.reload item_template                ; re-read item rows (icon, stats, quality)
+.reload gameobject_template          ; re-read gameobject rows
+.reload npc_vendor                   ; re-read a vendor's stock
+.reload creature_loot_template       ; re-read a mob's drops
+.reload smart_scripts                ; re-read SmartAI (after editing AI)
+.reload conditions                   ; re-read the condition system
+.reload quest_template               ; re-read quest text/rewards/flags
+.reload spell_dbc                    ; AC: re-read additive spell rows
+.reload all                          ; reload everything (heavier; use sparingly)
+
+; ---- INSPECT WHAT THE SERVER ACTUALLY LOADED ----
+.npc info                            ; target a creature: dumps entry, GUID,
+                                     ;   DisplayID, faction, flags, phase, map/pos
+.gobject info                        ; same dump for the targeted gameobject
+.pinfo                               ; target a player: account, IP, level, money,
+                                     ;   ban state, last login, total played
+.server info                         ; core build/revision, uptime, online players,
+                                     ;   max players, world update diff (= lag meter)
+.gps                                 ; YOUR exact map, zone, area, x y z, orientation,
+                                     ;   grid/cell, phase — paste this into bug reports
+.gps <target>                        ; same for your current target
+
+; ---- FIND IDS (you need these constantly) ----
+.lookup creature <name>              ; creature entries by name
+.lookup item <name>                  ; item entries by name
+.lookup spell <name>                 ; spell ids by name
+.lookup object <name>                ; gameobject entries by name
+.lookup quest <name>                 ; quest ids by name
+.lookup faction <name>               ; faction ids
+.lookup map <name>                   ; map ids
+.lookup area <name>                  ; area/zone ids
+.lookup taxinode <name>              ; flight-path node ids
+.lookup tele <name>                  ; named teleport locations (for .tele)
+
+; ---- DEBUG TOGGLES (visualise what the server thinks) ----
+.debug                               ; lists available debug subcommands on your core
+.debug bg                            ; battleground debug info
+.debug arena                         ; toggle arena testing (lets 1 player start)
+.debug threat                        ; dump your target's threat table (who has aggro)
+.debug entervehicle <id>             ; force-enter a vehicle (vehicle bug testing)
+.debug moveflags                     ; show movement flags on your target (anti-cheat)
+.debug play movie <id>               ; play a Movie.dbc cinematic by id (cutscene test)
+.debug play cinematic <id>           ; play a CinematicSequences.dbc id
+.debug play sound <id>               ; play a SoundEntries.dbc id (audio test)
+.debug anim <id>                     ; play an emote/animation id on yourself
+.debug los                           ; line-of-sight check to your target (vmaps)
+.debug getitemstate                  ; dump item/inventory state (dupe/desync hunting)
+.wpgps                               ; AC: print current pos in waypoint-SQL format
+
+; ---- MOVE / RESET FAST WHILE TESTING ----
+.tele <name>                         ; teleport to a named location (.lookup tele)
+.go xyz <x> <y> <z> [map]            ; teleport to raw coords (paste from .gps)
+.go creature <entry>                 ; jump to a spawned creature by entry
+.go object <guid>                    ; jump to a gameobject
+.appear <player>                     ; teleport to a player
+.summon <player>                     ; bring a player to you
+.recall                              ; return to where .tele/.go took you from
+.die  /  .revive                     ; kill / resurrect your target (or self)
+.cooldown                            ; clear all your spell cooldowns (rapid retest)
+.modify speed 1                      ; reset speed to normal (after speed tests)
+.aura <spellid>  /  .unaura <id>     ; add/remove an aura for testing
+.morph <displayid>  /  .demorph      ; preview a DisplayID on yourself
+.distance                            ; distance to your target (range/los checks)
+
+; ---- SPAWN / DESPAWN FOR A TEST, THEN CLEAN UP ----
+.npc add <entry>                     ; permanently spawn a creature (writes to DB!)
+.npc add temp <entry>                ; TEMP spawn (gone on despawn/restart) — prefer this
+.npc del                            ; delete the targeted spawned creature
+.gobject add temp <entry> <secs>     ; temp-spawn a gameobject
+.additem <entry> [count]             ; give yourself an item to test it
+.additemset <id>                     ; give a whole item set
+
+; ---- ACCOUNT / GM STATE ----
+.account set gmlevel <user> <0-3> <realmID|-1>   ; set GM level (-1 = all realms)
+.gm on  /  .gm off                   ; toggle GM mode (invuln + untargetable)
+.gm visible on/off                   ; show/hide yourself from players
+.account                             ; show your own account info
+
+; ---- NOTES ----
+; * AzerothCore vs TrinityCore: command names match for ~95% of the above.
+;   Differences called out inline (AC: / TC:). Type ".help <command>" or just
+;   ".<partial>" to see what your build supports — the core lists subcommands.
+; * .reload only re-reads the DB into the RUNNING server. Some changes
+;   (DBC edits, .conf edits, C++ rebuilds) still need a worldserver restart.
+; * DBC/MPQ changes are CLIENT-side and cannot be .reload'd — relog the client.

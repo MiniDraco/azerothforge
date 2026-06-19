@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 300" font-family="Segoe UI, sans-serif">
+  <defs>
+    <marker id="a2" markerWidth="9" markerHeight="9" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#f43438"/></marker>
+    <style>
+      .b{fill:#1b1e26;stroke:#2b303c;stroke-width:1.5;}
+      .t{fill:#fff;font-weight:700;font-size:13px;} .s{fill:#9aa3b2;font-size:11px;}
+      .ar{stroke:#f43438;stroke-width:2;fill:none;} .hd{fill:#ffb454;font-size:11px;font-weight:700;}
+    </style>
+  </defs>
+  <rect width="820" height="300" fill="#0e0f13"/>
+  <text x="410" y="24" fill="#fff" font-size="14" font-weight="800" text-anchor="middle">How an Eluna script runs</text>
+
+  <!-- game event -->
+  <rect class="b" x="16" y="60" width="180" height="180" rx="10"/>
+  <text class="hd" x="30" y="84">In-game event fires</text>
+  <text class="s" x="30" y="108">player logs in</text>
+  <text class="s" x="30" y="126">talks to an NPC</text>
+  <text class="s" x="30" y="144">creature enters combat</text>
+  <text class="s" x="30" y="162">types a command</text>
+  <text class="s" x="30" y="180">a timer ticks</text>
+  <text class="s" x="30" y="210" fill="#6bb3ff">the SERVER decides,</text>
+  <text class="s" x="30" y="226" fill="#6bb3ff">never the client</text>
+
+  <!-- eluna engine -->
+  <rect class="b" x="262" y="80" width="160" height="140" rx="10" stroke="#f43438"/>
+  <text class="t" x="280" y="106">Eluna engine</text>
+  <text class="s" x="280" y="128">checks its</text>
+  <text class="s" x="280" y="144">Register* tables</text>
+  <text class="s" x="280" y="170">finds your hook</text>
+  <text class="s" x="280" y="186">for that event id</text>
+  <text class="s" x="280" y="208" fill="#4ec977">.reload eluna</text>
+
+  <!-- your script -->
+  <rect class="b" x="486" y="60" width="180" height="100" rx="10"/>
+  <text class="hd" x="500" y="84">your .lua hook</text>
+  <text class="s" x="500" y="108">function(event, player,</text>
+  <text class="s" x="500" y="124">   creature, ...)</text>
+  <text class="s" x="500" y="146">lives in lua_scripts/</text>
+
+  <!-- methods -->
+  <rect class="b" x="486" y="180" width="320" height="80" rx="10"/>
+  <text class="hd" x="500" y="204">object methods change the world</text>
+  <text class="s" x="500" y="226">player:Teleport / AddItem / CastSpell</text>
+  <text class="s" x="500" y="244">creature:MoveTo / SendUnitYell / RegisterEvent</text>
+
+  <!-- arrows -->
+  <path class="ar" d="M198,150 L260,150" marker-end="url(#a2)"/>
+  <path class="ar" d="M424,140 C455,140 455,110 484,110" marker-end="url(#a2)"/>
+  <path class="ar" d="M576,162 L576,178" marker-end="url(#a2)"/>
+</svg>

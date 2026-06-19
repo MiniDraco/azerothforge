@@ -1,0 +1,15 @@
+{
+  "lesson": "14-cutscenes",
+  "title": "Direct an Eluna cutscene on quest turn-in",
+  "intro": "A cutscene is just **take control → play beats on a timeline → give control back**. You'll build an Eluna 'director' scene — letterbox the player, summon a villain into a private phase, run a timed beat list, then release — with the mandatory safety-net so nobody gets stuck frozen.",
+  "steps": [
+    { "text": "Make sure your scene actor exists first. In **Scaffold** → **Creature**, create the villain: Entry `900400`, a menacing model, level 80, hostile faction. **Generate SQL**, then run it in **Database** against the `world` DB.", "panel": "scaffold" },
+    { "text": "In **Scripts** (SQL editor), add the villain's line as a `creature_text` row (CreatureID `900400`, GroupID `0`, ID `0`, Type `1` yell, Language `0`) so it's localizable instead of a hard-coded string. Save and run it in **Database**.", "panel": "scripts" },
+    { "text": "In **Scripts** (Eluna editor), hook turn-in with `RegisterPlayerEvent(32, ...)` (32 = ON_QUEST_COMPLETE) for quest `800012`. Guard with `GetData` so it can't double-fire. Save into `20-source/lua/`.", "panel": "scripts" },
+    { "text": "In the same script, **take control**: `player:SetCinematicMode(true)`, `player:SetRooted(true)`, and (guarded) `player:SetClientControl(player, 0)`. Capture `originalPhase = player:GetPhaseMask()`, then `player:SetPhaseMask(2, true)`.", "panel": "scripts" },
+    { "text": "Summon the actor into the **same** private phase with a despawn timer: `local v = player:SummonCreature(900400, x, y, z, o, 8, 30000)` then `v:SetPhaseMask(2, true)`. Build the timeline with `player:RegisterEvent(fn, delayMs, 1)` beats — walk in, yell + `Emote(25)`, `PlayDirectSound`, cast a visible spell.", "panel": "scripts" },
+    { "text": "Add a **release** beat (~9s) that undoes all three locks, restores `originalPhase`, and despawns the villain — PLUS a **safety-net** `RegisterEvent` at ~15s that re-runs the release in case a beat errors. Save.", "panel": "scripts" },
+    { "text": "Load the script (Eluna hot-reloads; DB tables do not).", "panel": "console", "cmd": "reload eluna" },
+    { "text": "Pick up and turn in quest 800012.", "panel": "in-game", "verify": "Letterbox bars slide in, the villain (only you can see him) walks up, yells, plays the roar, casts a spell, then control returns cleanly and the bars vanish — no frozen player." }
+  ]
+}

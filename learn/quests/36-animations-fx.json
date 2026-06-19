@@ -1,0 +1,42 @@
+{
+  "lesson": "36-animations-fx",
+  "title": "Ship an Emerald Fireball + a stormy zone",
+  "intro": "In WotLK visuals are almost entirely client-side data: a chain of `Spell` -> `SpellVisual` -> `SpellVisualKit` -> `SpellVisualEffectName` DBCs plus an emitter `.m2`/`.blp`. You'll clone a fireball's visual chain to ids you own, recolour its particle texture green, ship it in `patch-W.MPQ`, and make Elwynn permanently stormy via the server-side `game_weather` table.",
+  "steps": [
+    {
+      "text": "In the DBC panel, open `Spell.dbc` and read row `133` (Mage Fireball) to find its `SpellVisualID` (e.g. 211). Follow the chain: open `SpellVisual.dbc` row 211 to get its `ImpactKit`, then `SpellVisualKit.dbc` to get the impact effect id, then `SpellVisualEffectName.dbc` to find the `.m2` model and the `.blp` texture it emits. Never guess ids — read them.",
+      "panel": "dbc"
+    },
+    {
+      "text": "In the Textures panel, open the fireball emitter's `.blp` (e.g. `Spells\\FireBall.blp`), convert to PNG, hue-shift the red toward green, then convert back to a DXT `.blp` with mipmaps regenerated. Keep the exact in-MPQ path the `.m2` expects or the client falls back to the original.",
+      "panel": "textures"
+    },
+    {
+      "text": "Back in the DBC panel, clone the visual chain to free high ids (never edit retail rows — that recolours every Mage's fireball). Clone `SpellVisualEffectName.dbc` to `90012`, `SpellVisualKit.dbc` to `90011`, `SpellVisual.dbc` to `90010`, then repoint: kit `90011` impact-effect -> `90012`, visual `90010` `ImpactKit` -> `90011`.",
+      "panel": "dbc"
+    },
+    {
+      "text": "Still in the DBC panel, clone `Spell.dbc` row `133` to `900100`, set its `SpellVisualID` -> `90010`, and rename it 'Emerald Fireball'. `Spell.dbc` is a SHARED DBC, so this same file must end up in both the client MPQ and the server's `data/dbc/`.",
+      "panel": "dbc"
+    },
+    {
+      "text": "In the Build panel, pack `patch-W.MPQ` (high letter so it overrides Blizzard's `patch-3.MPQ`) containing `DBFilesClient\\SpellVisualEffectName.dbc`, `SpellVisualKit.dbc`, `SpellVisual.dbc`, `Spell.dbc`, and `Spells\\FireBall.blp`. The build step also stages the shared `Spell.dbc` into the server's `data/dbc/`.",
+      "panel": "build"
+    },
+    {
+      "text": "For zone mood, switch to the Database panel and make Elwynn (zone 12) permanently stormy via the server-side weather table: `REPLACE INTO game_weather (zone, spring_rain_chance, summer_rain_chance, fall_rain_chance, winter_rain_chance, spring_storm_chance, summer_storm_chance, fall_storm_chance, winter_storm_chance) VALUES (12,0,0,0,0,100,100,100,100);`",
+      "panel": "database",
+      "cmd": "REPLACE INTO game_weather (zone, spring_rain_chance, summer_rain_chance, fall_rain_chance, winter_rain_chance, spring_storm_chance, summer_storm_chance, fall_storm_chance, winter_storm_chance) VALUES (12,0,0,0,0,100,100,100,100);"
+    },
+    {
+      "text": "`Spell.dbc` is read once at startup, so `.reload` will NOT pick up the new spell — fully restart the worldserver from the build/deploy tooling so it re-reads `data/dbc/`.",
+      "panel": "build"
+    },
+    {
+      "text": "In-game on a client that has the new `patch-W.MPQ`, test the weather instantly with `.wchange 3 1.0` (type 3 = storm), then learn and cast the new spell with `.learn 900100`.",
+      "panel": "in-game",
+      "cmd": ".learn 900100",
+      "verify": "Casting spell 900100 produces a green fireball that flies and bursts while the Mage's normal red Fireball (133) is unchanged for everyone; `.wchange 3 1.0` brings a storm over Elwynn. (If the missile is red but impact is green, you only repointed ImpactKit — clone/repoint MissileTargetingKit too.)"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "lesson": "04-creature",
+  "title": "Spawn a custom NPC",
+  "intro": "Create a creature in AzerothForge using an existing model (DisplayID), spawn it in the world, and walk up to it in-game. AzerothForge writes the right SQL for your core — `creature_template_model` on AzerothCore, `modelid1` on TrinityCore.",
+  "steps": [
+    { "text": "Confirm your **Core** (top-right: AzerothCore or TrinityCore) — the generated SQL differs.", "panel": "dashboard" },
+    { "text": "Open the **Scaffold** panel, **Creature** tab.", "panel": "scaffold" },
+    { "text": "Fill in: Entry `700100`, Name `Ebon Sentinel`, Model (DisplayID) `26314`, Faction `35` (friendly), npcflag `1` (gossip).", "panel": "scaffold" },
+    { "text": "To drop one into the world, set Spawn map `0` and some X/Y/Z/O (e.g. Stormwind `-8913 / 554 / 93.6 / 0.6`). Leave map `-1` to skip and spawn manually instead.", "panel": "scaffold" },
+    { "text": "Click **Generate SQL** — written to `20-source/sql/`.", "panel": "scaffold" },
+    { "text": "In **Database**, run the generated SQL against the `world` DB.", "panel": "database" },
+    { "text": "Reload the creature template via **Console**.", "panel": "console", "cmd": ".reload creature_template" },
+    { "text": "If you didn't spawn via SQL, spawn one where you stand in-game.", "panel": "in-game", "cmd": ".npc add 700100", "verify": "The Ebon Sentinel stands before you, friendly, with a gossip eye." }
+  ]
+}

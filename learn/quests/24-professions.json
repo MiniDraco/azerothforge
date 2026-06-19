@@ -1,0 +1,45 @@
+{
+  "lesson": "24-professions",
+  "title": "Add a custom Blacksmithing recipe",
+  "intro": "Crafting is a spell system wearing a costume: a recipe is a **`Spell.dbc`** row (Effect = CreateItem, with `Reagent[0..7]`) that **`SkillLineAbility.dbc`** ties to a skill line at a minimum skill. This quest ships *Plans: Cheeky Cleaver* (pattern **900251**) that teaches a craft (spell **900252**) making the axe **900250** at Blacksmithing 300.",
+  "steps": [
+    {
+      "text": "Create the result item - the axe you craft (class 2 = weapon). Verify it alone first so you know the item itself is good.",
+      "panel": "scaffold",
+      "cmd": "DELETE FROM item_template WHERE entry = 900250; INSERT INTO item_template (entry, class, subclass, name, displayid, Quality, InventoryType, ItemLevel, RequiredLevel, dmg_min1, dmg_max1, delay, bonding) VALUES (900250, 2, 0, 'Cheeky Cleaver', 38249, 3, 13, 70, 60, 95, 178, 2600, 1);"
+    },
+    {
+      "text": "Create the pattern item that teaches the craft. class 9 = recipe, subclass 4 = Blacksmithing, spellid_1 = the craft spell 900252, spelltrigger_1 = 6 (LEARN_SPELL_ID), spellcharges_1 = -1 (consumed on learn). RequiredSkill 164 = Blacksmithing, RequiredSkillRank 300 must match the SkillLineAbility MinSkillLineRank.",
+      "panel": "scaffold",
+      "cmd": "DELETE FROM item_template WHERE entry = 900251; INSERT INTO item_template (entry, class, subclass, name, displayid, Quality, bonding, RequiredSkill, RequiredSkillRank, spellid_1, spelltrigger_1, spellcharges_1) VALUES (900251, 9, 4, 'Plans: Cheeky Cleaver', 1923, 2, 1, 164, 300, 900252, 6, -1);"
+    },
+    {
+      "text": "Author the craft spell 900252 in Spell.dbc: Effect[0] = 24 (CREATE_ITEM), EffectItemType[0] = 900250 (the RESULT, not the pattern), EffectBasePoints[0] = 0 (count minus 1, so makes 1 axe), EffectImplicitTargetA[0] = 1 (caster). Reagent[0] = 12359 (Thorium Bar) x8, Reagent[1] = 12655 (Eternium Bar) x4. Totem[0] = 5956 (Blacksmith Hammer). Set Attributes to include 0x10000 (IS_TRADESKILL) or it won't land in the profession window.",
+      "panel": "dbc"
+    },
+    {
+      "text": "AzerothCore shortcut - mirror the craft spell into the world DB so you skip the SERVER Spell.dbc edit (the client still needs its Spell.dbc row to display it). 65536 = 0x10000 IS_TRADESKILL. On TrinityCore skip this and edit the server Spell.dbc instead.",
+      "panel": "database",
+      "cmd": "DELETE FROM spell_dbc WHERE Id = 900252; INSERT INTO spell_dbc (Id, Attributes, CastingTimeIndex, RangeIndex, EquippedItemClass, Effect1, EffectBasePoints1, EffectImplicitTargetA1, EffectItemType1, Reagent1, Reagent2, ReagentCount1, ReagentCount2, Totem1, SpellName) VALUES (900252, 65536, 1, 1, -1, 24, 0, 1, 900250, 12359, 12655, 8, 4, 5956, 'Cheeky Cleaver');"
+    },
+    {
+      "text": "Link the spell to the profession in SkillLineAbility.dbc: SkillLine = 164 (Blacksmithing), Spell = 900252, MinSkillLineRank = 300, TrivialSkillLineRankLow = 310, TrivialSkillLineRankHigh = 320. Spread these (Min < Low < High) or the recipe is grey the instant you can craft it and never grants a point.",
+      "panel": "dbc"
+    },
+    {
+      "text": "Ship the edited Spell.dbc + SkillLineAbility.dbc to BOTH the client patch-Z.MPQ (DBFilesClient\\) AND the server data/dbc/. DBCs load at startup - there is no .reload for them.",
+      "panel": "build"
+    },
+    {
+      "text": "Hot-reload the SQL tables, then RESTART the worldserver for the DBC changes (and relaunch the client so it reads the new MPQ).",
+      "panel": "console",
+      "cmd": ".reload item_template"
+    },
+    {
+      "text": "Test end to end: give yourself the plans, learn them, then grab the reagents and craft. Hold a Blacksmith Hammer and use the recipe in your Blacksmithing window.",
+      "panel": "console",
+      "cmd": ".additem 900251",
+      "verify": "Right-clicking the plans adds 'Cheeky Cleaver' to your Blacksmithing window with its reagents listed (8 Thorium + 4 Eternium); with the reagents and a hammer the craft yields item 900250; and below grey skill it gives a Blacksmithing point. If the recipe never appears, the CLIENT MPQ is missing the Spell.dbc/SkillLineAbility.dbc rows."
+    }
+  ]
+}

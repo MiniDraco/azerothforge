@@ -1,0 +1,17 @@
+{
+  "lesson": "29-currencies",
+  "title": "Mint and spend a Cheeky Coin",
+  "intro": "Path A — the token item — is how 99% of servers do currency: make a stackable `SellPrice = 0` item, add one `ItemExtendedCost.dbc` price row, point a vendor at it. You'll build 'Cheeky Coin' (`91000`), a Quartermaster (`900401`) that sells a mount for 50 coins, and prove the gold-leak is closed.",
+  "steps": [
+    { "text": "Open the **Scaffold** panel and generate the token `item_template` entry `91000` 'Cheeky Coin' into `20-source/sql/` with `stackable = 1000`, `displayid = 6639` (coin pile), `bonding = 1` (BoP, anti-dupe).", "panel": "scaffold" },
+    { "text": "Open the **Database** panel, Test connection, then in a Raw SQL tab against the **world** DB lock the gold leak. Run: `UPDATE item_template SET SellPrice = 0 WHERE entry = 91000;` — this is critical, or players vendor the token for gold.", "panel": "database", "cmd": "UPDATE item_template SET SellPrice = 0 WHERE entry = 91000;" },
+    { "text": "In the **Scaffold** panel, generate the vendor `creature_template` entry `900401` 'Cheeky Quartermaster' with `npcflag = 128` (VENDOR), `faction = 35` (friendly to all).", "panel": "scaffold" },
+    { "text": "Open the **DBC** panel and edit `ItemExtendedCost.dbc`. Add row `5000` with `RequiredItem[0] = 91000` and `RequiredItemCount[0] = 50` (the charge slot is index 0 — 0-indexed). Save.", "panel": "dbc" },
+    { "text": "Open the **Build** panel and run `build.ps1` to pack the edited `ItemExtendedCost.dbc` into the client `patch-MOD.MPQ` AND stage the identical file into the server `dbc/` folder.", "panel": "build" },
+    { "text": "DBC is read only at worldserver startup — `.reload` will NOT pick up the new price row — so fully **restart the worldserver** here.", "panel": "build" },
+    { "text": "Back in the **Database** Raw SQL tab, stock the vendor against the new price row. Run: `DELETE FROM npc_vendor WHERE entry = 900401; INSERT INTO npc_vendor (entry, slot, item, maxcount, incrtime, ExtendedCost) VALUES (900401, 0, 49623, 0, 0, 5000);` (sells item 49623 priced at ExtendedCost row 5000 = 50 Cheeky Coins).", "panel": "database", "cmd": "DELETE FROM npc_vendor WHERE entry = 900401; INSERT INTO npc_vendor (entry, slot, item, maxcount, incrtime, ExtendedCost) VALUES (900401, 0, 49623, 0, 0, 5000);" },
+    { "text": "Open the **Console** panel and hot-reload the vendor list (this one is reloadable — only the DBC needed the restart).", "panel": "console", "cmd": ".reload npc_vendor" },
+    { "text": "In the game client, spawn the Quartermaster, top yourself up with coins, then open the vendor and buy.", "panel": "in-game", "cmd": ".npc add 900401" },
+    { "text": "Give yourself coins, open the Quartermaster, and confirm the loop.", "panel": "in-game", "cmd": ".additem 91000 60", "verify": "The Quartermaster window shows the item priced as '50 [Cheeky Coin icon]' (no gold line); buying it removes 50 coins; and trying to sell a coin to any normal merchant shows NO sell value (SellPrice = 0), proving the gold-leak is closed." }
+  ]
+}

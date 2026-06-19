@@ -1,0 +1,16 @@
+{
+  "lesson": "27-events-triggers",
+  "title": "Schedule a festival and a walk-in buff",
+  "intro": "Build the 'Summer Bonfire Festival': a recurring weekend `game_event` (`90`) that spawns a **herald** and a **bonfire** only while active, plus an **area trigger** that buffs anyone who steps near the fire. It reuses an existing AreaTrigger id, so **no client patch** is needed.",
+  "steps": [
+    { "text": "Open the **Database** panel, Test connection, then in a Raw SQL tab against the **world** DB create the weekly two-day event window. Run: `INSERT INTO game_event (eventEntry,start_time,end_time,occurence,length,holiday,description,world_event,announce) VALUES (90,'2026-06-06 00:00:00','2035-01-01 00:00:00',10080,2880,0,'Summer Bonfire Festival',0,0);` (occurence 10080 min = weekly, must be >= length 2880 min = 2 days).", "panel": "database", "cmd": "INSERT INTO game_event (eventEntry,start_time,end_time,occurence,length,holiday,description,world_event,announce) VALUES (90,'2026-06-06 00:00:00','2035-01-01 00:00:00',10080,2880,0,'Summer Bonfire Festival',0,0);" },
+    { "text": "Open the **Scaffold** panel and generate the festival herald `creature_template` entry `700000` (level 80, gossip flag, model `21484`) into `20-source/sql/`. (TrinityCore: model goes in `creature_template.modelid1`; AzerothCore uses `creature_template_model`.)", "panel": "scaffold" },
+    { "text": "In the game client, spawn the herald at Stormwind so it gets a real GUID, then read that GUID.", "panel": "in-game", "cmd": ".npc add 700000" },
+    { "text": "Read the spawn's GUID for the event link.", "panel": "in-game", "cmd": ".npc info" },
+    { "text": "Back in the **Database** Raw SQL tab, bind the herald spawn to the event by its GUID (replace 7000000 with the GUID from `.npc info`). Run: `INSERT INTO game_event_creature (eventEntry,guid) VALUES (90, 7000000);`. Event tables for spawns link by GUID, not entry.", "panel": "database", "cmd": "INSERT INTO game_event_creature (eventEntry,guid) VALUES (90, 7000000);" },
+    { "text": "Find the area-trigger id beside the bonfire by walking through it with debug on, then note the printed id (the lesson uses `4079`).", "panel": "in-game", "cmd": ".debug areatrigger" },
+    { "text": "In the **Database** Raw SQL tab, bind that trigger to SmartAI and add the cast-on-cross action. Run: `INSERT INTO areatrigger_scripts (entry,ScriptName) VALUES (4079,'SmartTrigger');` then a `smart_scripts` row with `source_type=2`, `event_type=46` (OnTrigger), `action_type=11` (cast), `target_type=7` (the player who crossed).", "panel": "database", "cmd": "INSERT INTO areatrigger_scripts (entry,ScriptName) VALUES (4079,'SmartTrigger');" },
+    { "text": "Open the **Console** panel and reload the event schedule and the trigger scripts (no restart needed for these tables).", "panel": "console", "cmd": ".reload event" },
+    { "text": "Still in **Console**, force-start the festival now so you can test without waiting for the schedule.", "panel": "console", "cmd": ".event start 90", "verify": "Fly to Stormwind: the Festival Herald and Bonfire are now spawned (they were not before `.event start`), and stepping onto trigger 4079 reapplies the festival buff each time. `.event stop 90` despawns the herald and bonfire within seconds." }
+  ]
+}

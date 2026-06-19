@@ -1,0 +1,14 @@
+{
+  "lesson": "13-phasing-conditions",
+  "title": "Gate a gossip option and phase a player",
+  "intro": "**Phasing** shows different players different worlds at the same coordinates; **conditions** are a no-code gate on gossip, vendors, loot and more. You'll hide a gossip option until a quest is done, then flip a player's phase on turn-in — and make it persist across relogs.",
+  "steps": [
+    { "text": "In **Database** → **Raw SQL** (world DB), add the gossip gate. Insert into `conditions`: `SourceTypeOrReferenceId 15` (gossip), `SourceGroup 60000` (menu id), `SourceEntry 1` (option index), `ConditionTypeOrReference 8` (QUESTREWARDED), `ConditionValue1 800012`, `NegativeCondition 0`, with a clear `Comment`. Use the dry-run preview, then apply.", "panel": "database" },
+    { "text": "Optionally add a vendor gate too: `conditions` row `SourceType 19` (NPC_VENDOR), `SourceGroup 800040` (vendor **entry**, not guid), `SourceEntry 800050` (item), `ConditionType 5` (REPUTATION_RANK), `Value1 1099` (faction), `Value2 224` (Honored+ bitmask). Apply.", "panel": "database" },
+    { "text": "Place the spawns in-game, then phase them by guid: the burning-village spawns get `phaseMask 1`, the rebuilt spawns get `phaseMask 2`, and any shared prop (a sign) gets `phaseMask 3` (1+2 so it appears in both).", "panel": "in-game", "cmd": ".npc add 800040" },
+    { "text": "Back in **Database** → **Raw SQL**, run the `UPDATE creature SET phaseMask=... WHERE guid IN (...)` statements for the spawns you just added.", "panel": "database" },
+    { "text": "In **Scripts**, write the Eluna phasing script: on quest turn-in (`RegisterPlayerEvent(8, ...)`) call `player:SetPhaseMask(2, true)`, and on login (`RegisterPlayerEvent(3, ...)`) re-derive the phase from quest status so it **persists** (SetPhaseMask is not saved to DB). Save into `20-source/lua/`.", "panel": "scripts" },
+    { "text": "In **Console**, apply conditions live and load the script. Note: spawn phaseMask edits need a fresh spawn, not a reload.", "panel": "console", "cmd": ".reload conditions; reload eluna" },
+    { "text": "Test on a brand-new character (clean quest log, guaranteed phase 1).", "panel": "in-game", "verify": "The gated gossip option is absent and the village is in its 'before' state; after completing quest 800012 the scene swaps live, the option appears, and a relog keeps the new phase." }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "lesson": "01-engine",
+  "title": "Stand up your dev realm and rename an NPC live",
+  "intro": "Bring a 3.3.5a server under AzerothForge's control, make a GM account, log in, and change live game content with **zero restarts** — the dev rhythm every later quest rides on.",
+  "steps": [
+    { "text": "Open the **Dashboard** and set the **Core** toggle to match your server (AzerothCore = `acore_world`, TrinityCore = `world`). Confirm AzerothForge detected your engine folder under `10-engine/`.", "panel": "dashboard" },
+    { "text": "Open **Database** and click **Test connection** against the **world** DB. Green means the worldserver's MySQL is up and AzerothForge can reach the three databases (auth / characters / world).", "panel": "database" },
+    { "text": "Open **Console** (SOAP GM commands) and create your GM account, then grant admin on all realms.", "panel": "console", "cmd": "account create modadmin SuperStrongPass1" },
+    { "text": "Set the GM level (this writes the `gmlevel` row in `account_access`).", "panel": "console", "cmd": "account set gmlevel modadmin 3 -1" },
+    { "text": "Verify the realm points home so the client can enter the world. In **Database → Raw SQL**, run against the **auth** DB: `UPDATE realmlist SET address='127.0.0.1', localAddress='127.0.0.1', port=8085 WHERE id=1;` (make sure `RealmID` in worldserver.conf equals this `id`).", "panel": "database" },
+    { "text": "Edit a real template live. In **Database**, search `creature_template` for entry `2673` (Target Dummy), inline-edit `name` to `ModKit Test Dummy`, preview the dry-run UPDATE, then **Apply** it to the world DB.", "panel": "database" },
+    { "text": "Reload the table so the server sees the rename — no restart.", "panel": "console", "cmd": ".reload creature_template" },
+    { "text": "In the WoW client, log in as `modadmin`, enable GM mode, and spawn the dummy.", "panel": "in-game", "cmd": ".gm on", "verify": "After `.npc add 2673` a creature labelled \"ModKit Test Dummy\" appears at your feet — you changed live content with zero restarts." }
+  ]
+}

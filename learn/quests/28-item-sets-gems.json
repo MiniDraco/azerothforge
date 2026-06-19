@@ -1,0 +1,16 @@
+{
+  "lesson": "28-item-sets-gems",
+  "title": "Build a socketed set piece + gem",
+  "intro": "Wire all four systems into one build: a 2-piece set (helm + shoulders) where the helm has a **red socket** and a **socket bonus**, plus a custom **+20 Agility red gem**. The stat-granting chain is `item_template` -> DBC -> `SpellItemEnchantment.dbc`. Every DBC must ship to BOTH client and server.",
+  "steps": [
+    { "text": "Open the **Scaffold** panel and generate three `item_template` rows into `20-source/sql/`: helm `700010`, shoulders `700011` (both `itemset = 1500`), and the gem `700012` (`class = 3`, `GemProperties = 4000`).", "panel": "scaffold" },
+    { "text": "Open the **Database** panel, Test connection, then in a Raw SQL tab against the **world** DB set the helm's socket + bonus. Run: `UPDATE item_template SET socketColor_1 = 2, socketContent_1 = 1, socketBonus = 5001 WHERE entry = 700010;` (red socket; socketContent must be 1 or the hole won't render).", "panel": "database", "cmd": "UPDATE item_template SET socketColor_1 = 2, socketContent_1 = 1, socketBonus = 5001 WHERE entry = 700010;" },
+    { "text": "Open the **DBC** panel and edit `SpellItemEnchantment.dbc`. Add row `5000` (the gem stats): `Effect[0]=5` (stat), `EffectPointsMin[0]=20`, `EffectPointsMax[0]=20`, `EffectArg[0]=3` (Agility), `Name_Lang[0]='+20 Agility'`, `Charges=0`. Save.", "panel": "dbc" },
+    { "text": "Still in the **DBC** panel, add row `5001` to `SpellItemEnchantment.dbc` (the socket bonus): `Effect[0]=5`, `EffectPointsMin[0]=8`, `EffectPointsMax[0]=8`, `EffectArg[0]=19` (Crit rating), `Name_Lang[0]='+8 Critical Strike Rating'`, `Charges=0`. Save.", "panel": "dbc" },
+    { "text": "Open `GemProperties.dbc` in the **DBC** panel and add row `4000`: `Enchant_Id = 5000`, `Type = 2` (red), `Maxcount_Inv = 0`, `Maxcount_Item = 0`. This is what turns item 700012 into a usable red gem. Save.", "panel": "dbc" },
+    { "text": "Open `ItemSet.dbc` in the **DBC** panel and add row `1500`: `Name_Lang[0]='Regalia of the Cheeky Bugger'`, `ItemID[0]=700010`, `ItemID[1]=700011`, `SetSpellID[0]=<a real/cloned +crit aura>`, `SetThreshold[0]=2`. Save.", "panel": "dbc" },
+    { "text": "Open the **Build** panel and run `build.ps1` to pack the edited DBCs into `patch-MOD.MPQ` (client) and stage the same files into the server `dbc/` (server) — DBCs MUST be byte-identical on both sides.", "panel": "build" },
+    { "text": "DBCs are read once at startup and are never hot-reloaded, so fully **restart the worldserver** (and re-ship the client MPQ). A `.reload` will NOT pick up DBC edits.", "panel": "build" },
+    { "text": "In the game client, give yourself all three items and test (helm, shoulders, then one gem).", "panel": "in-game", "cmd": ".additem 700010", "verify": "Equipping helm + shoulders shows the green '(2) Set:' line and the bonus aura in your buff bar; right-clicking the gem into the helm's red socket adds '+20 Agility' (and your Agility rises by 20) and lights the 'Socket Bonus: +8 Critical Strike Rating' from grey to active." }
+  ]
+}

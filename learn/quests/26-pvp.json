@@ -1,0 +1,16 @@
+{
+  "lesson": "26-pvp",
+  "title": "Tune, reward, and queue PvP",
+  "intro": "PvP work has three levels: **tune** `worldserver.conf`, **reward** it with an honor vendor, and **script** custom matches. You'll do the practical core here — a 3x-honor config, a stock-honor vendor, and a Battlemaster that queues Warsong Gulch — using safe custom ids `900261`/`900262`.",
+  "steps": [
+    { "text": "Open the **Assets** panel and edit `worldserver.conf` (NOT the `.dist`). Set `Rate.Honor = 3`, `Battleground.QueueAnnouncer.Enable = 1`, `Battleground.TrackDeserters.Enable = 1`, `Arena.ArenaSeason.ID = 8`, `Arena.ArenaSeason.InProgress = 1`. Save.", "panel": "assets" },
+    { "text": "These keys are startup-only, so rebuild/restart the worldserver from the **Build** panel (a `.reload config` will NOT pick up `Rate.Honor`).", "panel": "build" },
+    { "text": "Open the **Scaffold** panel, generate a vendor creature `900261` 'Quartermaster Vex' (faction `35`), and a Battlemaster `900262` 'Warmaster Grok' into `20-source/sql/`.", "panel": "scaffold" },
+    { "text": "Open the **Database** panel, Test connection, then in a Raw SQL tab against the **world** DB set the vendor flags and stock. Run: `UPDATE creature_template SET npcflag = 129 WHERE entry = 900261;` then `DELETE FROM npc_vendor WHERE entry = 900261;` and `INSERT INTO npc_vendor (entry, slot, item, maxcount, incrtime, ExtendedCost) VALUES (900261, 0, 40395, 0, 0, 1813);` (stock honor ExtendedCost, no client patch).", "panel": "database", "cmd": "UPDATE creature_template SET npcflag = 129 WHERE entry = 900261; DELETE FROM npc_vendor WHERE entry = 900261; INSERT INTO npc_vendor (entry, slot, item, maxcount, incrtime, ExtendedCost) VALUES (900261, 0, 40395, 0, 0, 1813);" },
+    { "text": "In the same Raw SQL tab, zero the gold price so honor isn't doubled, and wire the Battlemaster to Warsong Gulch (bg id `2`). Run: `UPDATE item_template SET BuyPrice = 0 WHERE entry = 40395;` then `UPDATE creature_template SET npcflag = 1048576 WHERE entry = 900262;` and `DELETE FROM battlemaster_entry WHERE entry = 900262; INSERT INTO battlemaster_entry (entry, bg_template) VALUES (900262, 2);`. (TrinityCore: column is `bgTypeId`.)", "panel": "database", "cmd": "UPDATE item_template SET BuyPrice = 0 WHERE entry = 40395; UPDATE creature_template SET npcflag = 1048576 WHERE entry = 900262; DELETE FROM battlemaster_entry WHERE entry = 900262; INSERT INTO battlemaster_entry (entry, bg_template) VALUES (900262, 2);" },
+    { "text": "Open the **Console** panel and hot-reload the changed tables (no restart needed for SQL).", "panel": "console", "cmd": ".reload creature_template" },
+    { "text": "Still in **Console**, reload the vendor list so Vex's stock loads.", "panel": "console", "cmd": ".reload npc_vendor" },
+    { "text": "In the game client, spawn the two NPCs facing where you stand.", "panel": "in-game", "cmd": ".npc add 900261" },
+    { "text": "Spawn the Battlemaster, then right-click each NPC to test.", "panel": "in-game", "cmd": ".npc add 900262", "verify": "Vex's vendor window prices the weapon in HONOR only (no gold line, because BuyPrice=0 + ExtendedCost 1813), and right-clicking Warmaster Grok opens the battleground window whose 'Join Battle' queues you for Warsong Gulch." }
+  ]
+}

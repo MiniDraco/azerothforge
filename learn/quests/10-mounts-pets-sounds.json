@@ -1,0 +1,16 @@
+{
+  "lesson": "10-mounts-pets-sounds",
+  "title": "Build a custom mount and a boss roar",
+  "intro": "A mount, a pet, and a sound are all just **references** — an item teaches a spell, the spell summons a model or critter, and a `SoundEntries.dbc` id gives a boss its voice. You'll wire a mount item plus a yell-on-pull boss in AzerothForge and verify both in-game.",
+  "steps": [
+    { "text": "In **DBC**, open `Spell.dbc` and **duplicate** an existing 100%-ground mount spell. Set `ID 800600`, `SpellName 'Cheeky Charger'`, `Effect[0] = 78` (SummonMount), `EffectMiscValue[0]` = your ride's CreatureDisplayInfo id, and keep its `Effect[1]` speed aura (`EffectApplyAuraName 32`, BasePoints `99`). **Save**. Server side: on **AzerothCore** add the same spell to the `spell_dbc` world table; on **TrinityCore** copy the patched `Spell.dbc` into `data/dbc/` (spells load at startup, not via reload). The client `Spell.dbc` row is required either way.", "panel": "dbc" },
+    { "text": "Open **Scaffold**, **Item** tab. Make the reins: Entry `90050`, Name `Reins of the Cheeky Charger`, Class `15` (Misc), Subclass `5` (Mount), Quality `4`, and the on-use teach fields `spellid_1 = 800600`, `spelltrigger_1 = 0`, `spellcharges_1 = 0` (learn forever), `bonding = 1`. **Generate SQL**.", "panel": "scaffold" },
+    { "text": "Open **Scaffold**, **Creature** tab. Make the boss: Entry `900220`, Name `The Cheeky One`, a level-80 hostile model, `faction 14`, and set `AIName = SmartAI` so it can yell. **Generate SQL**.", "panel": "scaffold" },
+    { "text": "Add the audio: drop `cheeky_roar.ogg` into `20-source/client/Sound/Custom/`, then in **DBC** add a `SoundEntries.dbc` row `ID 40050`, `SoundType 11` (NPC), `File[0] = cheeky_roar.ogg`, `DirectoryBase = Sound\\Custom`, `Volume 1.0`. **Save**.", "panel": "dbc" },
+    { "text": "In **Scripts** (SQL editor), add the boss line and a SmartAI trigger: `creature_text` row (CreatureID `900220`, GroupID `0`, Type `1` yell, `Sound 40050`) and a `smart_scripts` row (entryorguid `900220`, event_type `4` AGGRO, action_type `1` TALK, action_param1 `0`). Save into `20-source/sql/`.", "panel": "scripts" },
+    { "text": "Open **Database** and run the item, creature, `creature_text`, and `smart_scripts` SQL against the `world` DB.", "panel": "database" },
+    { "text": "Run **Build** to convert audio, pack `patch-MOD.MPQ` (carrying the `Spell.dbc` + `SoundEntries.dbc` + `.ogg`), and stage the client patch. Install the patch in your client.", "panel": "build" },
+    { "text": "In **Console**, reload the world tables so the server sees everything.", "panel": "console", "cmd": ".reload item_template; .reload creature_template; .reload creature_text; .reload smart_scripts" },
+    { "text": "In-game: learn the mount, then pull the boss.", "panel": "in-game", "cmd": ".additem 90050", "verify": "/use the reins to learn `Cheeky Charger`, cast it and mount up at 100% speed; then `.npc add 900220` and pull it — it yells the line AND you hear cheeky_roar.ogg." }
+  ]
+}

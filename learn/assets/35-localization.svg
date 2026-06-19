@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 470" font-family="Segoe UI, sans-serif">
+  <defs>
+    <marker id="ar" markerWidth="10" markerHeight="10" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#f43438"/></marker>
+    <style>
+      .title{fill:#ffb454;font-size:12px;font-weight:700;}
+      .t{fill:#e6e6e6;font-weight:700;font-size:12px;}
+      .s{fill:#9aa3b2;font-size:10px;}
+      .code{fill:#7fd1ff;font-size:9.5px;font-family:Consolas,monospace;}
+      .accent{fill:#f43438;font-size:10px;font-weight:700;}
+    </style>
+  </defs>
+  <rect width="880" height="470" fill="#0e0f13"/>
+  <text x="440" y="28" fill="#fff" font-size="15" font-weight="800" text-anchor="middle">How WoW 3.3.5a serves localized text — two parallel pipelines</text>
+  <text x="440" y="46" class="s" text-anchor="middle">The client tells the server its locale; server-side DB text and client-side DBC text each have their own translation slots.</text>
+
+  <!-- Client locale source -->
+  <rect x="20" y="70" width="200" height="118" rx="10" fill="#1b1e26" stroke="#2a2f3a"/>
+  <text class="title" x="34" y="92">CLIENT (Config.wtf)</text>
+  <text class="code" x="34" y="112">SET locale "frFR"</text>
+  <text class="s" x="34" y="132">reads Data\frFR\ MPQs</text>
+  <text class="s" x="34" y="150">sends a locale index to</text>
+  <text class="s" x="34" y="166">the server on login:</text>
+  <text class="accent" x="34" y="182">frFR = index 3</text>
+
+  <!-- arrow to server -->
+  <line x1="220" y1="129" x2="300" y2="129" stroke="#f43438" stroke-width="2" marker-end="url(#ar)"/>
+  <text class="s" x="228" y="122">locale index</text>
+
+  <!-- DB pipeline -->
+  <rect x="300" y="62" width="560" height="178" rx="10" fill="#13161d" stroke="#2a2f3a"/>
+  <text class="title" x="316" y="84">SERVER-SIDE TEXT  ·  world DB  ·  *_locale tables</text>
+
+  <rect x="316" y="98" width="250" height="60" rx="8" fill="#1b1e26" stroke="#2a2f3a"/>
+  <text class="t" x="330" y="118">creature_template</text>
+  <text class="s" x="330" y="136">Name / Title  (English base row)</text>
+  <text class="s" x="330" y="150">always present, locale 0</text>
+
+  <line x1="566" y1="128" x2="606" y2="128" stroke="#f43438" stroke-width="2" marker-end="url(#ar)"/>
+
+  <rect x="606" y="98" width="238" height="60" rx="8" fill="#1b1e26" stroke="#2a2f3a"/>
+  <text class="t" x="620" y="118">creature_template_locale</text>
+  <text class="code" x="620" y="136">(entry, locale='frFR', Name…)</text>
+  <text class="s" x="620" y="150">one row per language</text>
+
+  <text class="s" x="316" y="180">Same pattern for: item_template_locale · quest_template_locale · gossip_menu_option_locale</text>
+  <text class="s" x="316" y="196">npc_text_locale · page_text_locale · points_of_interest_locale · quest_offer_reward_locale …</text>
+  <text class="accent" x="316" y="220">Match found for client locale -&gt; send translated. No match -&gt; fall back to English base row.</text>
+
+  <!-- DBC pipeline -->
+  <rect x="300" y="256" width="560" height="190" rx="10" fill="#13161d" stroke="#2a2f3a"/>
+  <text class="title" x="316" y="278">CLIENT-SIDE TEXT  ·  DBC files  ·  _Lang_&lt;locale&gt; columns</text>
+
+  <rect x="316" y="292" width="528" height="74" rx="8" fill="#1b1e26" stroke="#2a2f3a"/>
+  <text class="t" x="330" y="312">Spell.dbc  ·  Achievement.dbc  ·  Faction.dbc  ·  GameObjectDisplayInfo …</text>
+  <text class="code" x="330" y="332">Name_Lang_enUS | Name_Lang_frFR | Name_Lang_deDE | … (16 slots + flags)</text>
+  <text class="s" x="330" y="352">one wide row; the client picks the column matching its set locale</text>
+
+  <text class="s" x="316" y="388">Edited in WDBX Editor, then shipped inside a patch MPQ that the client loads at startup.</text>
+  <rect x="316" y="400" width="250" height="34" rx="8" fill="#241316" stroke="#5a2a2e"/>
+  <text class="accent" x="330" y="421">patch-frFR-Z.MPQ  -&gt;  Data\frFR\</text>
+  <rect x="594" y="400" width="250" height="34" rx="8" fill="#241316" stroke="#5a2a2e"/>
+  <text class="accent" x="608" y="421">patch-Z.MPQ  -&gt;  Data\  (enUS/enGB)</text>
+
+  <!-- client back-link -->
+  <line x1="120" y1="188" x2="120" y2="415" stroke="#2a2f3a" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <line x1="120" y1="415" x2="312" y2="415" stroke="#2a2f3a" stroke-width="1.5" stroke-dasharray="4 4" marker-end="url(#ar)"/>
+  <text class="s" x="34" y="240">The same locale</text>
+  <text class="s" x="34" y="256">setting also routes</text>
+  <text class="s" x="34" y="272">which MPQ folder</text>
+  <text class="s" x="34" y="288">the client reads.</text>
+</svg>

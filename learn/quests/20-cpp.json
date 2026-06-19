@@ -1,0 +1,44 @@
+{
+  "lesson": "20-cpp",
+  "title": "Compile a ScriptedAI boss into the core",
+  "intro": "C++ scripts aren't loaded on top of the server like Lua - they're **compiled into** the worldserver binary. This quest takes a `ScriptedAI` + EventMap boss (the Cheeky Alpha Wolf, entry **900100**) from source to a pull-able encounter. Remember: there is NO hot reload for C++ - every change is a recompile + restart.",
+  "steps": [
+    {
+      "text": "Open the boss source in the Scripts panel. The struct npc_cheeky_wolf inherits ScriptedAI: Reset() clears state, JustEngagedWith() schedules opening abilities on the EventMap (events.ScheduleEvent(EVENT_CLAW, 6s)), UpdateAI(diff) drives events.Update + ExecuteEvent and a HealthBelowPct(25) enrage phase, and JustDied() yells. The loader calls RegisterCreatureAI(npc_cheeky_wolf) - NOT `new` - so the per-spawn factory is generated.",
+      "panel": "scripts"
+    },
+    {
+      "text": "Place the AI in a module so core updates don't clobber it. The .cpp goes at modules/mod-cheeky/src/cheeky_boss.cpp, and the module entry modules/mod-cheeky/src/mod_cheeky.cpp must define Addmod_cheekyScripts() (the name must be Add<dirname-without-mod->Scripts) which calls your Addcheeky_bossScripts() loader.",
+      "panel": "assets"
+    },
+    {
+      "text": "Create the creature the script binds to. Use the safe custom range (900000+) and set ScriptName to match the registered struct name exactly.",
+      "panel": "database",
+      "cmd": "INSERT INTO creature_template (entry, name, minlevel, maxlevel, faction, ScriptName) VALUES (900100, 'Cheeky Alpha Wolf', 80, 80, 14, 'npc_cheeky_wolf');"
+    },
+    {
+      "text": "Give it the lines Talk() will speak - creature_text groups 0/1/2 = SAY_AGGRO / SAY_PHASE / SAY_DEATH. Without these rows the Talk() calls are silent.",
+      "panel": "database",
+      "cmd": "INSERT INTO creature_text (CreatureID, GroupID, ID, Text, Type) VALUES (900100,0,0,'The pack hungers!',12),(900100,1,0,'You only make me ANGRIER!',12),(900100,2,0,'The hunt... ends...',12);"
+    },
+    {
+      "text": "Re-run CMake first (adding a NEW .cpp always needs a CMake regenerate or it's never compiled), then compile, then INSTALL. make without make install leaves the new binary in the build dir while the server runs the old installed one. Docker users: ./acore.sh docker build.",
+      "panel": "tools"
+    },
+    {
+      "text": "Run the build/compile from the Build panel and watch for '[100%] Built target worldserver'. This is the step that has no shortcut - C++ has no .reload, unlike .reload eluna for Lua.",
+      "panel": "build"
+    },
+    {
+      "text": "Restart the worldserver (the running process won't pick up new code otherwise) and watch the console for 'Loading C++ scripts' and the ABSENCE of 'ScriptName npc_cheeky_wolf ... not found'. Then re-read the DB link.",
+      "panel": "console",
+      "cmd": ".reload creature_template"
+    },
+    {
+      "text": "Spawn the boss and pull it.",
+      "panel": "console",
+      "cmd": ".npc add 900100",
+      "verify": "On pull it yells 'The pack hungers!', casts Claw ~every 8s and AoE Howl ~every 18s; at 25% HP it yells 'You only make me ANGRIER!' and enrages; on death it yells 'The hunt... ends...'. If it acts like a vanilla mob, the AI was registered with `new` instead of RegisterCreatureAI, or the ScriptName doesn't match."
+    }
+  ]
+}

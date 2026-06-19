@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 470" font-family="Segoe UI, sans-serif">
+  <defs>
+    <marker id="a" markerWidth="9" markerHeight="9" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#f43438"/></marker>
+    <style>
+      .b{fill:#1b1e26;stroke:#2a2f3a;stroke-width:1.5;}
+      .t{fill:#e6e6e6;font-weight:700;font-size:13px;}
+      .s{fill:#9aa3b2;font-size:10.5px;}
+      .ar{stroke:#f43438;stroke-width:2;fill:none;}
+      .hd{fill:#ffb454;font-size:12px;font-weight:700;}
+      .lbl{fill:#ffb454;font-size:10px;font-weight:700;}
+    </style>
+  </defs>
+  <rect width="900" height="470" fill="#0e0f13"/>
+  <text x="450" y="28" fill="#ffffff" font-size="16" font-weight="800" text-anchor="middle">Item Sets, Sockets &amp; Gems data flow (3.3.5a)</text>
+
+  <!-- item_template center -->
+  <rect class="b" x="350" y="190" width="200" height="92" rx="10" stroke="#f43438"/>
+  <text class="hd" x="368" y="214">item_template</text>
+  <text class="t" x="368" y="236">world DB (SQL)</text>
+  <text class="s" x="368" y="254">itemset, class=3 (gem),</text>
+  <text class="s" x="368" y="269">socketColor_1..3, socketBonus</text>
+
+  <!-- ItemSet.dbc top-left -->
+  <rect class="b" x="40" y="70" width="200" height="92" rx="10"/>
+  <text class="hd" x="58" y="94">ItemSet.dbc</text>
+  <text class="t" x="58" y="116">the set definition</text>
+  <text class="s" x="58" y="134">ItemID[0..9] = pieces</text>
+  <text class="s" x="58" y="150">SetSpellID[] + SetThreshold[]</text>
+
+  <!-- Spell (set bonus) far-left -->
+  <rect class="b" x="40" y="200" width="200" height="78" rx="10"/>
+  <text class="hd" x="58" y="224">Spell.dbc</text>
+  <text class="t" x="58" y="246">set bonus = an aura</text>
+  <text class="s" x="58" y="264">"+10% crit at 4 pieces"</text>
+
+  <!-- GemProperties top-right -->
+  <rect class="b" x="660" y="70" width="200" height="92" rx="10"/>
+  <text class="hd" x="678" y="94">GemProperties.dbc</text>
+  <text class="t" x="678" y="116">gem -&gt; enchant link</text>
+  <text class="s" x="678" y="134">Enchant_Id, Type (color),</text>
+  <text class="s" x="678" y="150">Min_Item_Level (meta)</text>
+
+  <!-- SpellItemEnchantment right -->
+  <rect class="b" x="660" y="200" width="200" height="110" rx="10" stroke="#f43438"/>
+  <text class="hd" x="678" y="224">SpellItemEnchantment.dbc</text>
+  <text class="t" x="678" y="246">the actual effect</text>
+  <text class="s" x="678" y="264">Effect[0..2] = +stats / proc</text>
+  <text class="s" x="678" y="280">EffectPointsMin[] = amount</text>
+  <text class="s" x="678" y="296">EffectArg[] = stat type</text>
+
+  <!-- socketBonus output bottom -->
+  <rect class="b" x="350" y="360" width="200" height="78" rx="10"/>
+  <text class="hd" x="368" y="384">socketBonus</text>
+  <text class="t" x="368" y="406">bonus if colors match</text>
+  <text class="s" x="368" y="424">-&gt; a SpellItemEnchantment id</text>
+
+  <!-- meta gem requirements bottom-left -->
+  <rect class="b" x="40" y="340" width="240" height="90" rx="10"/>
+  <text class="hd" x="58" y="364">Meta gem requirements</text>
+  <text class="t" x="58" y="386">GemProperties + Item_Class.dbc</text>
+  <text class="s" x="58" y="404">"requires 2 red, 1 blue"</text>
+  <text class="s" x="58" y="420">activated only if met</text>
+
+  <!-- player output bottom-right -->
+  <rect class="b" x="620" y="360" width="240" height="78" rx="10"/>
+  <text class="hd" x="638" y="384">Equipped player</text>
+  <text class="t" x="638" y="406">stats + auras applied</text>
+  <text class="s" x="638" y="424">client + server must share DBCs</text>
+
+  <!-- arrows -->
+  <path class="ar" d="M240,116 C300,116 300,200 348,210" marker-end="url(#a)"/>
+  <text class="lbl" x="270" y="150">itemset id</text>
+
+  <path class="ar" d="M140,200 L140,166" marker-end="url(#a)"/>
+  <text class="lbl" x="150" y="190">SetSpellID</text>
+
+  <path class="ar" d="M660,116 C600,116 600,200 552,210" marker-end="url(#a)"/>
+  <text class="lbl" x="588" y="150" text-anchor="end">gem class=3</text>
+
+  <path class="ar" d="M760,162 L760,196" marker-end="url(#a)"/>
+  <text class="lbl" x="770" y="186">Enchant_Id</text>
+
+  <path class="ar" d="M550,250 L658,250" marker-end="url(#a)"/>
+  <text class="lbl" x="604" y="242" text-anchor="middle">socket -&gt; gem</text>
+
+  <path class="ar" d="M450,282 L450,358" marker-end="url(#a)"/>
+  <text class="lbl" x="460" y="324">socketBonus</text>
+
+  <path class="ar" d="M280,386 L348,392" marker-end="url(#a)"/>
+
+  <path class="ar" d="M860,255 C885,255 885,399 862,399" marker-end="url(#a)"/>
+
+  <path class="ar" d="M240,250 L348,240" marker-end="url(#a)"/>
+</svg>

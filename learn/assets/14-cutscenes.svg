@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 340" font-family="Segoe UI, sans-serif">
+  <defs>
+    <marker id="a2" markerWidth="9" markerHeight="9" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#f43438"/></marker>
+    <style>
+      .b{fill:#1b1e26;stroke:#2b303c;stroke-width:1.5;}
+      .t{fill:#fff;font-weight:700;font-size:13px;} .s{fill:#9aa3b2;font-size:11px;}
+      .ar{stroke:#f43438;stroke-width:2;fill:none;} .hd{fill:#ffb454;font-size:11px;font-weight:700;}
+      .lbl{fill:#ffb454;font-size:10px;font-weight:700;}
+    </style>
+  </defs>
+  <rect width="820" height="340" fill="#0e0f13"/>
+  <text x="410" y="24" fill="#fff" font-size="15" font-weight="800" text-anchor="middle">Two roads to a cutscene</text>
+
+  <!-- Trigger -->
+  <rect class="b" x="20" y="140" width="140" height="64" rx="10" stroke="#f43438"/>
+  <text class="t" x="38" y="168">Trigger (Eluna)</text>
+  <text class="s" x="38" y="188">quest accept / gossip /</text>
+  <text class="s" x="38" y="200">enter zone / .command</text>
+
+  <!-- Approach A lane -->
+  <text class="hd" x="230" y="58">APPROACH A — Eluna "director" (server-side, dynamic)</text>
+  <rect class="b" x="230" y="70" width="160" height="60" rx="10"/>
+  <text class="t" x="246" y="94">1. Take control</text>
+  <text class="s" x="246" y="112">CinematicMode + Rooted</text>
+  <text class="s" x="246" y="124">+ ClientControl(false)</text>
+
+  <rect class="b" x="410" y="70" width="170" height="60" rx="10"/>
+  <text class="t" x="426" y="94">2. Choreograph</text>
+  <text class="s" x="426" y="112">MoveTo / Yell / CastSpell</text>
+  <text class="s" x="426" y="124">PlayDirectSound / summon</text>
+
+  <rect class="b" x="600" y="70" width="160" height="60" rx="10"/>
+  <text class="t" x="616" y="94">3. Release</text>
+  <text class="s" x="616" y="112">unroot + control back</text>
+  <text class="s" x="616" y="124">despawn actors</text>
+
+  <path class="ar" d="M390,100 L408,100" marker-end="url(#a2)"/>
+  <path class="ar" d="M580,100 L598,100" marker-end="url(#a2)"/>
+  <path class="ar" d="M160,160 C195,160 195,100 228,100" marker-end="url(#a2)"/>
+  <text class="lbl" x="170" y="120">SetCinematicMode(true)</text>
+
+  <!-- phasing note for A -->
+  <rect class="b" x="410" y="142" width="170" height="34" rx="8"/>
+  <text class="s" x="426" y="164">phase actors → only watcher sees</text>
+
+  <!-- Approach B lane -->
+  <text class="hd" x="230" y="240">APPROACH B — DBC camera flight (client-side, baked)</text>
+  <rect class="b" x="230" y="252" width="170" height="60" rx="10"/>
+  <text class="t" x="246" y="276">CinematicSequences.dbc</text>
+  <text class="s" x="246" y="296">seqId → Camera[0..7]</text>
+
+  <rect class="b" x="420" y="252" width="160" height="60" rx="10"/>
+  <text class="t" x="436" y="276">CinematicCamera.dbc</text>
+  <text class="s" x="436" y="296">model + root X/Y/Z</text>
+
+  <rect class="b" x="600" y="252" width="160" height="60" rx="10"/>
+  <text class="t" x="616" y="276">camera .m2</text>
+  <text class="s" x="616" y="296">keyframed flight path</text>
+
+  <path class="ar" d="M400,282 L418,282" marker-end="url(#a2)"/>
+  <path class="ar" d="M580,282 L598,282" marker-end="url(#a2)"/>
+  <path class="ar" d="M160,184 C195,184 195,282 228,282" marker-end="url(#a2)"/>
+  <text class="lbl" x="168" y="234">SendCinematicStart(seqId)</text>
+</svg>

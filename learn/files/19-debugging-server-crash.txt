@@ -1,0 +1,70 @@
+=====================================================================
+ 19-debugging-server-crash.txt
+ Getting a usable backtrace when the WORLDSERVER itself crashes.
+ (Different problem from a client #132 - this is the server binary
+  dying.) Covers Linux (GDB) and Windows (.dmp + Visual Studio),
+  AzerothCore and TrinityCore.
+=====================================================================
+
+SYMPTOMS that mean "the server crashed", not "a script errored":
+  - the worldserver console window vanishes / process exits
+  - players all disconnect at once with "world server is down"
+  - systemd/pm2/screen shows the process restarted
+A C++ null-deref, a bad SmartAI action, or a malformed packet can do this.
+
+---------------------------------------------------------------------
+LINUX - build with symbols, then catch the crash with GDB
+---------------------------------------------------------------------
+1) Build with debug info (so the backtrace has names, not addresses):
+     cmake .. -DCMAKE_BUILD_TYPE=RelWithDebInfo -DWITH_WARNINGS=1
+     # Debug is even more verbose but much slower; RelWithDebInfo is the
+     # sweet spot for a live server you still need to play on.
+
+2) Run worldserver UNDER gdb so it stops at the crash:
+     gdb ./worldserver
+     (gdb) run
+     ... server runs, then crashes ...
+     (gdb) backtrace full      # or: bt full
+     (gdb) thread apply all bt # all threads, for deadlocks/hangs
+   Copy the top ~20 frames - that names the function/file/line that died.
+
+3) Or post-mortem from a core dump (no need to keep gdb attached):
+     ulimit -c unlimited                 # enable core files for this shell
+     ./worldserver                       # let it crash -> writes 'core'
+     gdb ./worldserver core
+     (gdb) bt full
+   If no core file appears, check: /proc/sys/kernel/core_pattern,
+   and that the cwd is writable.
+
+4) AzerothCore ships a helper script: ./acore.sh or the contrib gdb
+   wrapper that auto-attaches and dumps a backtrace to a file on crash -
+   handy for an unattended live realm. TrinityCore historically shipped
+   a Crashes/ folder + a *.txt backtrace when built with -DWITH_COREDEBUG.
+
+---------------------------------------------------------------------
+WINDOWS - read the .dmp with the matching .pdb
+---------------------------------------------------------------------
+1) Build in Visual Studio as RelWithDebInfo (generates worldserver.pdb).
+2) On crash, a minidump (.dmp) is written next to worldserver.exe.
+3) Double-click the .dmp in Visual Studio -> "Debug with Native Only".
+   VS uses the .pdb to show the exact crashing line and call stack.
+   KEEP the .pdb that matches the EXACT build - a mismatched .pdb gives
+   garbage frames. Rebuild = new .pdb.
+
+---------------------------------------------------------------------
+NARROWING a crash you can't read
+---------------------------------------------------------------------
+  - If it crashes right after a specific creature/spell/script, disable
+    that one (clear AIName / smart_scripts row, .reload) and see if the
+    crash stops - binary-search the data the same way you would a model pack.
+  - Turn up Logger.scripts / Logger.server to Debug (2) in worldserver.conf
+    (see 19-debugging-worldserver.conf): the LAST lines before the crash
+    in Server.log often name the culprit map/creature/spell.
+  - A crash that ONLY happens with players online + a custom packet handler
+    is usually a missing bounds check on client input - never trust packet
+    sizes.
+
+=====================================================================
+ RULE: a crash with no symbols is unfixable noise. Build RelWithDebInfo
+ ONCE up front so that when it dies, you get a name instead of 0x7ff...
+=====================================================================

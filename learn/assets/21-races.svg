@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" font-family="Segoe UI, sans-serif">
+  <defs>
+    <marker id="rc" markerWidth="9" markerHeight="9" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#f43438"/></marker>
+    <style>
+      .b{fill:#1b1e26;stroke:#2b303c;stroke-width:1.5;}
+      .t{fill:#fff;font-weight:700;font-size:13px;} .s{fill:#9aa3b2;font-size:11px;}
+      .ar{stroke:#f43438;stroke-width:2;fill:none;} .hd{fill:#ffb454;font-size:11px;font-weight:700;}
+    </style>
+  </defs>
+  <rect width="800" height="400" fill="#0e0f13"/>
+  <text x="400" y="26" fill="#fff" font-size="14" font-weight="800" text-anchor="middle">The Race Web: Client DBCs (looks) + Server SQL (start)</text>
+
+  <!-- ChrRaces hub -->
+  <rect class="b" x="300" y="60" width="200" height="74" rx="10" stroke="#f43438"/>
+  <text class="hd" x="316" y="84">ChrRaces.dbc  (the race)</text>
+  <text class="s" x="316" y="104">id, name, faction</text>
+  <text class="s" x="316" y="122">model display ids &#8594;</text>
+
+  <!-- CLIENT side -->
+  <text class="hd" x="40" y="56">CLIENT  (in the MPQ)</text>
+  <rect class="b" x="20" y="70" width="240" height="40" rx="8"/>
+  <text class="hd" x="34" y="88">CharSections.dbc</text>
+  <text class="s" x="34" y="104">skins / faces / hair art</text>
+
+  <rect class="b" x="20" y="124" width="240" height="40" rx="8"/>
+  <text class="hd" x="34" y="142">CharStartOutfit.dbc</text>
+  <text class="s" x="34" y="158">starting gear (client view)</text>
+
+  <rect class="b" x="20" y="178" width="240" height="40" rx="8"/>
+  <text class="hd" x="34" y="196">CharBaseInfo</text>
+  <text class="s" x="34" y="212">which race + class pairs exist</text>
+
+  <rect class="b" x="20" y="232" width="240" height="40" rx="8"/>
+  <text class="hd" x="34" y="250">SkillRaceClassInfo.dbc</text>
+  <text class="s" x="34" y="266">skills/spells the combo learns</text>
+
+  <rect class="b" x="20" y="286" width="240" height="40" rx="8"/>
+  <text class="hd" x="34" y="304">CreatureDisplayInfo + .m2/.blp</text>
+  <text class="s" x="34" y="320">the actual race model + textures</text>
+
+  <!-- SERVER side -->
+  <text class="hd" x="558" y="56">SERVER  (world DB)</text>
+  <rect class="b" x="540" y="70" width="240" height="40" rx="8"/>
+  <text class="hd" x="554" y="88">playercreateinfo</text>
+  <text class="s" x="554" y="104">map / zone / x,y,z / level</text>
+
+  <rect class="b" x="540" y="124" width="240" height="40" rx="8"/>
+  <text class="hd" x="554" y="142">playercreateinfo_item</text>
+  <text class="s" x="554" y="158">starting items (server grants)</text>
+
+  <rect class="b" x="540" y="178" width="240" height="40" rx="8"/>
+  <text class="hd" x="554" y="196">playercreateinfo_spell_custom</text>
+  <text class="s" x="554" y="212">starting spells</text>
+
+  <rect class="b" x="540" y="232" width="240" height="40" rx="8"/>
+  <text class="hd" x="554" y="250">playercreateinfo_action</text>
+  <text class="s" x="554" y="266">default action-bar buttons</text>
+
+  <!-- arrows from hub to both sides -->
+  <path class="ar" d="M300,90 C282,90 278,90 262,90" marker-end="url(#rc)"/>
+  <path class="ar" d="M300,100 C282,140 280,144 262,144" marker-end="url(#rc)"/>
+  <path class="ar" d="M300,112 C280,198 280,198 262,198" marker-end="url(#rc)"/>
+  <path class="ar" d="M310,134 C300,252 280,252 262,252" marker-end="url(#rc)"/>
+
+  <path class="ar" d="M500,90 C518,90 522,90 538,90" marker-end="url(#rc)"/>
+  <path class="ar" d="M500,100 C520,140 522,144 538,144" marker-end="url(#rc)"/>
+  <path class="ar" d="M500,112 C520,198 522,198 538,198" marker-end="url(#rc)"/>
+  <path class="ar" d="M490,134 C500,252 522,252 538,252" marker-end="url(#rc)"/>
+
+  <text class="s" x="270" y="356" fill="#6bb3ff">Left = what the player SEES (ship in patch-MOD.MPQ + data\dbc)</text>
+  <text class="s" x="270" y="374" fill="#4ec977">Right = what the SERVER does on /createcharacter (apply to world DB)</text>
+</svg>

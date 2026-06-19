@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 170" font-family="Segoe UI, sans-serif">
+  <defs>
+    <marker id="ar" markerWidth="9" markerHeight="9" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L6,3 L0,6 Z" fill="#f43438"/>
+    </marker>
+    <style>
+      .box{fill:#1b1e26;stroke:#2b303c;stroke-width:1.5;rx:10;}
+      .num{fill:#f43438;font-weight:800;font-size:13px;}
+      .t{fill:#fff;font-weight:700;font-size:13px;}
+      .s{fill:#9aa3b2;font-size:11px;}
+      .ar{stroke:#f43438;stroke-width:2;fill:none;}
+    </style>
+  </defs>
+  <rect width="780" height="170" fill="#0e0f13"/>
+  <!-- 5 steps -->
+  <g>
+    <rect class="box" x="12"  y="50" width="130" height="70" rx="10"/>
+    <text class="num" x="24" y="72">1</text><text class="t" x="40" y="72">Find</text>
+    <text class="s" x="24" y="92">the .blp path</text><text class="s" x="24" y="107">(wow.export)</text>
+
+    <rect class="box" x="170" y="50" width="130" height="70" rx="10"/>
+    <text class="num" x="182" y="72">2</text><text class="t" x="198" y="72">Extract</text>
+    <text class="s" x="182" y="92">.blp → .png</text><text class="s" x="182" y="107">(BLP2PNG)</text>
+
+    <rect class="box" x="328" y="50" width="130" height="70" rx="10"/>
+    <text class="num" x="340" y="72">3</text><text class="t" x="356" y="72">Edit</text>
+    <text class="s" x="340" y="92">paint the PNG</text><text class="s" x="340" y="107">(GIMP/PS)</text>
+
+    <rect class="box" x="486" y="50" width="130" height="70" rx="10"/>
+    <text class="num" x="498" y="72">4</text><text class="t" x="514" y="72">Pack</text>
+    <text class="s" x="498" y="92">→ patch-MOD</text><text class="s" x="498" y="107">(build.ps1)</text>
+
+    <rect class="box" x="644" y="50" width="124" height="70" rx="10" stroke="#f43438"/>
+    <text class="num" x="656" y="72">5</text><text class="t" x="672" y="72">See it</text>
+    <text class="s" x="656" y="92">in game ✓</text><text class="s" x="656" y="107">it's blue!</text>
+  </g>
+  <!-- arrows -->
+  <path class="ar" d="M144,85 L168,85" marker-end="url(#ar)"/>
+  <path class="ar" d="M302,85 L326,85" marker-end="url(#ar)"/>
+  <path class="ar" d="M460,85 L484,85" marker-end="url(#ar)"/>
+  <path class="ar" d="M618,85 L642,85" marker-end="url(#ar)"/>
+  <text x="390" y="28" fill="#ffb454" font-size="14" font-weight="700" text-anchor="middle">The Reskin Loop</text>
+</svg>

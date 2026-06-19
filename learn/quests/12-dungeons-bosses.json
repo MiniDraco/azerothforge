@@ -1,0 +1,14 @@
+{
+  "lesson": "12-dungeons-bosses",
+  "title": "Script a multi-phase SmartAI boss",
+  "intro": "A boss is just a creature with a richer SmartAI script. You'll build a three-phase boss (flips at 66% and 33%, summons adds, enrages) entirely in the database, verify it **in the open world first**, then know it's ready to drop onto a dungeon map.",
+  "steps": [
+    { "text": "Confirm your **Core** (top-right) — dungeon spawn rows differ (`creature.id1` on AzerothCore vs `creature.id` on TrinityCore).", "panel": "dashboard" },
+    { "text": "In **Scripts** (SQL editor), prep the boss template: `UPDATE creature_template SET AIName='SmartAI', RegenHealth=0, minlevel=80, maxlevel=80, faction=14 WHERE entry=900400;` (`RegenHealth=0` stops it healing on a wipe). Save into `20-source/sql/`.", "panel": "scripts" },
+    { "text": "Add the phase script as `smart_scripts` rows for `entryorguid 900400, source_type 0`: a RESET row (event_type `25` → action `22` SET_PHASE `1`), phase-gated abilities via `event_phase_mask` 1/2/4, HEALTH_PCT transitions (event_type `2`, **`event_flags=1`** so they fire once) at 66% → phase 2 and 33% → phase 3, plus SUMMON_CREATURE (action `12`) for adds. Save.", "panel": "scripts" },
+    { "text": "Add `creature_text` lines for the aggro/transition/death TALK actions, and a `creature_loot_template` so the kill pays out. Save into `20-source/sql/`.", "panel": "scripts" },
+    { "text": "Open **Database** and run the template update, `smart_scripts`, `creature_text`, and loot SQL against the `world` DB.", "panel": "database" },
+    { "text": "In **Console**, reload the live tables (these hot-reload; no restart needed).", "panel": "console", "cmd": ".reload smart_scripts; .reload creature_text; .reload creature_template" },
+    { "text": "Spawn the boss in the open world and pull it — verify **here** before instancing.", "panel": "in-game", "cmd": ".npc add 900400", "verify": "It yells on aggro, switches abilities and summons adds at 66% and 33%, hard-enrages in phase 3, and yells on death. A wipe restarts it cleanly in phase 1." }
+  ]
+}

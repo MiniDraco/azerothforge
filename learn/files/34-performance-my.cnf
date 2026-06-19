@@ -1,0 +1,97 @@
+# ============================================================================
+#  34-performance-my.cnf  --  MySQL / MariaDB tuning for a 3.3.5a realm
+#
+#  WHERE THIS GOES:
+#   - Linux MySQL/MariaDB:  /etc/mysql/my.cnf  or a file in /etc/mysql/conf.d/
+#   - Windows MySQL:        my.ini in the MySQL data/program dir
+#   - Put these under the [mysqld] section.
+#
+#  HOW TO APPLY: edit the file, then restart the DB service:
+#     Linux:    sudo systemctl restart mysql      (or mariadb)
+#     Windows:  Restart the "MySQL" service in services.msc
+#
+#  THE NUMBERS BELOW assume a box with ~8 GB RAM running BOTH the cores AND
+#  MySQL. On a DEDICATED database box, push innodb_buffer_pool_size to
+#  50-70% of total RAM. Read the comments and pick numbers for YOUR box.
+# ============================================================================
+
+[mysqld]
+
+# ----------------------------------------------------------------------------
+#  THE SINGLE BIGGEST WIN: the InnoDB buffer pool.
+#  This is the in-RAM cache for InnoDB tables+indexes. If your whole working
+#  set fits here, the DB almost never touches disk -> saves and queries fly.
+#
+#  Sizing:
+#   - Dedicated DB box:    50-70% of total RAM.
+#   - Shared box (cores + DB on the same machine, 8 GB): ~2-3 GB.
+#   - Look at the on-disk size of acore_characters + acore_world; if the buffer
+#     pool >= that, the DB lives entirely in memory.
+# ----------------------------------------------------------------------------
+innodb_buffer_pool_size = 3G
+
+# Split the pool into instances to reduce lock contention (1 instance per ~1 GB).
+innodb_buffer_pool_instances = 3
+
+# ----------------------------------------------------------------------------
+#  REDO LOG + FLUSH BEHAVIOUR  -- durability vs write throughput.
+# ----------------------------------------------------------------------------
+# Bigger redo log = fewer checkpoint flushes = smoother writes under save bursts.
+innodb_log_file_size = 512M
+innodb_log_buffer_size = 32M
+
+# Flush policy:
+#   1 = safest (flush every commit) -- correct default.
+#   2 = flush once per second; faster, can lose ~1s of writes on OS crash.
+# A game realm can usually tolerate 2 for a real throughput gain. Your call.
+innodb_flush_log_at_trx_commit = 2
+
+# O_DIRECT avoids double-buffering with the OS page cache (good on Linux+SSD).
+innodb_flush_method = O_DIRECT
+
+# ----------------------------------------------------------------------------
+#  CONCURRENCY / IO  -- match your storage.
+# ----------------------------------------------------------------------------
+# NVMe/SSD can do far more random IO than the old default of 200.
+innodb_io_capacity = 2000
+innodb_io_capacity_max = 4000
+innodb_read_io_threads = 4
+innodb_write_io_threads = 4
+
+# Each InnoDB table in its own file -- easier to manage and reclaim space.
+innodb_file_per_table = 1
+
+# ----------------------------------------------------------------------------
+#  CONNECTIONS  -- the cores open several pooled connections each.
+# ----------------------------------------------------------------------------
+max_connections = 200
+max_allowed_packet = 64M
+
+# ----------------------------------------------------------------------------
+#  THE SLOW QUERY LOG  -- your #1 diagnostic for "why are saves laggy".
+#  Turn ON while tuning. Any query slower than long_query_time gets logged;
+#  read it to find a missing index on a custom table.
+# ----------------------------------------------------------------------------
+slow_query_log = 1
+slow_query_log_file = /var/log/mysql/slow.log
+long_query_time = 0.5                 # seconds; log anything over 0.5s
+log_queries_not_using_indexes = 1     # noisy but reveals missing indexes
+
+# ----------------------------------------------------------------------------
+#  CHARACTER SET  -- 3.3.5 cores expect utf8 / utf8mb4 (see your import docs).
+# ----------------------------------------------------------------------------
+character-set-server = utf8mb4
+collation-server = utf8mb4_general_ci
+
+# ----------------------------------------------------------------------------
+#  NETWORK BINDING (security + perf adjacency): keep the DB on localhost unless
+#  it is a dedicated box on a private network. See lesson 33-security.
+# ----------------------------------------------------------------------------
+bind-address = 127.0.0.1
+
+# ============================================================================
+#  AFTER RESTART, verify the buffer pool actually applied:
+#     SHOW VARIABLES LIKE 'innodb_buffer_pool_size';
+#  And watch the hit rate (want it near 100%):
+#     SHOW ENGINE INNODB STATUS\G   -- look under "BUFFER POOL AND MEMORY"
+# ============================================================================

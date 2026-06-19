@@ -1,0 +1,43 @@
+{
+  "lesson": "39-hosting",
+  "title": "Take the realm public the right way",
+  "intro": "Going live isn't 'turn the server on' — it's making the realm reachable (two ports + a DNS name), safe to expose, and self-healing. You'll set the `realmlist` row to your PUBLIC address, make the conf files agree, lock the firewall to ports 3724/8085 only, and prove it from outside.",
+  "steps": [
+    {
+      "text": "In the Database panel, run Raw SQL against the AUTH DB to see the trap a fresh install ships with — one row pointing at 127.0.0.1: `SELECT id,name,address,localAddress,port,flag,gamebuild FROM realmlist;`. That address only works from the same machine.",
+      "panel": "database",
+      "cmd": "SELECT id,name,address,localAddress,port,flag,gamebuild FROM realmlist;"
+    },
+    {
+      "text": "Set the realmlist to your PUBLIC subdomain (use a DNS A record like `logon.yourrealm.net`, never a raw 127.0.0.1, so you can change hosts with one DNS edit): `UPDATE realmlist SET address='logon.yourrealm.net', localAddress='127.0.0.1', port=8085, flag=0, gamebuild=12340 WHERE id=1;`",
+      "panel": "database",
+      "cmd": "UPDATE realmlist SET address='logon.yourrealm.net', localAddress='127.0.0.1', port=8085, flag=0, gamebuild=12340 WHERE id=1;"
+    },
+    {
+      "text": "In the Assets panel, open `worldserver.conf` and make the conf agree with that row: `RealmID = 1`, `WorldServerPort = 8085`, `BindIP = 0.0.0.0` (NOT 127.0.0.1 — that's the silent killer that listens only on loopback). Save.",
+      "panel": "assets"
+    },
+    {
+      "text": "Still in Assets, open `authserver.conf` and set `RealmServerPort = 3724` and `BindIP = 0.0.0.0`. Also confirm the DB connection strings (`LoginDatabaseInfo` etc.) use the right names for your core (`acore_auth` on AC, `auth` on TC).",
+      "panel": "assets"
+    },
+    {
+      "text": "In the Scripts panel, harden MySQL by editing its config: set `bind-address = 127.0.0.1` so port 3306 never faces the internet, and confirm `SOAP.IP = 127.0.0.1` in `worldserver.conf`. Open ONLY 3724 (auth) and 8085 (world) in the host firewall; keep 3306/SOAP/SSH closed or IP-locked.",
+      "panel": "scripts"
+    },
+    {
+      "text": "Restart the cores from the build/deploy tooling so the conf and port changes apply (they're read at startup), with auto-restart configured (systemd `Restart=always` / Docker `restart: unless-stopped` / a Windows watchdog) so the realm self-heals.",
+      "panel": "build"
+    },
+    {
+      "text": "Confirm the realm flipped online and the auth<->world link is healthy: in the console run `.server info` (uptime + players), and in-game lock/unlock for maintenance is `allowedSecurityLevel` in the realmlist row.",
+      "panel": "console",
+      "cmd": ".server info"
+    },
+    {
+      "text": "The only honest test is from a DIFFERENT network (a phone hotspot, not your LAN — `localAddress` masks a broken public address). Point the client's `realmlist.wtf` at `set realmlist logon.yourrealm.net`, fully launch a build-12340 client, and log in.",
+      "panel": "in-game",
+      "verify": "From an off-LAN network the realm shows green (Online) and you enter the world. If auth (3724) works but world (8085) fails, it's the firewall or realmlist.port; if you log in then bounce at the character screen, realmlist.address is still 127.0.0.1."
+    }
+  ]
+}

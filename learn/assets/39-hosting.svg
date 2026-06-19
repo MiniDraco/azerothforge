@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 470" font-family="Segoe UI, sans-serif">
+  <defs>
+    <marker id="ar" markerWidth="9" markerHeight="9" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#f43438"/></marker>
+    <style>
+      .t{fill:#ffb454;font-size:12px;font-weight:700;}
+      .b{fill:#e6e6e6;font-size:10.5px;}
+      .s{fill:#9aa3b2;font-size:9.5px;}
+    </style>
+  </defs>
+  <rect width="860" height="470" fill="#0e0f13"/>
+  <text x="430" y="28" fill="#ffb454" font-size="15" font-weight="800" text-anchor="middle">Going Live — how a player on the internet reaches your realm</text>
+
+  <!-- player -->
+  <rect x="20" y="70" width="150" height="120" rx="10" fill="#1b1e26" stroke="#2a2f3a"/>
+  <text class="t" x="34" y="92">PLAYER (anywhere)</text>
+  <text class="b" x="34" y="114">WoW 3.3.5a client</text>
+  <text class="s" x="34" y="132">realmlist.wtf →</text>
+  <text class="s" x="34" y="148">logon.yourrealm.net</text>
+  <text class="b" x="34" y="172">launcher repoints</text>
+
+  <!-- DNS -->
+  <rect x="210" y="80" width="150" height="100" rx="10" fill="#1b1e26" stroke="#2a2f3a"/>
+  <text class="t" x="224" y="102">DNS</text>
+  <text class="b" x="224" y="124">A record:</text>
+  <text class="s" x="224" y="142">logon → 203.0.113.5</text>
+  <text class="b" x="224" y="164">change host = 1 edit</text>
+
+  <!-- firewall -->
+  <rect x="400" y="60" width="170" height="350" rx="10" fill="#241316" stroke="#5a2a2e"/>
+  <text x="485" y="84" fill="#ff7a7e" font-size="12" font-weight="800" text-anchor="middle">FIREWALL</text>
+  <text class="s" x="414" y="104">only these open:</text>
+  <rect x="414" y="116" width="142" height="44" rx="6" fill="#102015" stroke="#2f6b3f"/>
+  <text x="485" y="134" fill="#4ec977" font-size="11" font-weight="700" text-anchor="middle">3724 / TCP</text>
+  <text x="485" y="150" fill="#bfe9c9" font-size="9.5px" text-anchor="middle">authserver</text>
+  <rect x="414" y="168" width="142" height="44" rx="6" fill="#102015" stroke="#2f6b3f"/>
+  <text x="485" y="186" fill="#4ec977" font-size="11" font-weight="700" text-anchor="middle">8085 / TCP</text>
+  <text x="485" y="202" fill="#bfe9c9" font-size="9.5px" text-anchor="middle">worldserver</text>
+  <text class="s" x="414" y="234">closed to internet:</text>
+  <rect x="414" y="244" width="142" height="22" rx="5" fill="#2a1414" stroke="#5a2a2e"/>
+  <text x="485" y="259" fill="#ff7a7e" font-size="9.5px" text-anchor="middle">3306 MySQL</text>
+  <rect x="414" y="270" width="142" height="22" rx="5" fill="#2a1414" stroke="#5a2a2e"/>
+  <text x="485" y="285" fill="#ff7a7e" font-size="9.5px" text-anchor="middle">7878 SOAP</text>
+  <rect x="414" y="296" width="142" height="22" rx="5" fill="#2a1414" stroke="#5a2a2e"/>
+  <text x="485" y="311" fill="#ff7a7e" font-size="9.5px" text-anchor="middle">22 SSH (IP-locked)</text>
+  <text class="s" x="414" y="340">fail2ban guards</text>
+  <text class="s" x="414" y="356">the open ports</text>
+
+  <!-- host / VPS -->
+  <rect x="610" y="60" width="230" height="350" rx="10" fill="#1b1e26" stroke="#2a2f3a"/>
+  <text class="t" x="624" y="84">VPS / HOST MACHINE</text>
+
+  <rect x="624" y="98" width="200" height="50" rx="7" fill="#15171f" stroke="#2a2f3a"/>
+  <text class="b" x="636" y="118" font-weight="700" fill="#ffb454">authserver (3724)</text>
+  <text class="s" x="636" y="136">reads realmlist → hands off</text>
+
+  <rect x="624" y="156" width="200" height="50" rx="7" fill="#15171f" stroke="#2a2f3a"/>
+  <text class="b" x="636" y="176" font-weight="700" fill="#ffb454">worldserver (8085)</text>
+  <text class="s" x="636" y="194">the actual game world</text>
+
+  <rect x="624" y="214" width="200" height="40" rx="7" fill="#15171f" stroke="#2a2f3a"/>
+  <text class="b" x="636" y="238">MySQL (localhost only)</text>
+
+  <rect x="624" y="262" width="200" height="40" rx="7" fill="#15171f" stroke="#2a2f3a"/>
+  <text class="b" x="636" y="286">watchdog → auto-restart</text>
+
+  <rect x="624" y="310" width="200" height="40" rx="7" fill="#15171f" stroke="#2a2f3a"/>
+  <text class="b" x="636" y="334">cron → backups + monitor</text>
+
+  <rect x="624" y="358" width="200" height="40" rx="7" fill="#15171f" stroke="#2a2f3a"/>
+  <text class="b" x="636" y="382">nightly restart window</text>
+
+  <!-- arrows -->
+  <path stroke="#f43438" stroke-width="2" fill="none" d="M170,130 L208,130" marker-end="url(#ar)"/>
+  <path stroke="#f43438" stroke-width="2" fill="none" d="M360,130 L398,123" marker-end="url(#ar)"/>
+  <path stroke="#f43438" stroke-width="2" fill="none" d="M570,123 L622,123" marker-end="url(#ar)"/>
+  <path stroke="#f43438" stroke-width="2" fill="none" d="M570,190 L622,181" marker-end="url(#ar)"/>
+  <text class="s" x="240" y="125">resolve</text>
+  <text class="s" x="232" y="430">A subdomain decouples players from your IP — move hosts without anyone re-editing realmlist.</text>
+</svg>

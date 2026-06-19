@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 470" font-family="Segoe UI, sans-serif">
+  <defs>
+    <marker id="ar" markerWidth="9" markerHeight="9" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#f43438"/></marker>
+    <style>
+      .t{fill:#ffffff;font-weight:700;font-size:12.5px;} .s{fill:#9aa3b2;font-size:10.5px;}
+      .lab{fill:#ffb454;font-size:11.5px;font-weight:700;} .body{fill:#e6e6e6;font-size:10.5px;}
+    </style>
+  </defs>
+  <rect width="820" height="470" fill="#0e0f13"/>
+  <text x="410" y="28" fill="#ffffff" font-size="15" font-weight="800" text-anchor="middle">Where a 3.3.5 worldserver spends its time (one tick of the world loop)</text>
+
+  <!-- The single-core world update loop -->
+  <rect x="40" y="58" width="740" height="120" rx="12" fill="#1b1e26" stroke="#2a2f3a"/>
+  <text class="lab" x="58" y="82">THE WORLD UPDATE LOOP  (single-threaded heartbeat, target ~50-100 ms / tick)</text>
+  <text class="body" x="58" y="104">Every tick the core walks the whole world: sessions → maps → grids → units → spells → events → saves.</text>
+  <text class="body" x="58" y="122">If one tick takes longer than the budget, the next tick starts late = the "diff" climbs = lag for everyone.</text>
+
+  <!-- the only parallel part -->
+  <rect x="58" y="134" width="330" height="32" rx="7" fill="#102015" stroke="#2f6b3f"/>
+  <text x="72" y="154" fill="#4ec977" font-size="10.5px" font-weight="700">MapUpdate.Threads  →  map updates run in parallel</text>
+  <rect x="402" y="134" width="360" height="32" rx="7" fill="#241316" stroke="#5a2a2e"/>
+  <text x="416" y="154" fill="#ff7a7e" font-size="10.5px" font-weight="700">Session / packet / event handling  →  still mostly one core</text>
+
+  <!-- arrows down to the four cost centers -->
+  <path stroke="#f43438" stroke-width="2" fill="none" d="M150,178 L150,210" marker-end="url(#ar)"/>
+  <path stroke="#f43438" stroke-width="2" fill="none" d="M340,178 L340,210" marker-end="url(#ar)"/>
+  <path stroke="#f43438" stroke-width="2" fill="none" d="M530,178 L530,210" marker-end="url(#ar)"/>
+  <path stroke="#f43438" stroke-width="2" fill="none" d="M700,178 L700,210" marker-end="url(#ar)"/>
+
+  <!-- four cost centers -->
+  <rect x="40" y="214" width="180" height="120" rx="10" fill="#1b1e26" stroke="#2a2f3a"/>
+  <text class="lab" x="54" y="236">1 · CPU single-core</text>
+  <text class="body" x="54" y="256">AI ticks, spell ms,</text>
+  <text class="body" x="54" y="272">grid &amp; visibility scans,</text>
+  <text class="body" x="54" y="288">pathing (mmaps).</text>
+  <text class="s" x="54" y="312">Fast 1 core &gt; many slow</text>
+  <text class="s" x="54" y="326">cores. The #1 limit.</text>
+
+  <rect x="232" y="214" width="180" height="120" rx="10" fill="#1b1e26" stroke="#2a2f3a"/>
+  <text class="lab" x="246" y="236">2 · MySQL (InnoDB)</text>
+  <text class="body" x="246" y="256">char saves, logins,</text>
+  <text class="body" x="246" y="272">script queries, login DB.</text>
+  <text class="s" x="246" y="296">innodb_buffer_pool_size</text>
+  <text class="s" x="246" y="310">= keep the DB in RAM.</text>
+  <text class="s" x="246" y="326">Indexes on hot tables.</text>
+
+  <rect x="424" y="214" width="180" height="120" rx="10" fill="#1b1e26" stroke="#2a2f3a"/>
+  <text class="lab" x="438" y="236">3 · RAM cache</text>
+  <text class="body" x="438" y="256">maps / vmaps / mmaps,</text>
+  <text class="body" x="438" y="272">grid object pools,</text>
+  <text class="body" x="438" y="288">DB working set.</text>
+  <text class="s" x="438" y="312">Enough RAM = no disk</text>
+  <text class="s" x="438" y="326">thrash mid-tick.</text>
+
+  <rect x="616" y="214" width="164" height="120" rx="10" fill="#1b1e26" stroke="#2a2f3a"/>
+  <text class="lab" x="630" y="236">4 · Disk (NVMe)</text>
+  <text class="body" x="630" y="256">first map/vmap load,</text>
+  <text class="body" x="630" y="272">InnoDB flushes,</text>
+  <text class="body" x="630" y="288">backups.</text>
+  <text class="s" x="630" y="312">Cold reads stutter on</text>
+  <text class="s" x="630" y="326">spinning rust.</text>
+
+  <!-- measurement strip -->
+  <rect x="40" y="356" width="740" height="86" rx="12" fill="#16181f" stroke="#2a2f3a"/>
+  <text class="lab" x="58" y="380">MEASURE, DON'T GUESS</text>
+  <text class="body" x="58" y="402">.server info  →  in-game uptime + average tick diff (ms)        worldserver console  →  per-map "Update time diff" warnings</text>
+  <text class="body" x="58" y="422">MySQL slow-query log  →  the queries hurting saves           htop / Task Manager  →  which core is pinned</text>
+  <text class="s" x="58" y="436" fill="#4ec977">Rule: find the slow thing with a number, fix that one thing, measure again.</text>
+</svg>

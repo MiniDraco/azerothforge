@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>AzerothForge</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="logo">⚒</span><span class="name">AzerothForge</span>
+      <span class="tag">WoW 3.3.5a mod dev kit</span></div>
+    <div class="topright">
+      <label class="coreToggle">Core
+        <select id="coreSel"><option value="AC">AzerothCore</option><option value="TC">TrinityCore</option></select>
+      </label>
+      <span id="projPath" class="projPath" title="Project root">—</span>
+      <span id="statusDot" class="dot" title="status"></span>
+    </div>
+  </header>
+
+  <div class="shell">
+    <nav class="rail" id="rail">
+      <button class="railBtn active" data-panel="dashboard">🏠<span>Dashboard</span></button>
+      <button class="railBtn" data-panel="quests">🎯<span>Quests</span></button>
+      <button class="railBtn" data-panel="assets">📁<span>Assets</span></button>
+      <button class="railBtn" data-panel="textures">🖼<span>Textures</span></button>
+      <button class="railBtn" data-panel="dbc">🗃<span>DBC</span></button>
+      <button class="railBtn" data-panel="database">🛢<span>Database</span></button>
+      <button class="railBtn" data-panel="scripts">📜<span>Scripts</span></button>
+      <button class="railBtn" data-panel="scaffold">✨<span>Scaffold</span></button>
+      <button class="railBtn" data-panel="build">📦<span>Build</span></button>
+      <button class="railBtn" data-panel="console">🖥<span>Console</span></button>
+      <button class="railBtn" data-panel="viewport">🧊<span>3D</span></button>
+      <button class="railBtn" data-panel="tools">🔧<span>Tools</span></button>
+    </nav>
+
+    <main class="content">
+      <!-- DASHBOARD -->
+      <section class="panel active" data-panel="dashboard">
+        <h1>Dashboard</h1>
+        <div class="cards">
+          <div class="card"><h3>Project</h3><div id="dashProject" class="mono small">—</div>
+            <div class="row"><button id="btnDetect" class="btn">Re-detect tools</button>
+            <button id="btnTestDb2" class="btn">Test DB</button></div></div>
+          <div class="card"><h3>Toolchain</h3><div id="dashTools" class="toolgrid"></div></div>
+          <div class="card"><h3>Quick actions</h3>
+            <div class="col">
+              <button class="btn jump" data-jump="scaffold">✨ New creature / item</button>
+              <button class="btn jump" data-jump="textures">🖼 Convert a texture (BLP)</button>
+              <button class="btn jump" data-jump="build">📦 Build & deploy patch</button>
+              <button class="btn jump" data-jump="database">🛢 Edit the database</button>
+            </div></div>
+        </div>
+        <p class="hint">AzerothForge is the single front-end for the whole 3.3.5a modding pipeline. Each panel owns one
+          stage: <b>Assets/Textures</b> → <b>DBC</b> → <b>Database</b> → <b>Scripts</b> → <b>Build</b> → deploy. See
+          <code>docs/</code> for the reverse-engineered formats and tool-integration design.</p>
+      </section>
+
+      <!-- QUESTS (gamified learn-by-doing) -->
+      <section class="panel" data-panel="quests">
+        <h1>Quests <span class="sub">learn AzerothForge by doing — earn XP as you build</span></h1>
+        <div class="qhud">
+          <div class="qhudLvl">Lv <b id="qLevel">1</b></div>
+          <div class="qhudBarWrap"><div class="qhudBar"><div id="qXpFill" class="qhudFill"></div></div>
+            <span id="qXpText" class="small muted">0 XP</span></div>
+          <div class="qhudStat">🏆 <b id="qDone">0</b>/<b id="qTotal">0</b> quests</div>
+          <button id="qReset" class="btn">Reset progress</button>
+        </div>
+        <div class="qLayout">
+          <div id="questList" class="qList"></div>
+          <div id="questDetail" class="qDetail"><p class="hint">Pick a quest on the left to start. Each step shows which
+            panel to use — hit <b>Go →</b> to jump straight there, do the thing, then check it off.</p></div>
+        </div>
+      </section>
+
+      <!-- ASSETS -->
+      <section class="panel" data-panel="assets">
+        <h1>Assets <span class="sub">project file browser</span></h1>
+        <div class="row"><button id="btnLoadTree" class="btn">Load project tree</button>
+          <input id="assetFilter" class="inp" placeholder="filter… (e.g. .sql, creature, .blp)" /></div>
+        <div id="tree" class="tree"></div>
+      </section>
+
+      <!-- TEXTURES -->
+      <section class="panel" data-panel="textures">
+        <h1>Textures <span class="sub">PNG ⇄ BLP</span></h1>
+        <div class="form">
+          <label>Input <div class="row"><input id="texIn" class="inp grow" placeholder="input .png or .blp" /><button class="btn pick" data-target="texIn">Browse</button></div></label>
+          <label>Output <div class="row"><input id="texOut" class="inp grow" placeholder="output path (.blp or .png)" /><button class="btn pick" data-target="texOut" data-save="1">Browse</button></div></label>
+          <div class="row"><button id="btnConvert" class="btn primary">Convert</button>
+            <button id="btnTexPreview" class="btn">👁 Preview input</button></div>
+        </div>
+        <div class="texPreviews">
+          <div class="texCell"><div class="small muted">Input</div><div class="checker"><canvas id="texCanvasIn"></canvas></div><div id="texInfoIn" class="small mono"></div></div>
+          <div class="texCell"><div class="small muted">Output</div><div class="checker"><canvas id="texCanvasOut"></canvas></div><div id="texInfoOut" class="small mono"></div></div>
+        </div>
+        <pre id="texLog" class="log"></pre>
+        <p class="hint">Uses the detected BLP converter (set it in <b>Tools</b>, or run the ModKit
+          <code>install-toolkit.ps1</code> to fetch one). Direction is by file extension.</p>
+      </section>
+
+      <!-- DBC -->
+      <section class="panel" data-panel="dbc">
+        <h1>DBC <span class="sub">client database reader</span></h1>
+        <div class="row">
+          <input id="dbcFile" class="inp grow" placeholder="path to a .dbc" /><button class="btn pick" data-target="dbcFile">Browse</button>
+          <select id="dbcSchema" class="inp"><option value="">(generic / raw)</option></select>
+          <button id="btnDbcRead" class="btn primary">Read</button>
+        </div>
+        <div id="dbcMeta" class="small mono"></div>
+        <div class="row"><button id="btnDbcSave" class="btn primary" style="display:none">💾 Save .dbc</button>
+          <span id="dbcEditHint" class="small"></span></div>
+        <div id="dbcTable" class="tablewrap"></div>
+      </section>
+
+      <!-- CONSOLE (SOAP) -->
+      <section class="panel" data-panel="console">
+        <h1>Server Console <span class="sub">GM commands over SOAP</span></h1>
+        <div class="row"><input id="soapCmd" class="inp grow" placeholder=".server info" />
+          <button id="btnSoap" class="btn primary">Run</button></div>
+        <div class="snips" id="soapSnips"></div>
+        <pre id="soapLog" class="log tall"></pre>
+        <p class="hint">Runs against the worldserver SOAP port (default 7878). Enable <code>SOAP.Enabled=1</code>
+          in <code>worldserver.conf</code> and set a console-access GM account in <b>Tools</b>. Great for applying
+          changes live: edit SQL → run it in <b>Database</b> → <code>.reload creature_template</code> here.</p>
+      </section>
+
+      <!-- DATABASE -->
+      <section class="panel" data-panel="database">
+        <h1>Database <span class="sub">live MySQL — creatures, items, raw SQL</span></h1>
+        <div class="row"><button id="btnTestDb" class="btn">Test connection</button><span id="dbStatus" class="small mono"></span></div>
+        <div class="tabs">
+          <button class="tab active" data-tab="creatures">Creatures</button>
+          <button class="tab" data-tab="items">Items</button>
+          <button class="tab" data-tab="sql">Raw SQL</button>
+        </div>
+        <div class="tabpane active" data-tab="creatures">
+          <div class="row"><input id="crSearch" class="inp grow" placeholder="search creature_template by name or entry" /><button id="btnCr" class="btn">Search</button>
+            <button id="btnCrPreview" class="btn" style="display:none">Preview changes</button>
+            <button id="btnCrApply" class="btn primary" style="display:none">Apply</button></div>
+          <div id="crTable" class="tablewrap"></div>
+          <pre id="crPreview" class="log" style="display:none"></pre>
+        </div>
+        <div class="tabpane" data-tab="items">
+          <div class="row"><input id="itSearch" class="inp grow" placeholder="search item_template by name or entry" /><button id="btnIt" class="btn">Search</button>
+            <button id="btnItPreview" class="btn" style="display:none">Preview changes</button>
+            <button id="btnItApply" class="btn primary" style="display:none">Apply</button></div>
+          <div id="itTable" class="tablewrap"></div>
+          <pre id="itPreview" class="log" style="display:none"></pre>
+        </div>
+        <div class="tabpane" data-tab="sql">
+          <div class="row"><select id="sqlWhich" class="inp"><option value="world">world</option><option value="characters">characters</option><option value="auth">auth</option></select></div>
+          <textarea id="sqlBox" class="code" placeholder="SELECT * FROM creature_template LIMIT 20;"></textarea>
+          <button id="btnSql" class="btn primary">Run</button>
+          <div id="sqlTable" class="tablewrap"></div>
+        </div>
+      </section>
+
+      <!-- SCRIPTS -->
+      <section class="panel" data-panel="scripts">
+        <h1>Scripts <span class="sub">Eluna Lua &amp; SQL editor</span></h1>
+        <div class="row"><input id="scriptPath" class="inp grow" placeholder="file path (Save writes here)" />
+          <button class="btn pick" data-target="scriptPath">Open</button><button id="btnScriptSave" class="btn primary">Save</button></div>
+        <div class="snips" id="snips"></div>
+        <textarea id="editor" class="code big" spellcheck="false" placeholder="-- write Lua or SQL here"></textarea>
+      </section>
+
+      <!-- SCAFFOLD -->
+      <section class="panel" data-panel="scaffold">
+        <h1>Scaffold <span class="sub">generate ready-to-apply SQL</span></h1>
+        <div class="tabs">
+          <button class="tab active" data-tab="screature">Creature</button>
+          <button class="tab" data-tab="sitem">Item</button>
+          <button class="tab" data-tab="squest">Quest</button>
+          <button class="tab" data-tab="sspell">Spell</button>
+        </div>
+        <div class="tabpane active" data-tab="screature">
+          <label class="tpl">⚡ Start from a template <select id="c_template" class="inp"></select></label>
+          <div class="grid2">
+            <label>Entry<input id="c_entry" class="inp" value="700100" /></label>
+            <label>Name<input id="c_name" class="inp" value="Ebon Sentinel" /></label>
+            <label>Subname (title)<input id="c_sub" class="inp" placeholder="e.g. Quartermaster" /></label>
+            <label>Model (DisplayID)<input id="c_model" class="inp" value="26314" /></label>
+            <label>Min level<input id="c_min" class="inp" value="80" /></label>
+            <label>Max level<input id="c_max" class="inp" value="80" /></label>
+            <label>Faction<input id="c_faction" list="dl_c_faction" class="inp" value="35" /><datalist id="dl_c_faction"></datalist><span class="codeHint" id="h_c_faction"></span></label>
+            <label>Rank<input id="c_rank" list="dl_c_rank" class="inp" value="0" /><datalist id="dl_c_rank"></datalist><span class="codeHint" id="h_c_rank"></span></label>
+            <label>Scale<input id="c_scale" class="inp" value="1" /></label>
+            <label>Spawn map (-1 = don't spawn)<input id="c_map" class="inp" value="-1" /></label>
+            <label>X<input id="c_x" class="inp" value="0" /></label>
+            <label>Y<input id="c_y" class="inp" value="0" /></label>
+            <label>Z<input id="c_z" class="inp" value="0" /></label>
+            <label>Orientation<input id="c_o" class="inp" value="0" /></label>
+          </div>
+          <fieldset class="flagSet"><legend>NPC abilities <span class="muted">(npcflag — tick what it can do)</span></legend>
+            <div id="c_npcflags" class="flagGrid"></div>
+            <label class="rawFlag">…or enter a raw npcflag (overrides ticks if &gt; 0)<input id="c_npcraw" class="inp" value="0" /></label></fieldset>
+          <button id="btnGenCreature" class="btn primary">Generate SQL</button>
+        </div>
+        <div class="tabpane" data-tab="sitem">
+          <label class="tpl">⚡ Start from a template <select id="i_template" class="inp"></select></label>
+          <div class="grid2">
+            <label>Entry<input id="i_entry" class="inp" value="700200" /></label>
+            <label>Name<input id="i_name" class="inp" value="Ebon Greatsword" /></label>
+            <label>Display (ItemDisplayInfo)<input id="i_display" class="inp" value="30606" /></label>
+            <label>Type (class)<input id="i_class" list="dl_i_class" class="inp" value="2" /><datalist id="dl_i_class"></datalist><span class="codeHint" id="h_i_class"></span></label>
+            <label>Subtype<input id="i_subclass" list="dl_i_subclass" class="inp" value="8" /><datalist id="dl_i_subclass"></datalist><span class="codeHint" id="h_i_subclass"></span></label>
+            <label>Quality<input id="i_quality" list="dl_i_quality" class="inp" value="4" /><datalist id="dl_i_quality"></datalist><span class="codeHint" id="h_i_quality"></span></label>
+            <label>Equip slot<input id="i_slot" list="dl_i_slot" class="inp" value="17" /><datalist id="dl_i_slot"></datalist><span class="codeHint" id="h_i_slot"></span></label>
+            <label>Item level<input id="i_ilvl" class="inp" value="80" /></label>
+            <label>Required level<input id="i_req" class="inp" value="0" /></label>
+            <label>Stat 1<input id="i_s1t" list="dl_i_s1t" class="inp" value="4" /><datalist id="dl_i_s1t"></datalist><span class="codeHint" id="h_i_s1t"></span></label>
+            <label>Stat 1 amount<input id="i_s1v" class="inp" value="60" /></label>
+            <label>Stat 2<input id="i_s2t" list="dl_i_s2t" class="inp" value="0" /><datalist id="dl_i_s2t"></datalist><span class="codeHint" id="h_i_s2t"></span></label>
+            <label>Stat 2 amount<input id="i_s2v" class="inp" value="0" /></label>
+            <label>Min damage<input id="i_mind" class="inp" value="250" /></label>
+            <label>Max damage<input id="i_maxd" class="inp" value="380" /></label>
+            <label>Swing speed (ms)<input id="i_speed" class="inp" value="2600" /></label>
+          </div>
+          <button id="btnGenItem" class="btn primary">Generate SQL</button>
+        </div>
+        <div class="tabpane" data-tab="squest">
+          <label class="tpl">⚡ Start from a template <select id="q_template" class="inp"></select></label>
+          <div class="grid2">
+            <label>Quest ID<input id="q_id" class="inp" value="800010" /></label>
+            <label>Title<input id="q_title" class="inp" value="Culling the Pack" /></label>
+            <label>Quest level<input id="q_qlevel" class="inp" value="80" /></label>
+            <label>Min level<input id="q_minlevel" class="inp" value="1" /></label>
+            <label>Kill target (creature entry, 0=none)<input id="q_kill" class="inp" value="900100" /></label>
+            <label>Kill count<input id="q_killcount" class="inp" value="8" /></label>
+            <label>Collect item (entry, 0=none)<input id="q_collect" class="inp" value="0" /></label>
+            <label>Collect count<input id="q_collectcount" class="inp" value="5" /></label>
+            <label>Reward money (copper)<input id="q_money" class="inp" value="5000" /></label>
+            <label>Reward XP<input id="q_xp" list="dl_q_xp" class="inp" value="2" /><datalist id="dl_q_xp"></datalist><span class="codeHint" id="h_q_xp"></span></label>
+            <label>Reward item (entry, 0=none)<input id="q_rewitem" class="inp" value="0" /></label>
+            <label>Reward item qty<input id="q_rewqty" class="inp" value="1" /></label>
+            <label>Questgiver NPC (entry, 0=none)<input id="q_giver" class="inp" value="900200" /></label>
+            <label>Prev quest ID (0=none)<input id="q_prev" class="inp" value="0" /></label>
+            <label>Next quest ID (0=none)<input id="q_next" class="inp" value="0" /></label>
+          </div>
+          <label class="wide">Objective text<input id="q_objtext" class="inp" value="Cheeky Dire Wolves slain" /></label>
+          <label class="wide">Description (the flavor text in the quest log)<textarea id="q_desc" class="code" placeholder="The wolves have grown bold, $N...">The wolves have grown bold and many, $N. Thin their numbers before they overrun the camp.</textarea></label>
+          <button id="btnGenQuest" class="btn primary">Generate SQL</button>
+        </div>
+        <div class="tabpane" data-tab="sspell">
+          <label class="tpl">⚡ Start from a template <select id="s_template" class="inp"></select></label>
+          <div class="grid2">
+            <label>Spell ID (new)<input id="s_id" class="inp" value="800500" /></label>
+            <label>Name<input id="s_name" class="inp" value="Cheeky Fireball" /></label>
+            <label>Clone from base spell<input id="s_base" list="dl_s_base" class="inp" value="133" /><datalist id="dl_s_base"></datalist><span class="codeHint" id="h_s_base"></span></label>
+            <label>Effect (override)<input id="s_effect" list="dl_s_effect" class="inp" value="2" /><datalist id="dl_s_effect"></datalist><span class="codeHint" id="h_s_effect"></span></label>
+            <label>School<input id="s_school" list="dl_s_school" class="inp" value="4" /><datalist id="dl_s_school"></datalist><span class="codeHint" id="h_s_school"></span></label>
+            <label>Amount (damage/heal, 0=keep)<input id="s_amount" class="inp" value="5000" /></label>
+            <label>Mana cost (0=keep)<input id="s_mana" class="inp" value="500" /></label>
+            <label>Cooldown ms (0=keep)<input id="s_cd" class="inp" value="1500" /></label>
+          </div>
+          <label class="wide">Description<input id="s_desc" class="inp" value="Hurls a roaring ball of cheeky fire." /></label>
+          <p class="hint">Clones an existing spell into a new id on <b>AzerothCore</b>'s <code>spell_dbc</code> and overrides a few fields — great for NPC/boss abilities, no client patch. <b>TrinityCore</b> has no <code>spell_dbc</code> (the SQL notes the Spell.dbc route).</p>
+          <button id="btnGenSpell" class="btn primary">Generate SQL</button>
+        </div>
+        <pre id="scaffoldOut" class="log"></pre>
+        <div id="scaffoldPipe" class="row" style="display:none">
+          <span class="small muted">Pipeline:</span>
+          <button id="btnScaffoldApply" class="btn primary">⚡ Apply to world DB</button>
+          <button id="btnScaffoldReload" class="btn">↻ Reload on server</button>
+          <span id="scaffoldPipeMsg" class="small"></span>
+        </div>
+      </section>
+
+      <!-- BUILD -->
+      <section class="panel" data-panel="build">
+        <h1>Build &amp; Deploy <span class="sub">run the ModKit build.ps1</span></h1>
+        <div class="row"><button id="btnBuild" class="btn primary">Build patch &amp; stage server files</button></div>
+        <p class="hint">Runs <code>build.ps1</code> in the project root: PNG→BLP, assemble the client tree, pack
+          <code>patch-MOD.MPQ</code> (into the game + launcher), and copy SQL/Lua/DBC to <code>server-deploy/</code>.</p>
+        <pre id="buildLog" class="log tall"></pre>
+      </section>
+
+      <!-- VIEWPORT -->
+      <section class="panel" data-panel="viewport">
+        <h1>3D Viewport <span class="sub">model preview (roadmap)</span></h1>
+        <div class="viewport"><canvas id="vp"></canvas><div class="vpHint">Native M2/WMO rendering is on the roadmap
+          (see <code>docs/FORMATS.md</code>). For now, open models in the dedicated tools:</div></div>
+        <div class="row"><button id="btnBlender" class="btn">Open Blender (+bridge)</button>
+          <button id="btnBlenderInfo" class="btn">Blender / addon info</button>
+          <button class="btn toollaunch" data-tool="wowExport">Open wow.export</button></div>
+        <pre id="vpLog" class="log"></pre>
+      </section>
+
+      <!-- TOOLS -->
+      <section class="panel" data-panel="tools">
+        <h1>Tools &amp; Settings</h1>
+        <h3>Detected toolchain</h3>
+        <div id="toolList" class="toollist"></div>
+        <h3>Paths</h3>
+        <div class="grid2">
+          <label>Project root<input id="cfgProject" class="inp" /></label>
+          <label>Game dir<input id="cfgGame" class="inp" /></label>
+        </div>
+        <h3>Database</h3>
+        <div class="grid2">
+          <label>Host<input id="cfgHost" class="inp" /></label>
+          <label>Port<input id="cfgPort" class="inp" /></label>
+          <label>User<input id="cfgUser" class="inp" /></label>
+          <label>Password<input id="cfgPass" class="inp" type="password" /></label>
+          <label>World DB<input id="cfgWorld" class="inp" /></label>
+          <label>Characters DB<input id="cfgChars" class="inp" /></label>
+          <label>Auth DB<input id="cfgAuth" class="inp" /></label>
+        </div>
+        <button id="btnSaveCfg" class="btn primary">Save settings</button>
+        <span id="cfgSaved" class="small"></span>
+      </section>
+    </main>
+  </div>
+
+  <footer class="statusbar"><span id="statusText">Ready.</span></footer>
+  <script src="wowdata.js"></script>
+  <script src="renderer.js"></script>
+</body>
+</html>

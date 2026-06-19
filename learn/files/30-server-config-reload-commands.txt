@@ -1,0 +1,64 @@
+============================================================================
+ 30-server-config-reload-commands.txt
+ What you can reload LIVE vs. what needs a restart (AC / TC 3.3.5a)
+ Run these from the worldserver CONSOLE or in-game as a GM (prefix with a dot).
+============================================================================
+
+--------------------------------------------------------------------------
+ HOT-RELOAD A SUBSET OF worldserver.conf  (no restart!)
+--------------------------------------------------------------------------
+.reload config
+    Re-reads worldserver.conf and applies the keys that are marked
+    reloadable in the core. MANY rate/log/announce keys take effect instantly;
+    structural keys (DB connection strings, port, thread counts,
+    StartPlayerLevel, etc.) DO NOT and need a full restart.
+
+--------------------------------------------------------------------------
+ RELOAD WORLD-DATABASE TABLES LIVE (after you run SQL)
+--------------------------------------------------------------------------
+.reload all                      -- reload the big common set of tables
+.reload creature_template        -- after editing a creature's stats/flags
+.reload item_template            -- after editing an item
+.reload creature_loot_template   -- after editing loot
+.reload reference_loot_template
+.reload gameobject_template
+.reload quest_template
+.reload npc_vendor               -- after changing a vendor list
+.reload npc_text / .reload gossip_menu
+.reload smart_scripts            -- after SmartAI changes
+.reload spell_* (various)        -- spell dbc-overlay tables
+.reload conditions
+.reload game_event
+.reload disables
+.reload command                  -- reload the command permission table (RBAC/AC)
+.reload achievement_reward
+.reload waypoint_data            -- after editing creature paths
+
+--------------------------------------------------------------------------
+ INSPECT / SET CONFIG-LIKE STATE WITHOUT EDITING FILES
+--------------------------------------------------------------------------
+.server info                     -- uptime, player count, build
+.server motd                     -- show current message of the day
+.server set motd "Welcome!"      -- change MOTD live
+.account onlinelist              -- who is connected
+.gm list                         -- which GMs are online
+.modify ...                      -- per-character tweaks (speed, money, etc.)
+server set closed on|off         -- (console) close the realm to non-GMs
+
+--------------------------------------------------------------------------
+ GRACEFUL RESTART (needed for non-reloadable conf keys)
+--------------------------------------------------------------------------
+.server shutdown 60              -- shut down in 60s with a countdown to players
+.server restart 60               -- restart in 60s (if your launcher loops it)
+.server shutdown cancel          -- abort a pending shutdown
+server exit                      -- (console) hard stop now
+
+--------------------------------------------------------------------------
+ RULE OF THUMB
+--------------------------------------------------------------------------
+  * Edited a *.conf RATE/log/announce key?      try  .reload config  first.
+  * Edited a DB connection, port, thread, or
+    start-level conf key?                        RESTART worldserver.
+  * Edited a world-DB table via SQL?             .reload <that_table>.
+  * Edited the realmlist (auth DB) table?        restart authserver to be safe.
+============================================================================

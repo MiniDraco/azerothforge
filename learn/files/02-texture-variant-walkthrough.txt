@@ -1,0 +1,96 @@
+===================================================================
+ 02-texture-variant-walkthrough.txt
+ COMPLETE end-to-end "blue murloc, but only ONE special NPC" run.
+ Every command/edit/value in order, with the expected in-game result.
+ Copy values exactly; the only ones you change are marked  <-- PICK.
+===================================================================
+
+GOAL
+  Most murlocs stay green. ONE custom NPC ("Cerulean Murloc") wears a
+  blue skin. This proves the art->DBC->server-table chain end to end.
+
+IDS WE WILL USE (write these down; client & server MUST agree)
+  New .blp name ........ MurlocSkinBlue.blp
+  New DisplayID ........ 600000        <-- PICK a free high id (see ranges note)
+  New creature entry ... 190000        <-- PICK a free high id
+  Source murloc entry .. 1234          <-- PICK any existing murloc to clone
+
+-------------------------------------------------------------------
+STEP 1  Find + extract the source skin
+-------------------------------------------------------------------
+  wow.export -> Textures -> search "murloc" -> select MurlocSkinGreen
+  Copy the internal path:
+      Creature\Murloc\MurlocSkinGreen.blp
+  Export -> PNG.
+
+-------------------------------------------------------------------
+STEP 2  Recolor and save under a NEW name
+-------------------------------------------------------------------
+  In GIMP/Krita: Select All -> Hue -120 (green -> blue).
+  Keep the same dimensions (256x256, power of two).
+  Save PNG into the ModKit mirroring the path, but with the NEW name:
+      20-source/textures/Creature/Murloc/MurlocSkinBlue.png
+  (NEW name = green murlocs are untouched; only our DisplayID points here.)
+
+-------------------------------------------------------------------
+STEP 3  Convert PNG -> BLP (with mips, world art)
+-------------------------------------------------------------------
+  powershell -ExecutionPolicy Bypass -File 02-texture-convert.ps1 ^
+      -Mode png2blp -In .\20-source\textures -Format DXT5
+  Result: ...\Creature\Murloc\MurlocSkinBlue.blp
+
+-------------------------------------------------------------------
+STEP 4  Edit CreatureDisplayInfo.dbc  (CLIENT side)
+-------------------------------------------------------------------
+  First get a clean DBC to edit:
+    wow.export -> export DBFilesClient\CreatureDisplayInfo.dbc
+    (or extract it from common.MPQ with MPQ Editor).
+  Open it in WDBX Editor (Locale: enUS, Build: 12340).
+    a) Find the green murloc's row (its current DisplayID).
+    b) Right-click -> Copy Row, then Paste / Add Row.
+    c) Set the new row's  ID  = 600000.
+    d) Set  TextureVariation0  = MurlocSkinBlue
+       (NO path, NO extension -- just the file stem. The client builds
+        Creature\Murloc\ + name + .blp from CreatureModelData.)
+    e) Leave ModelID = the murloc model (same shape, new skin).
+    f) Save the .dbc.
+  Place the saved file in your source tree so it packs into the MPQ:
+      20-source/dbc/DBFilesClient/CreatureDisplayInfo.dbc
+
+  IMPORTANT: ship the WHOLE edited .dbc, not just your row. The client
+  loads ONE CreatureDisplayInfo.dbc (yours overrides the base entirely),
+  so it must still contain every original row plus your new one.
+
+-------------------------------------------------------------------
+STEP 5  Pack the client patch
+-------------------------------------------------------------------
+  02-texture-pack-mpq.bat  "00-tools\MPQEditor\MPQEditor.exe" ^
+      .\20-source  patch-Z.MPQ
+  This patch now contains:
+      Creature\Murloc\MurlocSkinBlue.blp
+      DBFilesClient\CreatureDisplayInfo.dbc
+  Copy patch-Z.MPQ -> World of Warcraft\Data\
+  If the DBC "won't take", also copy to:
+      World of Warcraft\Data\enUS\patch-enUS-Z.MPQ
+
+-------------------------------------------------------------------
+STEP 6  Tell the SERVER about the DisplayID + spawn it
+-------------------------------------------------------------------
+  Run 02-texture-displayid-variant.sql against your WORLD db with
+  @ENTRY=190000, @NEW_DISPLAY=600000, @SOURCE_ENTRY=1234.
+  Then in-game as GM:
+      .reload creature_template
+      .reload creature_template_model
+  (No core restart needed for these tables -- reload is enough.)
+
+-------------------------------------------------------------------
+STEP 7  Expected in-game result
+-------------------------------------------------------------------
+  Fly to the spawn coords (Elwynn, -9450 64 56) -> a BLUE murloc named
+  "Cerulean Murloc". Every OTHER murloc in the world is still GREEN.
+  If it is green, grey, or a question mark -> see the Troubleshooting
+  table in the lesson (DisplayID mismatch is the #1 cause).
+
+  Quick GM test without coords:
+      .npc add 190000        (spawns it at your feet)
+===================================================================

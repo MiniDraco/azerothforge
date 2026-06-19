@@ -1,0 +1,56 @@
+# =============================================================================
+# 32-backups-gitignore.txt  —  rename to ".gitignore" in your content repo.
+#
+# GIT your authored CONTENT (SQL/Lua/C++/DBC working copies/configs).
+# Do NOT git: live DB dumps, secrets, build artifacts, the game client.
+# =============================================================================
+
+# --- never commit secrets or live data ---
+*.cnf
+*my.cnf*
+*.env
+secrets/
+backups/
+*.sql.gz
+*.zip
+authserver.conf          # contains your DB password & key
+worldserver.conf         # contains your DB password
+# keep the *.conf.dist templates though:
+!*.conf.dist
+
+# --- never commit huge binary client/extracted data ---
+Data/
+data/maps/
+data/vmaps/
+data/mmaps/
+data/dbc/                 # commit a *working DBC source* dir if you edit DBCs,
+                          # but not the multi-GB extracted client dbc set
+*.MPQ
+*.mpq
+
+# --- build artifacts ---
+build/
+bin/
+obj/
+*.o
+*.obj
+*.exe
+*.dll
+*.so
+
+# --- editor / OS noise ---
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+
+# =============================================================================
+# WHAT YOU *DO* COMMIT (examples — these are NOT ignored):
+#   sql/world/creature/cheeky_dire_wolf.sql
+#   sql/world/quest/cheeky_questline.sql
+#   lua/boss_ai.lua
+#   src/mod-mything/...
+#   *.conf.dist  (templates, no secrets)
+#   dbc-source/  (your editable DBC working files)
+# =============================================================================

@@ -1,0 +1,45 @@
+{
+  "lesson": "34-performance",
+  "title": "Measure, then tune a laggy realm",
+  "intro": "A 3.3.5 worldserver has a single-threaded **heartbeat**; lag is just that loop overrunning its tick budget. You'll measure the average tick **diff**, then turn the two biggest knobs — `MapUpdate.Threads`/visibility in `worldserver.conf` and `innodb_buffer_pool_size` in `my.cnf` — and prove the diff dropped.",
+  "steps": [
+    {
+      "text": "Open the worldserver console and run `.server info`. Read the **Average update time** line — that millisecond number is your lag, quantified. Write it down as your baseline (e.g. 250ms = over budget).",
+      "panel": "console",
+      "cmd": ".server info"
+    },
+    {
+      "text": "In the Database panel, open a Raw SQL tab against the world DB and run the diagnostic from the lesson to size your DB on disk: `SELECT table_schema, ROUND(SUM(data_length+index_length)/1024/1024) AS mb FROM information_schema.tables GROUP BY table_schema;`. Note the size of acore_characters/characters — your buffer pool must exceed it.",
+      "panel": "database",
+      "cmd": "SELECT table_schema, ROUND(SUM(data_length+index_length)/1024/1024) AS mb FROM information_schema.tables GROUP BY table_schema;"
+    },
+    {
+      "text": "In the Assets panel, open `worldserver.conf`. Set `MapUpdate.Threads` to physical_cores minus 1 (e.g. `3` on a 4-core box — leave a core free for MySQL+OS), and lower `Visibility.Distance.Continents = 66` and `Visibility.Notify.Period.OnContinents = 1500` to cut the per-tick visibility scan. Save.",
+      "panel": "assets"
+    },
+    {
+      "text": "Still in Assets, open MySQL's `my.cnf` and under `[mysqld]` set `innodb_buffer_pool_size` to comfortably exceed your measured DB size (e.g. `6G` for a ~3 GB DB on a 16 GB box), plus `innodb_flush_log_at_trx_commit = 2` and `innodb_flush_neighbors = 0` (NVMe). Save.",
+      "panel": "assets"
+    },
+    {
+      "text": "In the Database panel, run a Raw SQL query against MySQL to confirm the buffer pool actually applied after the MySQL restart: `SHOW VARIABLES LIKE 'innodb_buffer_pool_size';`. The value (in bytes) should match what you set.",
+      "panel": "database",
+      "cmd": "SHOW VARIABLES LIKE 'innodb_buffer_pool_size';"
+    },
+    {
+      "text": "Performance keys are read at startup only — `.reload config` will NOT pick them up. Fully restart the worldserver (and MySQL for the `my.cnf` change) from the build/deploy tooling, not a reload.",
+      "panel": "build"
+    },
+    {
+      "text": "In the Database panel, check the InnoDB read-hit ratio with a Raw SQL query (`SHOW ENGINE INNODB STATUS\\G` — read the BUFFER POOL AND MEMORY section). Aim for 99.9%+ once traffic warms the pool.",
+      "panel": "database",
+      "cmd": "SHOW ENGINE INNODB STATUS"
+    },
+    {
+      "text": "Back in the worldserver console, run `.server info` again during a busy moment and compare the **Average update time** to your step-1 baseline.",
+      "panel": "console",
+      "cmd": ".server info",
+      "verify": "The average tick diff is meaningfully lower than your baseline (e.g. 250ms down to under 100ms), the InnoDB read-hit ratio is ~99.9%, and per-map slow-update warnings are gone from the console."
+    }
+  ]
+}

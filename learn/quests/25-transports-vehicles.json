@@ -1,0 +1,46 @@
+{
+  "lesson": "25-transports-vehicles",
+  "title": "Build a rideable siege vehicle (reuse-first)",
+  "intro": "A vehicle is a creature you *control*: `creature_template.VehicleId` -> **Vehicle.dbc** (up to 8 seats) -> **VehicleSeat.dbc**, boarded by the `SPELL_AURA_CONTROL_VEHICLE` aura. This quest reuses stock **Vehicle.dbc id 117** (Wintergrasp Siege Engine - driver + gunner seats + ram/cannon already defined) so there's **zero DBC editing and no client patch**.",
+  "steps": [
+    {
+      "text": "Confirm the reuse plan in the Dashboard. Reusing an existing VehicleId means no DBC edit and no client patch - the cheapest path. We use VehicleId 117 (siege engine). Only authoring your OWN seats/abilities would force a Vehicle.dbc + VehicleSeat.dbc edit shipped to client AND server.",
+      "panel": "dashboard"
+    },
+    {
+      "text": "Create the creature that IS a vehicle. VehicleId = 117 is what makes it a vehicle; npcflag = 16777216 (SPELLCLICK) lets a right-click board it; faction 35 = friendly-to-all for testing; modelid1 28312 is the siege engine model. Use the 990xxx custom range.",
+      "panel": "scaffold",
+      "cmd": "INSERT INTO creature_template (entry, name, modelid1, faction, npcflag, VehicleId) VALUES (990170, 'Cheeky Siege Engine', 28312, 35, 16777216, 117);"
+    },
+    {
+      "text": "Wire boarding. npc_spellclick_spells ties the SPELLCLICK npcflag to the control-vehicle spell 46598 ('Ride Vehicle (Hardcoded)'), which applies SPELL_AURA_CONTROL_VEHICLE and seats you as the driver (seat 0 has the CAN_CONTROL flag, so it gets the action bar).",
+      "panel": "database",
+      "cmd": "INSERT INTO npc_spellclick_spells (npc_entry, spell_id, cast_flags, user_type) VALUES (990170, 46598, 1, 0);"
+    },
+    {
+      "text": "Optional - auto-seat a turret gunner. vehicle_template_accessory keys on the creature_template.entry, so EVERY spawn of 990170 gets the accessory in seat 7. summontype 6 despawns it with the vehicle. (Use the plain vehicle_accessory table, keyed by GUID, if only one specific boss spawn should carry a passenger.)",
+      "panel": "database",
+      "cmd": "INSERT INTO vehicle_template_accessory (entry, accessory_entry, seat_id, summontype, summontimer, description) VALUES (990170, 990171, 7, 6, 30000, 'Cheeky Siege turret gunner');"
+    },
+    {
+      "text": "Hot-reload the changed SQL tables (no restart needed - these aren't DBCs; only DBC edits and the transports table need a worldserver restart).",
+      "panel": "console",
+      "cmd": ".reload creature_template"
+    },
+    {
+      "text": "Reload the spellclick table so right-click boarding takes effect.",
+      "panel": "console",
+      "cmd": ".reload npc_spellclick_spells"
+    },
+    {
+      "text": "Spawn the war machine and confirm the link with .npc info (it should report VehicleId 117).",
+      "panel": "console",
+      "cmd": ".npc add 990170"
+    },
+    {
+      "text": "Right-click the siege engine to board it and drive.",
+      "panel": "in-game",
+      "verify": "Right-clicking puts you in the driver's seat with the siege engine's action bar (ram + cannon), you can steer it, and (if you added step 4) a turret gunner is auto-seated in seat 7. If you can right-click but never board, check for the npc_spellclick_spells row, npcflag 16777216, and that VehicleId 117 exists in the DBC."
+    }
+  ]
+}

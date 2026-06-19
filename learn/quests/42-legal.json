@@ -1,0 +1,41 @@
+{
+  "lesson": "42-legal",
+  "title": "Audit data + enforce no-pay-to-win in code",
+  "intro": "This is guidance, not a tool action: a private realm is a copyright grey area and money is the dominant risk multiplier, so run a small, quiet, non-commercial, player-first community. The actionable parts you CAN do in AzerothForge: verify you store no plaintext passwords, inventory the personal data you hold, prove an erasure path, and make 'cosmetic-only perks' technically enforced. (This is information, not legal advice — for a real letter or payment, consult a lawyer.)",
+  "steps": [
+    {
+      "text": "In the Database panel, verify SRP6 with your own eyes — the `account` table should hold `salt`/`verifier` (binary), NOT a recoverable password: `SHOW COLUMNS FROM account;`. If you find a `sha_pass_hash` or any plaintext column, that is your #1 emergency fix (migrate to SRP6, drop it, force a reset).",
+      "panel": "database",
+      "cmd": "SHOW COLUMNS FROM account;"
+    },
+    {
+      "text": "Run the data inventory — count exactly what personal data you hold so you can prune it (less data = less to leak): `SELECT COUNT(*) AS accounts, COUNT(email) AS with_email, COUNT(last_ip) AS with_ip FROM account;`. Most operators are surprised it's more than they thought.",
+      "panel": "database",
+      "cmd": "SELECT COUNT(*) AS accounts, COUNT(email) AS with_email, COUNT(last_ip) AS with_ip FROM account;"
+    },
+    {
+      "text": "Create a least-privilege, READ-ONLY website DB user so a site bug can't dump or alter credentials and the verifier never leaves the DB: run the grant in Raw SQL (e.g. `GRANT SELECT ON acore_characters.* TO 'web_ro'@'localhost' IDENTIFIED BY '...';`) — never let the website read `verifier`.",
+      "panel": "database",
+      "cmd": "GRANT SELECT ON acore_characters.* TO 'web_ro'@'localhost' IDENTIFIED BY 'change_me';"
+    },
+    {
+      "text": "Prove the erasure ('right to be forgotten') path on a THROWAWAY account using the core command so dependent rows are cleaned (don't hand-DELETE): in the console run `.account delete testbin`, then confirm its characters are gone.",
+      "panel": "console",
+      "cmd": ".account delete testbin"
+    },
+    {
+      "text": "In the Scripts panel, wire the no-pay-to-win Eluna guardrail: perk delivery must go through `SafeGrantPerk(player, itemEntry)` which only grants from a cosmetic allow-list, refuses + logs anything else (so even a careless GM can't hand out power), and audits every grant. Replace any raw `player:AddItem`/`.additem` perk path with it. Apply with `.reload eluna`.",
+      "panel": "scripts"
+    },
+    {
+      "text": "Publish the honest paperwork from the templates (these are content edits, not engine actions): in the Assets/Scripts panel, add a website privacy note (what you collect, why, how long, how to delete), a terms/conduct page with a NON-AFFILIATION notice ('fan project, not affiliated with Blizzard, non-commercial'), and a donation page stating cosmetic-only / no pay-to-win / transparent costs.",
+      "panel": "assets"
+    },
+    {
+      "text": "Try to defeat the guardrail: through the perk path, attempt to grant a powerful item (e.g. Shadowmourne entry 49623) instead of an allow-listed cosmetic.",
+      "panel": "in-game",
+      "cmd": ".send items TestAcct \"Thanks!\" 49623",
+      "verify": "The guardrail REFUSES the non-cosmetic grant and writes an audit line ('[no-p2w] DENIED grant: item 49623 ... not on cosmetic allow-list') while an allow-listed tabard would log GRANTED; you confirmed zero plaintext passwords, know exactly what personal data you hold, and proved both an erasure and a data-export path. The bright line is enforced by code, not willpower."
+    }
+  ]
+}

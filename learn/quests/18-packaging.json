@@ -1,0 +1,43 @@
+{
+  "lesson": "18-packaging",
+  "title": "Ship a release through the build pipeline",
+  "intro": "Author once under `20-source/`, run **build.ps1** once, and let it sort your work into the two roads: client content into `patch-MOD.MPQ` (auto-delivered by the launcher) and server scripts into `server-deploy/`. This quest walks the whole release loop end to end.",
+  "steps": [
+    {
+      "text": "Open the Build panel and confirm the CONFIG keys are set for your machine: `$MpqEditor` (the _HD-Tools MPQEditor.exe), `$BlpConverter` (so PNGs become real BLPs, not raw copies), `$GameDataDir` (your local game Data\\ for instant testing), and `$LauncherPatch` (the launcher's patches\\Data staging folder). Leave `$PatchName` at the default patch-MOD.MPQ.",
+      "panel": "build"
+    },
+    {
+      "text": "Verify your DBC is sourced from 20-source/dbc/ (not edited directly in 30-build/). This is the double-place rule: build.ps1 copies every .dbc to BOTH the client patch AND server-deploy/dbc/, so the two copies can never drift. Any custom item display id must resolve on both sides or players get a #132 crash.",
+      "panel": "assets"
+    },
+    {
+      "text": "Run build.ps1 from the Build panel. Watch for the green lines: PNG -> .blp conversions, 'ItemDisplayInfo.dbc -> client-patch + server-deploy/dbc', 'Packed patch-MOD.MPQ', and '-> game Data\\ ; -> launcher patches\\Data\\'. Stage 5 also copies your 20-source/sql/*.sql verbatim into server-deploy/sql/.",
+      "panel": "build"
+    },
+    {
+      "text": "Regenerate the launcher manifest. From the launcher's server-example/ folder, hash the patches/ folder into manifest.json and BUMP clientVersion every release (leave launcherVersion alone unless you shipped a new launcher .exe).",
+      "panel": "console",
+      "cmd": "node generate-manifest.js ./patches https://wowlauncher.cheekybugger.net/patches 1.6 1.0.0"
+    },
+    {
+      "text": "Confirm the bump took before you upload: open patches/manifest.json and check that clientVersion reads 1.6, the patch-MOD.MPQ entry's sha256 is a NEW hash, and its size is greater than 0. A new hash is the proof players will get the update.",
+      "panel": "assets"
+    },
+    {
+      "text": "Apply the server half. In the Database panel, run each server-deploy/sql/ file against the world DB (acore_world on AzerothCore, world on TrinityCore), in 01_/02_ filename order so dependent rows load after their prerequisites.",
+      "panel": "database"
+    },
+    {
+      "text": "Copy server-deploy/dbc/ into the live core's data/dbc/ and RESTART the worldserver. DBC is read only at boot - there is no .reload for it. Then hot-reload the SQL tables you changed.",
+      "panel": "console",
+      "cmd": ".reload item_template"
+    },
+    {
+      "text": "Add the custom item to yourself to verify the whole pipeline landed - the client BLP icon, the new model, and the server item_template row all together.",
+      "panel": "console",
+      "cmd": ".additem 90010",
+      "verify": "The item appears in your bags with the correct (non-purple) icon and renders its model when equipped. A fresh launcher run downloads exactly ONE file (the new patch-MOD.MPQ). No #132 crash, no missing texture, no console errors."
+    }
+  ]
+}

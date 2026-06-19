@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 220" font-family="Segoe UI, sans-serif">
+  <defs>
+    <marker id="a2" markerWidth="9" markerHeight="9" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#f43438"/></marker>
+    <style>
+      .b{fill:#1b1e26;stroke:#2b303c;stroke-width:1.5;}
+      .t{fill:#fff;font-weight:700;font-size:13px;} .s{fill:#9aa3b2;font-size:11px;}
+      .ar{stroke:#f43438;stroke-width:2;fill:none;} .hd{fill:#ffb454;font-size:11px;font-weight:700;}
+    </style>
+  </defs>
+  <rect width="780" height="220" fill="#0e0f13"/>
+  <text x="390" y="22" fill="#fff" font-size="14" font-weight="800" text-anchor="middle">The Item DisplayID Chain</text>
+  <!-- item_template -->
+  <rect class="b" x="16" y="70" width="160" height="80" rx="10"/>
+  <text class="hd" x="32" y="92">item_template</text>
+  <text class="t" x="32" y="114">SQL</text>
+  <text class="s" x="32" y="134">world DB row</text>
+  <!-- ItemDisplayInfo.dbc -->
+  <rect class="b" x="290" y="70" width="170" height="80" rx="10" stroke="#f43438"/>
+  <text class="hd" x="306" y="92">ItemDisplayInfo</text>
+  <text class="t" x="306" y="114">.dbc</text>
+  <text class="s" x="306" y="134">looked up by displayid</text>
+  <!-- outputs -->
+  <rect class="b" x="588" y="22" width="176" height="48" rx="10"/>
+  <text class="t" x="604" y="42">model</text>
+  <text class="s" x="604" y="60">.m2  (3D mesh)</text>
+  <rect class="b" x="588" y="86" width="176" height="48" rx="10"/>
+  <text class="t" x="604" y="106">texture</text>
+  <text class="s" x="604" y="124">.blp  (skin)</text>
+  <rect class="b" x="588" y="150" width="176" height="52" rx="10"/>
+  <text class="t" x="604" y="170">inventory icon</text>
+  <text class="s" x="604" y="188">Interface\ICONS\*.blp</text>
+  <!-- arrows -->
+  <path class="ar" d="M178,110 L288,110" marker-end="url(#a2)"/>
+  <text class="hd" x="233" y="102" text-anchor="middle">displayid</text>
+  <path class="ar" d="M462,98 C525,98 525,46 586,46" marker-end="url(#a2)"/>
+  <path class="ar" d="M462,110 L586,110" marker-end="url(#a2)"/>
+  <path class="ar" d="M462,122 C525,122 525,176 586,176" marker-end="url(#a2)"/>
+</svg>

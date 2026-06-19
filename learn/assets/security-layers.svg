@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 330" font-family="Segoe UI, sans-serif">
+  <defs>
+    <marker id="as" markerWidth="9" markerHeight="9" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#f43438"/></marker>
+    <style>
+      .t{fill:#fff;font-weight:700;font-size:12.5px;} .s{fill:#9aa3b2;font-size:10.5px;}
+      .lab{fill:#ffb454;font-size:11px;font-weight:700;}
+    </style>
+  </defs>
+  <rect width="780" height="330" fill="#0e0f13"/>
+  <text x="390" y="26" fill="#fff" font-size="14" font-weight="800" text-anchor="middle">Defense in Depth — layers between the threat and your players</text>
+
+  <!-- threats -->
+  <rect x="14" y="60" width="150" height="240" rx="10" fill="#241316" stroke="#5a2a2e"/>
+  <text class="lab" x="28" y="84" fill="#ff7a7e">THREATS</text>
+  <text class="s" x="28" y="110">In-game cheaters</text>
+  <text class="s" x="28" y="128">· fly / speed / teleport</text>
+  <text class="s" x="28" y="146">· forged packets</text>
+  <text class="s" x="28" y="176">Network attackers</text>
+  <text class="s" x="28" y="194">· exposed MySQL/SOAP</text>
+  <text class="s" x="28" y="212">· brute force / DDoS</text>
+  <text class="s" x="28" y="242">Bad actors</text>
+  <text class="s" x="28" y="260">· abusive GMs</text>
+  <text class="s" x="28" y="278">· account theft</text>
+
+  <!-- defense layers -->
+  <g>
+    <rect x="200" y="60" width="250" height="52" rx="9" fill="#1b1e26" stroke="#2b303c"/>
+    <text class="lab" x="214" y="80">LAYER 1 · Network</text><text class="s" x="214" y="98">firewall (only 3724/8085) · MySQL+SOAP localhost</text>
+
+    <rect x="200" y="122" width="250" height="52" rx="9" fill="#1b1e26" stroke="#2b303c"/>
+    <text class="lab" x="214" y="142">LAYER 2 · Anti-cheat</text><text class="s" x="214" y="160">movement checks · Warden · server-authoritative</text>
+
+    <rect x="200" y="184" width="250" height="52" rx="9" fill="#1b1e26" stroke="#2b303c"/>
+    <text class="lab" x="214" y="204">LAYER 3 · Access control</text><text class="s" x="214" y="222">GM tiers / RBAC · audit logs · strong passwords</text>
+
+    <rect x="200" y="246" width="250" height="52" rx="9" fill="#1b1e26" stroke="#2b303c"/>
+    <text class="lab" x="214" y="266">LAYER 4 · Accounts</text><text class="s" x="214" y="284">SRP6 hashing · 2FA · rate-limit logins</text>
+  </g>
+
+  <!-- protected core -->
+  <rect x="486" y="110" width="280" height="140" rx="12" fill="#102015" stroke="#2f6b3f"/>
+  <text x="626" y="150" fill="#4ec977" font-size="13" font-weight="800" text-anchor="middle">PROTECTED</text>
+  <text class="s" x="510" y="178" fill="#bfe9c9">Players' accounts &amp; data</text>
+  <text class="s" x="510" y="198" fill="#bfe9c9">A fair, stable realm</text>
+  <text class="s" x="510" y="218" fill="#bfe9c9">Your server &amp; host machine</text>
+
+  <path stroke="#f43438" stroke-width="2" fill="none" d="M164,180 L198,180" marker-end="url(#as)"/>
+  <path stroke="#4ec977" stroke-width="2" fill="none" d="M452,180 L484,180" marker-end="url(#as)"/>
+</svg>

@@ -1,0 +1,130 @@
+# =====================================================================
+#  WoW 3.3.5a (WotLK) GM COMMAND CHEAT-SHEET
+#  Works on AzerothCore and TrinityCore (3.3.5 branch).
+#  Notes:
+#   - Most commands need a GM/security level. Set yours with:
+#       .account set gmlevel <account> <level 0-3> -1   (-1 = all realms)
+#   - "<e>" = entry id (the number in *_template tables).
+#   - Many "set" changes need .reload <table> or a relog to show.
+# =====================================================================
+
+# ---- SESSION / SELF ----
+.gm on                      # become a GM (immune, see hidden, etc.)
+.gm off                     # drop GM mode (test as a real player)
+.gm visible off             # hide yourself from /who and player view
+.gm fly on                  # GM flight (TC: .gm fly on / AC: .fly on)
+.cheat god on               # invulnerable
+.cheat power on             # infinite power/no cooldowns
+.die                        # kill your target
+.revive                     # res your target (or self)
+.modify speed 5             # run/fly/swim speed multiplier
+.modify hp 100000           # set current/max health
+.modify mana 50000          # set current/max power
+.modify scale 2.0           # resize your model (visual)
+.modify gender 0|1          # swap model gender
+.cooldown                   # clear all cooldowns on target
+
+# ---- MOVEMENT / TELEPORT ----
+.tele <location>            # teleport to a named .tele location
+.tele name <player> <loc>   # send another player there
+.go xyz <x> <y> <z> [map]   # go to raw coordinates
+.go zonexy <x> <y> [zone]   # go to in-zone % coords
+.go creature <e>            # jump to a spawn of that creature
+.recall                     # return to where .tele took you from
+.gps                        # print your exact x/y/z/map/area (golden for spawning)
+.summon <player>            # pull a player to you
+.appear <player>            # go to a player
+.unstuck                    # unstick a stuck character
+
+# ---- NPC / CREATURE ----
+.npc add <e>                # spawn creature <e> at your feet (saved)
+.npc add temp <e>           # spawn temporary (not saved)
+.npc info                   # full data on selected creature (guid, entry, faction, flags)
+.npc delete                 # delete selected spawn
+.npc set move type <0|1|2>  # idle / random / waypoint
+.npc set flag <mask>        # set npcflag (1 gossip,2 quest,128 vendor...)
+.npc set level <n>          # override level
+.npc set faction <id>       # change faction template
+.npc say <text>             # make NPC say
+.npc yell <text>            # make NPC yell
+.npc follow                 # NPC follows you (testing)
+.npc tame <e>               # tame as a hunter pet (testing)
+.wp add                     # add a waypoint at your position
+.wp show on                 # visualize a creature's path
+
+# ---- ITEMS ----
+.additem <e> [count]        # add item <e> to bags
+.additem -<setid>           # add a whole item set (negative)
+.additemset <setid>         # add an item set by set id
+.additem <e> 1 1            # add with a specific suffix/random property
+
+# ---- GAMEOBJECTS ----
+.gobject add <e>            # spawn a gameobject (saved)
+.gobject add temp <e>       # spawn temporary
+.gobject info               # info on targeted/nearest object
+.gobject delete <guid>      # delete a placed object
+.gobject move               # move targeted object to you
+.gobject turn               # face object toward you
+.gobject near [dist]        # list nearby objects + guids
+
+# ---- LOOKUP (find ids fast) ----
+.lookup creature <name>     # creature entries matching name
+.lookup item <name>         # item entries matching name
+.lookup object <name>       # gameobject entries
+.lookup spell <name>        # spell ids
+.lookup quest <name>        # quest ids
+.lookup faction <name>      # faction ids
+.lookup skill <name>        # skill ids
+.lookup taxinode <name>     # flight node ids
+.lookup map <name>          # map ids
+.lookup area <name>         # area ids
+.lookup tele <name>         # named teleport locations
+
+# ---- QUESTS ----
+.quest add <id>             # add quest to log
+.quest complete <id>        # mark complete
+.quest remove <id>          # remove from log
+
+# ---- SPELLS / SKILLS ----
+.learn <spell>              # learn a spell
+.learn all_lang            # learn all languages
+.unlearn <spell>           # remove a spell
+.cast <spell>              # cast on target
+.cast self <spell>         # cast on self
+.setskill <skill> <lvl> [max]  # set a skill value
+.aura <spell>              # apply an aura
+.unaura <spell>            # remove an aura
+
+# ---- CHARACTER / ACCOUNT ----
+.character level <n>        # set target's level
+.character rename <name>    # force a rename on next login
+.character customize        # allow appearance change on next login
+.character changefaction    # allow faction change
+.character changerace       # allow race change
+.titles add <mask>          # grant a title
+.account create <user> <pass>
+.account set gmlevel <user> <0-3> -1
+.account set password <user> <new> <new>
+.account lock ip on|off     # tie account to current IP
+.pinfo                      # full info on a target player/account
+
+# ---- EVENTS / RELOAD / SERVER ----
+.event list                 # list game events + state
+.event start <id>           # force-start an event
+.event stop <id>            # force-stop an event
+.reload creature_template   # hot-reload a table (where supported)
+.reload smart_scripts       # reload SmartAI
+.reload eluna               # reload all Lua scripts (Eluna)
+.reload conditions          # reload conditions table
+.server info                # uptime, player count, version
+.server motd "<text>"       # set message of the day
+.announce <text>            # broadcast to everyone
+.notify <text>              # big on-screen notice to all
+.ban account <user> <time> <reason>   # e.g. time = 1d, 0 = perma
+.ban ip <ip> <time> <reason>
+.mute <player> <minutes> <reason>
+.kick <player> <reason>
+
+# ---- TIP ----
+# Find a creature's spawn coords: stand where you want it, type .gps,
+# then INSERT into `creature` with those x/y/z/map/orientation.

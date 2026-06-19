@@ -1,0 +1,25 @@
+# =============================================================================
+# 32-backups-crontab.txt  —  Linux cron schedule for WoW backups.
+# Install with:  crontab -e   (paste the lines below)  or  crontab this-file
+#
+# Columns:  minute  hour  day-of-month  month  day-of-week  command
+# Times are the server's local time. Pick a LOW-POPULATION window (e.g. 3 AM).
+# =============================================================================
+
+# ---- nightly full DB dump at 03:00, log to a file ---------------------------
+0 3 * * *   /srv/scripts/32-backups-mysqldump.sh >> /var/log/wow-backup.log 2>&1
+
+# ---- weekly off-site copy on Sunday at 04:00 (after the nightly dump) --------
+0 4 * * 0   /srv/scripts/32-backups-offsite-rclone.sh >> /var/log/wow-backup.log 2>&1
+
+# ---- monthly restore-TEST on the 1st at 05:00 (proves dumps are good) --------
+0 5 1 * *   /srv/scripts/32-backups-restore.sh "$(ls -t /srv/backups/wow/daily/acore_characters_*.sql.gz | head -1)" >> /var/log/wow-backup.log 2>&1
+
+# ---- OPTIONAL: commit content SQL to git every night (if you edit live) -----
+# 30 3 * * *  cd /srv/wow-content && git add -A && git commit -m "nightly content snapshot $(date +\%F)" && git push
+
+# Tips:
+#  * Test your script by hand FIRST — cron has a minimal PATH/env.
+#  * Use absolute paths everywhere (cron's $PATH is not your login shell's).
+#  * Redirect both stdout and stderr (2>&1) so failures land in the log.
+#  * `mailx`/`MAILTO=you@example.com` at the top emails you cron output on error.

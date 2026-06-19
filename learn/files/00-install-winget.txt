@@ -1,0 +1,25 @@
+# =====================================================================
+#  00-install-winget.txt  —  Manual winget commands
+#  ---------------------------------------------------------------------
+#  If you would rather install the big apps by hand (or the one-click
+#  installer reported a SKIP because winget was missing), run these in
+#  PowerShell one at a time. -e = exact id, --silent = no clicking.
+# =====================================================================
+
+# Core (you will use these in almost every lesson)
+winget install --id Git.Git -e --silent --accept-package-agreements --accept-source-agreements
+winget install --id Microsoft.VisualStudioCode -e --silent --accept-package-agreements --accept-source-agreements
+winget install --id BlenderFoundation.Blender -e --silent --accept-package-agreements --accept-source-agreements
+winget install --id HeidiSQL.HeidiSQL -e --silent --accept-package-agreements --accept-source-agreements
+
+# Optional but recommended
+winget install --id OpenJS.NodeJS.LTS -e --silent   # needed to run Keira3 (web DB editor)
+winget install --id Docker.DockerDesktop -e --silent # easiest way to run a dev realm
+winget install --id 7zip.7zip -e --silent            # for unpacking odd archives
+winget install --id Notepad++.Notepad++ -e --silent  # quick conf editing
+
+# --- Troubleshooting -------------------------------------------------
+# "winget is not recognized"  -> open Microsoft Store, update "App Installer".
+# Search for an exact package id:    winget search blender
+# See what is already installed:      winget list
+# Upgrade everything later:           winget upgrade --all

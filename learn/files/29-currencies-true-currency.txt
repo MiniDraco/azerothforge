@@ -1,0 +1,71 @@
+============================================================================
+29-currencies-true-currency.txt
+PATH B: adding a "real" top-bar currency via CurrencyTypes.dbc (3.3.5a/12340)
+A power-user walkthrough. Most servers should use the token-item path instead.
+============================================================================
+
+WHY THIS IS HARDER
+------------------
+A true currency lives in the Currency tab of the character pane (Honor, Arena
+Points, Emblems of Frost, etc). It is NOT a bag item; the balance is stored in
+character_currency on the server and shown by a client-side UI driven by DBCs.
+That means you MUST ship a custom client DBC patch to EVERY player AND match it
+on the server. Get it wrong and the client crashes or the tab is blank.
+
+THE DBC FILES INVOLVED (all in client DBFilesClient\ and server dbc/)
+--------------------------------------------------------------------
+1) CurrencyTypes.dbc        defines each currency
+   Col  Field            Meaning
+   0    ID               the currency id (used in code, vendor, character_currency)
+   1    ItemID           an item_template entry that supplies the icon + name/tooltip
+   2    Category         FK into CurrencyCategory.dbc (which tab section it sits in)
+   3    BitIndex         unique bit slot the client uses to track it (must be unique!)
+
+2) CurrencyCategory.dbc     the headings/sections in the Currency tab
+   Col  Field            Meaning
+   0    ID               category id referenced by CurrencyTypes.Category
+   1    Flags            usually 0
+   2..  Name_Lang[16]    localized category name ("Cheeky Currencies")
+
+3) item_template (DB)       the ItemID above still needs an item row so the
+                            client can pull the name, icon (displayid) and tooltip.
+
+STEP BY STEP
+------------
+1. Make an item_template row for the currency's name/icon (like the token, but
+   it never enters bags). Note its entry, e.g. 91001.
+2. CurrencyTypes.dbc: add a row, e.g.
+       ID=400  ItemID=91001  Category=<your new category id>  BitIndex=<free bit>
+   BitIndex MUST be unique across ALL currencies or two will collide. Pick a high
+   unused value (existing ones go up into the ~80s).
+3. CurrencyCategory.dbc: add a row for "Cheeky Currencies" if you want your own
+   section, or reuse an existing category id.
+4. Repackage both DBCs into your client patch MPQ (patch-W.MPQ) AND copy them to
+   the server dbc/ folder. Restart worldserver.
+
+GRANTING / SPENDING A TRUE CURRENCY
+-----------------------------------
+- Eluna:        player:ModifyCurrency(400, amount)     -- positive grants, negative removes
+                player:GetCurrency(400)                -- read balance
+   (Method names vary slightly by Eluna build; some expose GetCurrencyCount /
+    SetCurrency. Check your build's MethodDoc.)
+- GM command:   .modify currency 400 50   (TrinityCore-style; AC may differ)
+- Vendor price: ItemExtendedCost.dbc on cataclysm+ has RequiredCurrency columns,
+   but in 3.3.5a the cleanest in-client price is still an item. Many 3.3.5 servers
+   therefore make a true currency for the UI display + a parallel token item for
+   ExtendedCost vendor pricing. This double-bookkeeping is exactly why the
+   token-item path is recommended for 99% of servers.
+
+AZEROTHCORE vs TRINITYCORE
+--------------------------
+- Both read dbc/ at startup and both store balances in character_currency.
+- Command syntax (.modify currency / .currency) and Eluna method availability
+  differ by fork and build; verify against YOUR core before relying on a script.
+- Neither needs a source recompile for this; it is data-only (DBC + DB).
+
+VERIFY
+------
+Log in: the Currency tab shows your new section + currency at 0. Run the grant
+method; the number ticks up. If the tab is blank or the client crashed at login,
+your client DBC and server DBC do not match, or BitIndex collides.
+============================================================================

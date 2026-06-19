@@ -1,0 +1,14 @@
+{
+  "lesson": "03-item",
+  "title": "Forge a custom epic sword",
+  "intro": "You'll create a brand-new item end-to-end in AzerothForge — no hand-written SQL — and equip it in-game. This uses the **easy path**: reuse an existing `ItemDisplayInfo` so no client patch is needed.",
+  "steps": [
+    { "text": "Open the **Scaffold** panel and click the **Item** tab.", "panel": "scaffold" },
+    { "text": "Fill in: Entry `700200`, Name `Ebon Greatsword`, Display `30606`, Class `2` (weapon), Subclass `8` (2H sword), Quality `4` (epic), Slot `17` (two-hand).", "panel": "scaffold" },
+    { "text": "Add some punch: Stat1 type `4` (Strength), Stat1 val `60`, Min dmg `250`, Max dmg `380`, Speed `2600`.", "panel": "scaffold" },
+    { "text": "Click **Generate SQL**. AzerothForge writes a ready-to-apply file into `20-source/sql/` and shows it.", "panel": "scaffold" },
+    { "text": "Open **Database**, hit **Test connection** (green = good), then go to the **Raw SQL** tab and paste/run the generated `INSERT` against the `world` DB.", "panel": "database" },
+    { "text": "Open **Console** and reload the table so the server sees the new item.", "panel": "console", "cmd": ".reload item_template" },
+    { "text": "In the game client, give yourself the item.", "panel": "in-game", "cmd": ".additem 700200", "verify": "The Ebon Greatsword appears in your bags with the chosen icon and model — equip it!" }
+  ]
+}

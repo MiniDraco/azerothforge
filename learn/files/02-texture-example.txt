@@ -1,0 +1,77 @@
+==================================================================
+  EXAMPLE — Texture Reskin (green murloc -> blue murloc)
+  Drop-in layout for your WoW-ModKit / 20-source folder.
+  This is the canonical "hello world" of WoW client art.
+==================================================================
+
+THE ONE RULE
+------------
+A texture in WoW is a .blp file at a FIXED internal PATH inside an
+MPQ archive. If your patch MPQ contains a .blp at that SAME path,
+and your patch loads LATER (higher letter) than the original, yours
+wins. Everything below is just plumbing around that one fact.
+
+
+1) FIND THE TARGET PATH (wow.export -> Textures tab, search "murloc")
+   You are after the exact internal path, e.g.:
+
+       Creature\Murloc\MurlocSkinGreen.blp
+
+   Tip: load the MODEL in wow.export's Models tab to see every
+   texture a model references, with full paths.
+
+
+2) EXTRACT IT TO PNG (your canvas)
+   - wow.export: select texture -> Export -> PNG, OR
+   - BLPConverter: drag MurlocSkinGreen.blp onto blpconverter.exe
+   You now have MurlocSkinGreen.png (correct size + UV layout).
+
+
+3) PAINT IT (GIMP / Photoshop / Krita)
+   - KEEP the dimensions (e.g. 256x256 -- always a power of two)
+   - paint INSIDE the existing shapes (the layout maps to the model)
+   - fastest dramatic result: Hue/Saturation -> Hue -120 (green->blue)
+   - Save As PNG.
+
+
+4) DROP IT INTO THE MODKIT AT THE MATCHING PATH
+   Mirror the EXACT WoW path under 20-source/textures/ with .png:
+
+   20-source/
+   |-- textures/
+   |   |-- Creature/
+   |   |   |-- Murloc/
+   |   |   |   |-- MurlocSkinGreen.png   <-- your recolored skin
+   |   |-- Interface/
+   |       |-- Icons/
+   |           |-- INV_Misc_QuestionMark.png   (example icon override)
+
+
+5) BUILD IT (from the WoW-ModKit folder)
+   powershell -ExecutionPolicy Bypass -File build.ps1
+
+   build.ps1 will:
+     - convert every .png under 20-source/textures -> .blp (DXT)
+     - pack them into patch-MOD.MPQ at the mirrored paths
+     - copy that MPQ into your game's Data\ AND the launcher staging
+
+   If you see "no BLP tool set", open build.ps1 and set:
+       $BlpConverter = "00-tools\BLPConverter\blpconverter.exe"
+   then run again.
+
+
+6) RESULT
+   Launch the client. Every green murloc is now BLUE.
+   Because they all SHARE that texture, this is a GLOBAL reskin.
+
+
+------------------------------------------------------------------
+MAKE IT A VARIANT (only ONE custom NPC uses the new skin)
+------------------------------------------------------------------
+  - Save the skin under a NEW name: MurlocSkinBlue.png
+  - In WDBX Editor, open CreatureDisplayInfo.dbc, duplicate the
+    murloc's row, point its TextureVariation column at
+    "MurlocSkinBlue", and note the new ID (the DisplayID).
+  - Put the edited .dbc in 20-source/dbc/ (build syncs client + server).
+  - Give a creature that DisplayID (see the Custom Creature lesson).
+==================================================================

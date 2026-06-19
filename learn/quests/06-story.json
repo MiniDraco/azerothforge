@@ -1,0 +1,15 @@
+{
+  "lesson": "06-story",
+  "title": "Build a chained 3-quest storyline",
+  "intro": "Wire \"The Cheeky Pack\" — a kill quest that unlocks a collect quest that unlocks a boss finale — all linked to one questgiver, with status-aware gossip. A quest is just a `quest_template` row plus starter/ender links.",
+  "steps": [
+    { "text": "Open the **Database** panel and confirm you're on the **world** DB. Quests use the `800000+` custom ID range so a core update never collides.", "panel": "database" },
+    { "text": "Open **Scripts** (SQL editor) and author the three quests in `20-source/sql/`: **800010** \"Culling the Pack\" (kill 8 of creature `900100`, `NextQuestID = 800011`), **800011** \"The Alpha's Trail\" (collect 5 of item `90010`, `PrevQuestID = 800010`, `NextQuestID = 800012`), and **800012** \"Den of the Dire\" (kill boss `900101` + collect head `90011`, `PrevQuestID = 800011`, with two `RewardChoiceItemID` slots). Use `AllowableClasses` on AzerothCore / `RequiredClasses` on TrinityCore.", "panel": "scripts" },
+    { "text": "Link questgiver Scout Brakka (`900200`) as both starter and ender for all three, and flag her `npcflag = 3` (gossip `1` + questgiver `2`). Add the starter/ender rows in the same SQL file.", "panel": "scripts" },
+    { "text": "Make Quest 2 completable: add the fang drop. In the SQL, insert into `creature_loot_template` so item `90010` drops from creature `900100` at `35%` with `QuestRequired = 1`.", "panel": "scripts" },
+    { "text": "Run all the generated SQL against the **world** DB (paste into **Database → Raw SQL**, or Apply the file).", "panel": "database" },
+    { "text": "Reload the quest and link tables — no restart needed.", "panel": "console", "cmd": ".reload quest_template" },
+    { "text": "Reload the questgiver links and loot too.", "panel": "console", "cmd": ".reload creature_queststarter" },
+    { "text": "Fast-test on a level-78+ GM character: force-add and complete the first quest to verify the chain hands off, then play it for real from Brakka's `!`.", "panel": "in-game", "cmd": ".quest add 800010", "verify": "Scout Brakka shows a gold `!`; finishing each quest unlocks the next, and \"Den of the Dire\" ends with a choose-one weapon reward plus a guaranteed keepsake." }
+  ]
+}

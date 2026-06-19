@@ -1,0 +1,14 @@
+{
+  "lesson": "00-install",
+  "title": "Set up your AzerothForge workbench",
+  "intro": "Wire AzerothForge to the real tools and a live database so every later quest just works. You'll point the kit at your external tools, set DB credentials, and prove the **client art round-trip** (BLP ↔ PNG) and the **server connection** both work.",
+  "steps": [
+    { "text": "Open the **Dashboard**. Confirm the **detected tools** strip — AzerothForge auto-scans for Git, VS Code, Blender, MPQ Editor, wow.export, WDBX Editor, and a BLP converter.", "panel": "dashboard" },
+    { "text": "For anything showing **not found**, open **Tools** and click each tile to set its path: point **MPQ Editor** at `00-tools\\MPQEditor\\MPQEditor.exe`, **wow.export** at its folder, **WDBX Editor**, and your **BLP↔PNG** converter (BLP2PNG from `00-tools`).", "panel": "tools" },
+    { "text": "Still in **Tools**, set your **DB credentials**: host `127.0.0.1`, port `3306`, user `acore` (or `root`), and the MySQL password you wrote down during install. Pick your core's world DB name (`acore_world` for AzerothCore, `world` for TrinityCore).", "panel": "tools" },
+    { "text": "Open **Database** and click **Test connection**. A green result proves the editors aren't just clients staring at a dead socket — your **MySQL server** is actually up.", "panel": "database" },
+    { "text": "Prove the art loop in the **Textures** panel: load any extracted `.blp` (grab `Interface\\Icons\\INV_Sword_04.blp` from a base MPQ), convert **BLP→PNG**, then convert the PNG back **PNG→BLP** and confirm the live preview renders — no purple checkerboard.", "panel": "textures" },
+    { "text": "Open **Assets** and confirm the numbered layout exists: `00-tools/`, `20-source/` (with `textures/`, `dbc/`, `sql/`, `lua/`), and `30-build/`. This is what `build.ps1` reads and writes.", "panel": "assets" },
+    { "text": "Back on the **Dashboard**, toggle the **Core** switch (AzerothCore ↔ TrinityCore) once and watch the detected DB-name hint change (`acore_world` vs `world`). Leave it on the core you'll actually run.", "panel": "dashboard", "verify": "Dashboard shows all core tools green, Database test connection passes, and a texture round-trips BLP→PNG→BLP in the Textures preview — your workbench is ready for every lesson." }
+  ]
+}

@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="620" viewBox="0 0 980 620" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <rect width="980" height="620" fill="#0e0f13"/>
+
+  <!-- Title -->
+  <text x="40" y="46" fill="#ffb454" font-size="26" font-weight="700">Animations, Particles &amp; Visual FX — the WotLK data flow</text>
+  <text x="40" y="72" fill="#9aa0ab" font-size="14">How an effect travels from DBC ids &amp; M2 emitters through the client into what the player sees</text>
+
+  <!-- ============ LANE 1: ANIMATION ============ -->
+  <rect x="40" y="100" width="280" height="200" rx="10" fill="#1b1e26" stroke="#2a2f3a"/>
+  <text x="58" y="128" fill="#ffb454" font-size="16" font-weight="700">1 · Movement &amp; Emote</text>
+
+  <rect x="58" y="142" width="244" height="34" rx="6" fill="#13161d" stroke="#2a2f3a"/>
+  <text x="70" y="164" fill="#e6e6e6" font-size="13">AnimationData.dbc  (anim ids)</text>
+
+  <rect x="58" y="184" width="244" height="34" rx="6" fill="#13161d" stroke="#2a2f3a"/>
+  <text x="70" y="206" fill="#e6e6e6" font-size="13">Emotes.dbc + EmotesText.dbc</text>
+
+  <rect x="58" y="226" width="244" height="34" rx="6" fill="#13161d" stroke="#2a2f3a"/>
+  <text x="70" y="248" fill="#e6e6e6" font-size="13">.m2 animation sequences (skeleton)</text>
+
+  <text x="58" y="284" fill="#9aa0ab" font-size="12">Eluna: PlayEmote(id) / Emote(id)</text>
+
+  <!-- ============ LANE 2: SPELL VISUAL ============ -->
+  <rect x="350" y="100" width="290" height="200" rx="10" fill="#1b1e26" stroke="#2a2f3a"/>
+  <text x="368" y="128" fill="#ffb454" font-size="16" font-weight="700">2 · Spell Visual chain</text>
+
+  <rect x="368" y="142" width="254" height="30" rx="6" fill="#13161d" stroke="#2a2f3a"/>
+  <text x="380" y="162" fill="#e6e6e6" font-size="12.5">Spell.dbc  →  SpellVisualID</text>
+
+  <rect x="368" y="178" width="254" height="30" rx="6" fill="#13161d" stroke="#2a2f3a"/>
+  <text x="380" y="198" fill="#e6e6e6" font-size="12.5">SpellVisual.dbc  (precast/cast/impact)</text>
+
+  <rect x="368" y="214" width="254" height="30" rx="6" fill="#13161d" stroke="#2a2f3a"/>
+  <text x="380" y="234" fill="#e6e6e6" font-size="12.5">SpellVisualKit.dbc  (timing slots)</text>
+
+  <rect x="368" y="250" width="254" height="30" rx="6" fill="#13161d" stroke="#2a2f3a"/>
+  <text x="380" y="270" fill="#e6e6e6" font-size="12.5">SpellVisualEffectName.dbc → .m2 emitter</text>
+
+  <!-- ============ LANE 3: WORLD FX ============ -->
+  <rect x="670" y="100" width="270" height="200" rx="10" fill="#1b1e26" stroke="#2a2f3a"/>
+  <text x="688" y="128" fill="#ffb454" font-size="16" font-weight="700">3 · World atmosphere</text>
+
+  <rect x="688" y="142" width="234" height="34" rx="6" fill="#13161d" stroke="#2a2f3a"/>
+  <text x="700" y="164" fill="#e6e6e6" font-size="13">Light.dbc (+ Params/Int/Float Band)</text>
+
+  <rect x="688" y="184" width="234" height="34" rx="6" fill="#13161d" stroke="#2a2f3a"/>
+  <text x="700" y="206" fill="#e6e6e6" font-size="13">LightSkybox.dbc (sky .m2)</text>
+
+  <rect x="688" y="226" width="234" height="34" rx="6" fill="#13161d" stroke="#2a2f3a"/>
+  <text x="700" y="248" fill="#e6e6e6" font-size="13">LiquidType.dbc (water/lava .blp)</text>
+
+  <text x="688" y="284" fill="#9aa0ab" font-size="12">game_weather table (server-side)</text>
+
+  <!-- arrows to client -->
+  <defs>
+    <marker id="ar" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#f43438"/>
+    </marker>
+  </defs>
+  <line x1="180" y1="300" x2="180" y2="360" stroke="#f43438" stroke-width="2.5" marker-end="url(#ar)"/>
+  <line x1="495" y1="300" x2="495" y2="360" stroke="#f43438" stroke-width="2.5" marker-end="url(#ar)"/>
+  <line x1="805" y1="300" x2="805" y2="360" stroke="#f43438" stroke-width="2.5" marker-end="url(#ar)"/>
+
+  <!-- ============ MPQ / CLIENT ============ -->
+  <rect x="40" y="368" width="900" height="86" rx="10" fill="#161922" stroke="#2a2f3a"/>
+  <text x="58" y="396" fill="#ffb454" font-size="16" font-weight="700">Patch MPQ (patch-W.MPQ) — client reads DBC + .m2 + .blp here</text>
+  <text x="58" y="422" fill="#e6e6e6" font-size="13">DBCFilesClient\*.dbc   ·   Spells\*.m2   ·   *.blp textures   ·   Environments\Stars\*.m2 (sky)</text>
+  <text x="58" y="442" fill="#9aa0ab" font-size="12">Server only needs DBCs it reads (Spell, AnimationData) in its dbc/ folder — most visual DBCs are CLIENT-ONLY</text>
+
+  <line x1="490" y1="454" x2="490" y2="500" stroke="#f43438" stroke-width="3" marker-end="url(#ar)"/>
+
+  <!-- ============ RESULT ============ -->
+  <rect x="240" y="508" width="500" height="74" rx="12" fill="#1b1e26" stroke="#f43438" stroke-width="2"/>
+  <text x="490" y="540" fill="#ffb454" font-size="17" font-weight="700" text-anchor="middle">What the player sees</text>
+  <text x="490" y="565" fill="#e6e6e6" font-size="13" text-anchor="middle">green fireball · cursed zone fog · custom emote · glowing boss · custom water</text>
+
+  <text x="40" y="606" fill="#5b616d" font-size="11">WoW 3.3.5a (12340) · ModKit lesson 36 · client = visuals, server = ids it validates</text>
+</svg>

@@ -1,0 +1,95 @@
+=====================================================================
+ 19-debugging-walkthrough.txt
+ Complete worked example: an invisible custom NPC, diagnosed and fixed
+ start-to-finish on AzerothCore 3.3.5 (TrinityCore notes inline).
+ Follow it top to bottom. Every command/SQL is in the order you run it.
+=====================================================================
+
+SCENARIO
+--------
+You added a custom NPC (entry 700050, a "Test Dummy" using the
+Lich King display 11686). In game it spawns as a tiny shadow with a
+floating nameplate and no body. Classic "modelless NPC". Here is the
+whole diagnosis, in order.
+
+---------------------------------------------------------------------
+STEP 0 - Reproduce and capture state (in-game, GM account)
+---------------------------------------------------------------------
+  .npc add temp 700050        -- spawn a throwaway copy in front of you
+  .npc info                   -- target it; read DisplayId in the dump
+
+Expected dump line:  DisplayId: 0        <-- the smoking gun.
+If DisplayId is a real number (e.g. 11686) but still invisible, the
+bug is CLIENT-side (missing/corrupt .m2) -> jump to STEP 5.
+
+---------------------------------------------------------------------
+STEP 1 - Confirm which side: ask "broken for everyone?"
+---------------------------------------------------------------------
+A modelless NPC with DisplayId 0 is broken for EVERY player ->
+SERVER/DB problem. (If it were only broken in YOUR client, it would
+be an MPQ/DBC problem.) We proceed on the server side.
+
+---------------------------------------------------------------------
+STEP 2 - Inspect the actual DB rows (HeidiSQL, WORLD db)
+---------------------------------------------------------------------
+  -- AzerothCore: model lives in a SEPARATE table
+  SELECT entry, name FROM creature_template WHERE entry = 700050;
+  SELECT * FROM creature_template_model WHERE CreatureID = 700050;
+        -- ^ returns ZERO rows = the bug. No model linked.
+
+  -- TrinityCore: model is inline -> check modelid1 instead
+  -- SELECT entry, name, modelid1 FROM creature_template WHERE entry = 700050;
+  --       ^ modelid1 = 0 would be the TC version of this bug.
+
+---------------------------------------------------------------------
+STEP 3 - Fix the data
+---------------------------------------------------------------------
+  -- AzerothCore:
+  INSERT INTO creature_template_model
+        (CreatureID, Idx, CreatureDisplayID, DisplayScale, Probability, VerifiedBuild)
+  VALUES (700050,     0,   11686,             1,            1,           12340);
+
+  -- TrinityCore:
+  -- UPDATE creature_template SET modelid1 = 11686 WHERE entry = 700050;
+
+---------------------------------------------------------------------
+STEP 4 - Apply WITHOUT a restart, then verify
+---------------------------------------------------------------------
+  .reload creature_template            -- in-game; re-reads the type
+  .reload creature_template_model      -- AC only; (TC: just creature_template)
+  .npc del                             -- delete the old temp spawn
+  .npc add temp 700050                 -- respawn fresh
+  .npc info                            -- DisplayId should now read 11686
+
+Expected in-game result: the Lich King body now renders. Bug fixed.
+
+If it is STILL invisible after this, DisplayId is set but the model
+the client must draw is missing -> continue to STEP 5 (client side).
+
+---------------------------------------------------------------------
+STEP 5 - (Only if DisplayId is correct but still invisible) CLIENT side
+---------------------------------------------------------------------
+11686 is a STOCK Blizzard display, so the client already has the .m2.
+For a CUSTOM display id you added via DBC, the chain is:
+  CreatureDisplayInfo.dbc -> CreatureModelData.dbc -> .m2/.skin path.
+Checklist:
+  - Same CreatureDisplayInfo.dbc / CreatureModelData.dbc rows exist in
+    BOTH client MPQ AND server data/dbc/  (DBC mismatch = invisible/crash).
+  - The .m2 is at the EXACT path CreatureModelData.dbc points to,
+    inside your patch-Z.MPQ (case + folders matter).
+  - The .m2 is WotLK format (M2 v264). A Cata+ model = #132 crash.
+  - Relog the client (DBC/MPQ changes need a relog, not just .reload).
+  - If a wrong model was cached, delete client Cache\ (WDB\) and relog.
+
+---------------------------------------------------------------------
+STEP 6 - Make it permanent and clean up
+---------------------------------------------------------------------
+  .npc del                              -- remove the temp test spawn
+  .go xyz <x> <y> <z>                   -- go to where you want it
+  .npc add 700050                       -- writes a PERMANENT spawn row
+Confirm the permanent spawn renders for a second account, then done.
+
+=====================================================================
+ KEY TAKEAWAY: .npc info -> DisplayId told us SERVER in 5 seconds.
+ The whole fix was one INSERT + one .reload. No restart, no recompile.
+=====================================================================

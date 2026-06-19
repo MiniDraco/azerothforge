@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 360" font-family="Segoe UI, sans-serif">
+  <defs>
+    <marker id="a2" markerWidth="9" markerHeight="9" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#f43438"/></marker>
+    <style>
+      .b{fill:#1b1e26;stroke:#2b303c;stroke-width:1.5;}
+      .t{fill:#fff;font-weight:700;font-size:13px;} .s{fill:#9aa3b2;font-size:11px;}
+      .ar{stroke:#f43438;stroke-width:2;fill:none;} .hd{fill:#ffb454;font-size:11px;font-weight:700;}
+    </style>
+  </defs>
+  <rect width="820" height="360" fill="#0e0f13"/>
+  <text x="410" y="24" fill="#fff" font-size="15" font-weight="800" text-anchor="middle">Achievements, Titles &amp; Factions — how the pieces link</text>
+
+  <!-- Achievement column -->
+  <rect class="b" x="24" y="48" width="220" height="100" rx="10" stroke="#f43438"/>
+  <text class="hd" x="40" y="70">Achievement.dbc</text>
+  <text class="s" x="40" y="90">id, Category, Points</text>
+  <text class="s" x="40" y="108">IconID, Title_Lang, Reward</text>
+  <text class="s" x="40" y="130">→ shown in the panel</text>
+
+  <rect class="b" x="24" y="170" width="220" height="92" rx="10"/>
+  <text class="hd" x="40" y="192">Achievement_Criteria.dbc</text>
+  <text class="s" x="40" y="212">Type (0 kill, 7 level…)</text>
+  <text class="s" x="40" y="230">AssetID + Quantity</text>
+  <text class="s" x="40" y="248">→ what you must DO</text>
+
+  <!-- Titles -->
+  <rect class="b" x="300" y="48" width="220" height="100" rx="10" stroke="#f43438"/>
+  <text class="hd" x="316" y="70">CharTitles.dbc</text>
+  <text class="s" x="316" y="90">Name_Lang  "%s the Cheeky"</text>
+  <text class="s" x="316" y="108">Mask_ID (bit index)</text>
+  <text class="s" x="316" y="130">grant: .titles add / Eluna</text>
+
+  <!-- Factions -->
+  <rect class="b" x="300" y="170" width="220" height="92" rx="10" stroke="#f43438"/>
+  <text class="hd" x="316" y="192">Faction.dbc</text>
+  <text class="s" x="316" y="212">ReputationIndex (0-127)</text>
+  <text class="s" x="316" y="230">base standings per race</text>
+
+  <rect class="b" x="300" y="280" width="220" height="64" rx="10"/>
+  <text class="hd" x="316" y="302">FactionTemplate.dbc</text>
+  <text class="s" x="316" y="322">friend/enemy masks →</text>
+  <text class="s" x="316" y="338">creature_template.faction</text>
+
+  <!-- Sources / rewards box -->
+  <rect class="b" x="580" y="48" width="220" height="296" rx="10"/>
+  <text class="hd" x="596" y="70">Granting &amp; gating</text>
+  <text class="s" x="596" y="94">Achievement reward → title</text>
+  <text class="s" x="596" y="114">Quest RewardTitleId</text>
+  <text class="s" x="596" y="134">Quest RewardFactionId + value</text>
+  <text class="s" x="596" y="154">Eluna SetKnownTitle()</text>
+  <text class="s" x="596" y="174">Eluna SetReputation()</text>
+  <text class="s" x="596" y="194">Creature/quest kills → rep</text>
+  <text class="s" x="596" y="222">Rep-gated vendor:</text>
+  <text class="s" x="596" y="242">  conditions table</text>
+  <text class="s" x="596" y="262">  ItemExtendedCost</text>
+  <text class="s" x="596" y="262"></text>
+  <text class="s" x="596" y="290" fill="#4ec977">DBC = client + server</text>
+  <text class="s" x="596" y="310" fill="#4ec977">SQL = server DB only</text>
+
+  <!-- arrows -->
+  <path class="ar" d="M134,170 L134,150" marker-end="url(#a2)"/>
+  <path class="ar" d="M244,98 C272,98 272,98 298,98" marker-end="url(#a2)"/>
+  <path class="ar" d="M410,262 L410,278" marker-end="url(#a2)"/>
+  <path class="ar" d="M520,98 C550,98 550,120 578,120" marker-end="url(#a2)"/>
+  <path class="ar" d="M520,210 C550,210 550,200 578,200" marker-end="url(#a2)"/>
+  <text class="s" x="246" y="92" fill="#ffb454">rewards</text>
+</svg>

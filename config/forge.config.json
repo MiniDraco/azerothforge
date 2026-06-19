@@ -1,0 +1,34 @@
+{
+  "//": "AzerothForge config. Edit paths to match your machine, or set them in the Tools panel. All paths absolute.",
+  "core": "AC",
+  "projectRoot": "D:/Users/gamma/Documents/Claude/Projects/WoW-ModKit",
+  "gameDir": "D:/Users/gamma/desktop/World of Warcraft 3.3.5a",
+  "tools": {
+    "mpqEditor": "",
+    "blpConverter": "",
+    "wowExport": "",
+    "wdbxEditor": "",
+    "blender": "",
+    "noggit": ""
+  },
+  "toolSearchDirs": [
+    "D:/Users/gamma/Documents/Claude/Projects/WoW-ModKit/00-tools",
+    "D:/Users/gamma/desktop/World of Warcraft 3.3.5a/_HD-Tools",
+    "C:/Program Files/Blender Foundation",
+    "C:/Program Files"
+  ],
+  "db": {
+    "host": "127.0.0.1",
+    "port": 3306,
+    "user": "acore",
+    "password": "acore",
+    "databases": { "auth": "acore_auth", "characters": "acore_characters", "world": "acore_world" }
+  },
+  "soap": {
+    "host": "127.0.0.1",
+    "port": 7878,
+    "user": "",
+    "password": ""
+  },
+  "customIdBase": 700000
+}

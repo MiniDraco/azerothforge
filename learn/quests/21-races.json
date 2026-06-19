@@ -1,0 +1,44 @@
+{
+  "lesson": "21-races",
+  "title": "Re-theme a race slot into the Sunforged (Route A)",
+  "intro": "A race has two halves: client **DBCs** (what players see and pick) and server **`playercreateinfo*` SQL** (what happens on Create). This quest does Route A — commandeer the Human slot (race id **1**) and ship a custom race called **Sunforged** with no core recompile.",
+  "steps": [
+    {
+      "text": "Open ChrRaces.dbc and find row ID = 1 (Human). Set Name_Lang_enUS = 'Sunforged'. Leave ClientFileString = 'Human' (so voice/art paths still resolve) and leave MaleDisplayID/FemaleDisplayID as-is (we re-skin, not re-model). Copy every other engine-internal column verbatim - blanking unknown fields crashes the client on the create screen. Save.",
+      "panel": "dbc"
+    },
+    {
+      "text": "Open CharSections.dbc and add the customization art. Add BaseSection = 0 (skin) rows for RaceID = 1, SexID = 0 with Flags = 1 (the create-screen bit 0x01 must be set or the option won't appear), one per skin tone pointing at your .blp, then duplicate the whole block for SexID = 1. Both sexes always. Save.",
+      "panel": "dbc"
+    },
+    {
+      "text": "Open CharBaseInfo (the allowed race x class pairs) and confirm a (RaceId = 1, ClassId = 1) row exists so Sunforged can be a Warrior. No change is needed for Human->Warrior; you'd add (1, 11) here only if you wanted to allow Druid.",
+      "panel": "dbc"
+    },
+    {
+      "text": "Apply the server half - the start location. Northshire is map 0, zone 9. (DELETE before INSERT keeps it idempotent; the playercreateinfo table uses the RAW race/class value, not a mask.)",
+      "panel": "database",
+      "cmd": "DELETE FROM playercreateinfo WHERE race = 1 AND class = 1; INSERT INTO playercreateinfo (race, class, map, zone, position_x, position_y, position_z, orientation) VALUES (1, 1, 0, 9, -8949.95, -132.493, 83.5312, 0.0);"
+    },
+    {
+      "text": "Grant the starter gear and racial. class = 0 means 'all classes of this race'. The starting-spell table is playercreateinfo_spell_custom on AzerothCore (TrinityCore: playercreateinfo_spell, same columns). racemask/classmask ARE bitmasks (1<<(id-1)), so race 1 -> 1.",
+      "panel": "database",
+      "cmd": "INSERT INTO playercreateinfo_item (race, class, itemid, amount) VALUES (1,1,50000,1),(1,0,6948,1),(1,0,4540,5),(1,0,159,5); INSERT INTO playercreateinfo_spell_custom (racemask, classmask, Spell, Note) VALUES (1, 0, 800600, 'Sunforged racial - Solar Ward');"
+    },
+    {
+      "text": "Pre-slot the racial on the action bar (slot 11 = rightmost of bar 1; type 0 = spell).",
+      "panel": "database",
+      "cmd": "DELETE FROM playercreateinfo_action WHERE race = 1 AND class = 1; INSERT INTO playercreateinfo_action (race, class, button, action, type) VALUES (1, 1, 11, 800600, 0);"
+    },
+    {
+      "text": "Ship the edited DBCs to BOTH sides and build. build.ps1 packs ChrRaces.dbc + CharSections.dbc into patch-MOD.MPQ (client) AND stages them into the server's data/dbc/. This double-ship is mandatory - the create screen reads the client copy, the world reads the server copy.",
+      "panel": "build"
+    },
+    {
+      "text": "Restart the worldserver (playercreateinfo* is read at create/startup, NOT hot-reloadable - .reload does nothing for it), then roll a FRESH Sunforged Warrior. Verify as GM in-game.",
+      "panel": "in-game",
+      "cmd": ".pinfo",
+      "verify": "Character creation shows the race named 'Sunforged' with your new skin tones for both sexes. A freshly-rolled Sunforged Warrior spawns at Northshire, has the custom blade + Hearthstone + 5 bread + 5 water in bags, knows Solar Ward (800600), and it sits on the rightmost slot of action bar 1. Existing characters are unaffected."
+    }
+  ]
+}

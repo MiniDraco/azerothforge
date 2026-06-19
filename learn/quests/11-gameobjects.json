@@ -1,0 +1,14 @@
+{
+  "lesson": "11-gameobjects",
+  "title": "Place a lootable treasure chest",
+  "intro": "Everything in the world that isn't a creature or a player is a **GameObject** — and a single column, `type`, decides what it is. You'll build a type-3 chest blueprint, give it loot, spawn it live with `.gobject add`, and loot it in-game.",
+  "steps": [
+    { "text": "Confirm your **Core** (top-right). The chest SQL is the same on both, but the world DB name differs (`acore_world` vs `world`).", "panel": "dashboard" },
+    { "text": "In **Scripts** (SQL editor), build the blueprint. Insert into `gameobject_template`: entry `900300`, `type 3` (CHEST), `displayId 259` (wooden chest), name `Cheeky Treasure Chest`, `IconName 'Treasure'`, `Data0 = 0` (no lock), `Data1 = 900300` (lootId), `Data2 = 0`, `Data3 = 0`. Save into `20-source/sql/`.", "panel": "scripts" },
+    { "text": "In the same script, add the loot: insert into `gameobject_loot_template` (entry `900300`) a guaranteed drop `item 90000, Chance 100, GroupId 0, MinCount 1, MaxCount 1` plus a couple of random cloth rows. Save.", "panel": "scripts" },
+    { "text": "Open **Database** and run both inserts against the `world` DB (use the dry-run preview, then apply).", "panel": "database" },
+    { "text": "In **Console**, reload both GameObject tables.", "panel": "console", "cmd": ".reload gameobject_template; .reload gameobject_loot_template" },
+    { "text": "In-game, stand where you want the chest and spawn it live (no restart needed — `.gobject add` inserts the spawn row AND spawns it).", "panel": "in-game", "cmd": ".gobject add 900300" },
+    { "text": "Click the chest.", "panel": "in-game", "verify": "The 'Opening' cast bar plays, then the loot window opens with the guaranteed item 90000 plus any random rolls." }
+  ]
+}

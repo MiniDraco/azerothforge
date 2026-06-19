@@ -1,0 +1,43 @@
+{
+  "lesson": "23-achievements-titles-factions",
+  "title": "Build the Cheeky Vanguard reward loop",
+  "intro": "Definitions live in **DBC** (client + server agree on identical files); granting happens on the **server** (SQL). This quest builds a custom faction the player grinds to Exalted, which fires a custom achievement that mails a title-and-mount, plus a vendor whose mount is greyed out until Exalted.",
+  "steps": [
+    {
+      "text": "Add the faction in Faction.dbc: ID = 2100, ReputationIndex = 120 (a unique free slot - 0-127, reusing a Blizzard index makes your bar fight theirs), ReputationBase[0] = 0 (everyone starts Neutral), ReputationFlags[0] = 1 (visible), Name_Lang = 'Cheeky Vanguard'.",
+      "panel": "dbc"
+    },
+    {
+      "text": "Add the achievement in Achievement.dbc: ID = 9000, Faction = -1, Instance_Id = -1, Title_Lang = 'Cheeky Champion', Points = 10, IconID = 100, Minimum_Criteria = 0 (means ALL criteria), Flags = 0. Then add Achievement_Criteria.dbc row ID = 50000, Achievement_Id = 9000, Type = 46 (GAIN_REPUTATION), Asset_Id = 2100, Quantity = 42000 (Exalted). Remember Reward_Lang is only text - it grants nothing.",
+      "panel": "dbc"
+    },
+    {
+      "text": "Add the title in CharTitles.dbc: ID = 200, Name_Lang = '%s the Cheeky', Name1_Lang = '%s the Cheeky', Mask_ID = 200. Almost every grant path wants the Mask_ID, not the row ID - keep them equal to stay sane, and keep Mask_ID in the 1-192 range.",
+      "panel": "dbc"
+    },
+    {
+      "text": "Add the Blizzlike vendor gate in ItemExtendedCost.dbc: ID = 2500, RequiredFactionId = 2100, RequiredFactionStanding = 7 (the 0-7 RANK scale where 7 = Exalted - NOT the raw points and NOT the conditions bitmask).",
+      "panel": "dbc"
+    },
+    {
+      "text": "Ship every edited DBC to BOTH the client patch MPQ AND the server data/dbc/, then restart the worldserver and relaunch the client. The create screen / panels read the client copy; the world reads the server copy - they must be byte-identical.",
+      "panel": "build"
+    },
+    {
+      "text": "Apply the world-DB SQL: grant rep + the title on quest 90010 turn-in, grant kill-rep on creature 90040, point the hostile mob and friendly vendor at the right factions, and put the mount on the vendor gated by ItemExtendedCost 2500.",
+      "panel": "database",
+      "cmd": "UPDATE quest_template SET RewardFactionId1=2100, RewardFactionValue1=250, RewardTitleId=200 WHERE ID=90010; INSERT INTO creature_onkill_reputation (creature_id,RewOnKillRepFaction1,RewOnKillRepValue1,IsTeamAward1,TeamDependent) VALUES (90040,2100,15,0,0); UPDATE creature_template SET faction=35 WHERE entry=90050; INSERT INTO npc_vendor (entry,slot,item,maxcount,incrtime,ExtendedCost) VALUES (90050,0,90060,0,0,2500);"
+    },
+    {
+      "text": "Wire the auto-grant in achievement_reward (this REPLACES Eluna for simple cases - mails title 200 + mount 90060 when achievement 9000 completes). On some TrinityCore builds the sender column is SenderCreature/MailTemplateID - run SHOW COLUMNS FROM achievement_reward; first if your import errors. Apply with a worldserver RESTART (this table caches at startup).",
+      "panel": "database",
+      "cmd": "DELETE FROM achievement_reward WHERE ID = 9000; INSERT INTO achievement_reward (ID, TitleA, TitleH, ItemID, Sender, Subject, Text) VALUES (9000, 200, 200, 90060, 90050, 'Cheeky Vanguard Reward', 'You have earned our highest honour.');"
+    },
+    {
+      "text": "Verify the loop in order. Confirm the faction loaded, then jump yourself to Exalted to fire the achievement.",
+      "panel": "console",
+      "cmd": ".modify reputation 2100 42000",
+      "verify": ".lookup faction Cheeky prints id 2100; killing creature 90040 moves the bar +15; quest 90010 turn-in makes '%s the Cheeky' KNOWN (select it or .titles current 200 to display it); hitting Exalted fires the 'Cheeky Champion' toast and mails the mount; and vendor 90050's mount is now buyable (was greyed-out before). Wire the reward exactly ONCE - don't also grant it in Eluna."
+    }
+  ]
+}

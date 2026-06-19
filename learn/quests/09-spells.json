@@ -1,0 +1,14 @@
+{
+  "lesson": "09-spells",
+  "title": "Clone a custom NPC spell",
+  "intro": "Build \"Cheeky Fireball\" — a ~5000 Fire-damage nuke on a 1.5s cooldown — by cloning Fireball in AzerothCore's `spell_dbc` table. Because only an NPC casts it, this is the **safe method**: server-only, hot-reloadable, zero client crash risk.",
+  "steps": [
+    { "text": "Confirm your **Core** on the **Dashboard**. This quest uses AzerothCore's `spell_dbc` table; **TrinityCore has no `spell_dbc`** — there you'd edit `Spell.dbc` directly (DBC panel) and restart instead.", "panel": "dashboard" },
+    { "text": "Open the **Scripts** SQL editor. Clone Fireball (`133`) into new high ID `800500` with `INSERT INTO spell_dbc (...) SELECT 800500, ... FROM spell_dbc WHERE ID = 133;` (full column list keeps every field valid). Use the `800000+` reserved band.", "panel": "scripts" },
+    { "text": "Edit only the columns you care about: `Effect1 = 2` (SchoolDamage), `EffectBasePoints1 = 4999` (stored as value−1 → ~5000), `School = 4` (Fire), `RecoveryTime = 1500` (1.5s cd), keep `SpellVisual1 = 285` and `SpellIconID = 185` (reuse Fireball's look/icon), name `'Cheeky Fireball'`.", "panel": "scripts" },
+    { "text": "Run the SQL against the **world** DB (`acore_world`) via the **Database** panel.", "panel": "database" },
+    { "text": "Hot-reload the spell table into memory — no restart on AzerothCore.", "panel": "console", "cmd": ".reload spell_dbc" },
+    { "text": "Hand it to a boss: in **Database**, add a `smart_scripts` row on a creature with `action_type 11` (CAST), `action_param1 800500`, targeting VICTIM — or skip and just self-test next.", "panel": "database" },
+    { "text": "Verify it in-game on a target dummy.", "panel": "in-game", "cmd": ".cast 800500", "verify": "The combat log shows ~5000 Fire damage on a 1.5s cooldown with Fireball's visual and icon. (A player casting it from a macro would see \"Unknown spell\" — expected, since it's server-only.)" }
+  ]
+}

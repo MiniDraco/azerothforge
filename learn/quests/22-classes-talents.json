@@ -1,0 +1,49 @@
+{
+  "lesson": "22-classes-talents",
+  "title": "Re-theme a Warlock into a Necromancer",
+  "intro": "A class is a **router for spells** - talents, glyphs and create-info rows all just point at spell ids. This quest re-themes the Warlock into a 'Necromancer' with a custom nuke (**Bone Spike**), a starting passive, a renamed talent tree, a custom glyph, and a tuned spell - all with zero core recompile. ID band: **800800-800899**.",
+  "steps": [
+    {
+      "text": "Make the effect spell server-side. Clone Shadow Bolt (686) in the spell_dbc table to id 800801 and bump EffectBasePoints1 to 599 (stored as value-1, so ~600 damage). spell_dbc is AzerothCore-only; on TrinityCore you edit Spell.dbc directly.",
+      "panel": "database",
+      "cmd": "DELETE FROM spell_dbc WHERE ID = 800801; INSERT INTO spell_dbc (ID, SpellName, Effect1, EffectBasePoints1, EffectDieSides1, School, SchoolMask, CastingTimeIndex, ManaCost, RangeIndex, EffectImplicitTargetA1, SpellIconID, Description) SELECT 800801,'Bone Spike',Effect1,599,1,School,SchoolMask,CastingTimeIndex,ManaCost,RangeIndex,EffectImplicitTargetA1,SpellIconID,'Hurls a bone spike for $s1 Shadow damage.' FROM spell_dbc WHERE ID = 686;"
+    },
+    {
+      "text": "Make Bone Spike exist on the CLIENT too. A talent/baseline spell is player-cast, so add the SAME id 800801 to Spell.dbc - without the client row the tooltip says 'Unknown spell'. This is the single most-missed step.",
+      "panel": "dbc"
+    },
+    {
+      "text": "Give every Warlock the kit at creation (classmask 256 = Warlock bit). On TrinityCore use playercreateinfo_spell instead of the _custom table.",
+      "panel": "database",
+      "cmd": "INSERT INTO playercreateinfo_spell_custom (racemask, classmask, Spell, Note) VALUES (0, 256, 800800, 'Necromancer Resolve - passive'),(0, 256, 800801, 'Bone Spike - starting nuke');"
+    },
+    {
+      "text": "Rename the talent tree. In TalentTab.dbc find the Affliction tree row (its ClassMask has the Warlock bit 256) and set Name_Lang_enUS = 'Necromancy'. Save.",
+      "panel": "dbc"
+    },
+    {
+      "text": "Repoint a talent to Bone Spike. In Talent.dbc add a row ID = 800810 with TabID = the Affliction tree id, TierID = 0, ColumnIndex = 0, and set SpellRank0 = 800801. Save. (A 'rank' is its own spell id; ColumnIndex is 0-3 only.)",
+      "panel": "dbc"
+    },
+    {
+      "text": "Build the glyph (three parts). DBC: add GlyphProperties.dbc row ID = 800850, SpellID = 800801, GlyphSlotFlags = 1 (Major). Then the ApplyGlyph bridge spell + the class-16 glyph item - the item's spellid_1 must be the ApplyGlyph spell (Effect 74, EffectMiscValue1 = 800850), NOT the effect spell.",
+      "panel": "database",
+      "cmd": "INSERT INTO item_template (entry, class, subclass, name, displayid, Quality, bonding, RequiredLevel, AllowableClass, spellid_1, spelltrigger_1, InventoryType, stackable) VALUES (800852, 16, 5, 'Glyph of Bone Spike', 39000, 3, 1, 25, 256, 800851, 0, 0, 1);"
+    },
+    {
+      "text": "Tune an existing spell to fit the theme - make Corruption (172) instant and cheaper - then hot-reload it (no restart). On TrinityCore there is no spell_dbc; edit Spell.dbc and restart instead.",
+      "panel": "database",
+      "cmd": "UPDATE spell_dbc SET RecoveryTime = 0, ManaCost = 100 WHERE ID = 172;"
+    },
+    {
+      "text": "Ship the edited DBCs (Spell.dbc, TalentTab.dbc, Talent.dbc, GlyphProperties.dbc) to BOTH client MPQ and server data/dbc/. build.ps1 places both copies; DBC edits are read at load, not hot-reloadable.",
+      "panel": "build"
+    },
+    {
+      "text": "Hot-reload the SQL, then restart the worldserver AND relaunch the client for the DBC edits. Roll a fresh Warlock to verify.",
+      "panel": "console",
+      "cmd": ".reload spell_dbc",
+      "verify": "A fresh Warlock's spellbook shows Bone Spike + Necromancer Resolve; the talent tab reads 'Necromancy'; spending a point on the repointed talent learns Bone Spike with the right tooltip (not 'Unknown spell'); .additem 800852 then dropping the glyph in a Major slot inscribes it; and Corruption now casts instantly for 100 mana."
+    }
+  ]
+}

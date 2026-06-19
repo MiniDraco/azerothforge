@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 320" font-family="Segoe UI, sans-serif">
+  <defs>
+    <marker id="a2" markerWidth="9" markerHeight="9" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#f43438"/></marker>
+    <style>
+      .b{fill:#1b1e26;stroke:#2b303c;stroke-width:1.5;}
+      .t{fill:#fff;font-weight:700;font-size:13px;} .s{fill:#9aa3b2;font-size:11px;}
+      .ar{stroke:#f43438;stroke-width:2;fill:none;} .hd{fill:#ffb454;font-size:11px;font-weight:700;}
+    </style>
+  </defs>
+  <rect width="840" height="320" fill="#0e0f13"/>
+  <text x="420" y="24" fill="#fff" font-size="14" font-weight="800" text-anchor="middle">How a client AddOn loads &amp; runs</text>
+
+  <!-- addon folder -->
+  <rect class="b" x="16" y="56" width="190" height="180" rx="10"/>
+  <text class="hd" x="30" y="80">Interface\AddOns\Name\</text>
+  <text class="s" x="30" y="104">Name.toc  (manifest)</text>
+  <text class="s" x="30" y="122">Name.lua  /  Name.xml</text>
+  <text class="s" x="30" y="146">## Interface: 30300</text>
+  <text class="s" x="30" y="164">## SavedVariables: NameDB</text>
+  <text class="s" x="30" y="188" fill="#6bb3ff">shipped loose</text>
+  <text class="s" x="30" y="204" fill="#6bb3ff">or baked in MPQ</text>
+
+  <!-- client loader -->
+  <rect class="b" x="262" y="78" width="160" height="140" rx="10" stroke="#f43438"/>
+  <text class="t" x="278" y="104">Client loader</text>
+  <text class="s" x="278" y="128">reads each .toc</text>
+  <text class="s" x="278" y="146">loads files in order</text>
+  <text class="s" x="278" y="170">restores SavedVars</text>
+  <text class="s" x="278" y="194" fill="#4ec977">/reload</text>
+
+  <!-- frames / widgets -->
+  <rect class="b" x="486" y="50" width="190" height="110" rx="10"/>
+  <text class="hd" x="500" y="74">CreateFrame()</text>
+  <text class="s" x="500" y="98">Frame / Button / EditBox</text>
+  <text class="s" x="500" y="116">FontString / Texture</text>
+  <text class="s" x="500" y="134">drawn on UIParent</text>
+
+  <!-- events / scripts -->
+  <rect class="b" x="486" y="178" width="338" height="100" rx="10"/>
+  <text class="hd" x="500" y="202">events drive your handlers</text>
+  <text class="s" x="500" y="226">RegisterEvent("PLAYER_LOGIN") ...</text>
+  <text class="s" x="500" y="244">SetScript("OnEvent" / "OnClick" / "OnUpdate")</text>
+  <text class="s" x="500" y="262" fill="#4ec977">SLASH_NAME1 = "/name"   ->   SlashCmdList</text>
+
+  <!-- arrows -->
+  <path class="ar" d="M208,150 L260,150" marker-end="url(#a2)"/>
+  <path class="ar" d="M424,130 C455,130 455,105 484,105" marker-end="url(#a2)"/>
+  <path class="ar" d="M581,160 L581,176" marker-end="url(#a2)"/>
+</svg>

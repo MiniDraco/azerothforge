@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 430" font-family="Segoe UI, sans-serif">
+  <defs>
+    <marker id="ar" markerWidth="9" markerHeight="9" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#f43438"/></marker>
+    <marker id="ag" markerWidth="9" markerHeight="9" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#4ec977"/></marker>
+    <style>
+      .t{fill:#e6e6e6;font-weight:700;font-size:12.5px;}
+      .s{fill:#9aa3b2;font-size:10px;}
+      .lab{fill:#ffb454;font-size:11px;font-weight:700;}
+    </style>
+  </defs>
+  <rect width="820" height="430" fill="#0e0f13"/>
+  <text x="410" y="26" fill="#ffb454" font-size="15" font-weight="800" text-anchor="middle">Backups &amp; Disaster Recovery — two flows: live data and content source</text>
+
+  <!-- LIVE SERVER -->
+  <rect x="20" y="56" width="180" height="170" rx="10" fill="#1b1e26" stroke="#2a2f3a"/>
+  <text class="lab" x="34" y="80">LIVE SERVER</text>
+  <text class="s" x="34" y="104">auth DB  (accounts)</text>
+  <text class="s" x="34" y="124">characters DB  (progress)</text>
+  <text class="s" x="34" y="144">world DB  (content)</text>
+  <text class="s" x="34" y="172" fill="#ff7a7e">characters = IRREPLACEABLE</text>
+  <text class="s" x="34" y="192">data/ maps dbc · *.conf</text>
+
+  <!-- SCHEDULER -->
+  <rect x="250" y="60" width="150" height="60" rx="9" fill="#1b1e26" stroke="#2a2f3a"/>
+  <text class="lab" x="264" y="82">SCHEDULER</text>
+  <text class="s" x="264" y="100">cron / Task Scheduler</text>
+  <text class="s" x="264" y="114">nightly · weekly</text>
+
+  <!-- MYSQLDUMP -->
+  <rect x="250" y="140" width="150" height="60" rx="9" fill="#1b1e26" stroke="#2a2f3a"/>
+  <text class="lab" x="264" y="162">mysqldump</text>
+  <text class="s" x="264" y="180">--single-transaction</text>
+  <text class="s" x="264" y="194">gzip dump.sql.gz</text>
+
+  <!-- RETENTION -->
+  <rect x="450" y="56" width="170" height="170" rx="10" fill="#1b1e26" stroke="#2a2f3a"/>
+  <text class="lab" x="464" y="80">BACKUP STORE</text>
+  <text class="s" x="464" y="104">7 daily</text>
+  <text class="s" x="464" y="122">4 weekly</text>
+  <text class="s" x="464" y="140">6 monthly  (3-2-1)</text>
+  <text class="s" x="464" y="168" fill="#bfe9c9">copy OFF-MACHINE</text>
+  <text class="s" x="464" y="186">cloud / NAS / S3</text>
+  <text class="s" x="464" y="204">prune old by mtime</text>
+
+  <!-- RESTORE TEST -->
+  <rect x="660" y="100" width="140" height="90" rx="10" fill="#102015" stroke="#2f6b3f"/>
+  <text x="730" y="128" fill="#4ec977" font-size="12" font-weight="800" text-anchor="middle">RESTORE</text>
+  <text x="730" y="146" fill="#4ec977" font-size="12" font-weight="800" text-anchor="middle">TEST</text>
+  <text class="s" x="676" y="170" fill="#bfe9c9">into scratch DB</text>
+  <text class="s" x="676" y="186" fill="#bfe9c9">verify row counts</text>
+
+  <!-- CONTENT / GIT FLOW -->
+  <rect x="20" y="280" width="180" height="110" rx="10" fill="#1b1e26" stroke="#2a2f3a"/>
+  <text class="lab" x="34" y="304">CONTENT SOURCE</text>
+  <text class="s" x="34" y="328">custom SQL (creatures,</text>
+  <text class="s" x="34" y="344">items, quests, DBC)</text>
+  <text class="s" x="34" y="360">Lua / C++ / configs</text>
+  <text class="s" x="34" y="378" fill="#bfe9c9">REPRODUCIBLE</text>
+
+  <rect x="250" y="295" width="150" height="80" rx="9" fill="#1b1e26" stroke="#2a2f3a"/>
+  <text class="lab" x="264" y="318">git</text>
+  <text class="s" x="264" y="338">commit every change</text>
+  <text class="s" x="264" y="354">history · rollback</text>
+  <text class="s" x="264" y="370">push to remote</text>
+
+  <rect x="450" y="295" width="170" height="80" rx="9" fill="#102015" stroke="#2f6b3f"/>
+  <text x="535" y="322" fill="#4ec977" font-size="12" font-weight="800" text-anchor="middle">REBUILD WORLD DB</text>
+  <text class="s" x="464" y="346" fill="#bfe9c9">re-run SQL from repo</text>
+  <text class="s" x="464" y="364" fill="#bfe9c9">no dump needed</text>
+
+  <!-- arrows live flow -->
+  <path stroke="#f43438" stroke-width="2" fill="none" d="M200,110 L248,90" marker-end="url(#ar)"/>
+  <path stroke="#f43438" stroke-width="2" fill="none" d="M325,120 L325,138" marker-end="url(#ar)"/>
+  <path stroke="#f43438" stroke-width="2" fill="none" d="M200,160 L248,168" marker-end="url(#ar)"/>
+  <path stroke="#f43438" stroke-width="2" fill="none" d="M400,160 L448,150" marker-end="url(#ar)"/>
+  <path stroke="#4ec977" stroke-width="2" fill="none" d="M620,145 L658,145" marker-end="url(#ag)"/>
+
+  <!-- arrows content flow -->
+  <path stroke="#f43438" stroke-width="2" fill="none" d="M200,335 L248,335" marker-end="url(#ar)"/>
+  <path stroke="#4ec977" stroke-width="2" fill="none" d="M400,335 L448,335" marker-end="url(#ag)"/>
+
+  <text class="s" x="210" y="245" fill="#9aa3b2">DUMP the data you can't recreate  ·  GIT the content you author</text>
+</svg>

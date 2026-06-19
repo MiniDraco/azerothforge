@@ -1,0 +1,14 @@
+{
+  "lesson": "05-lua",
+  "title": "Script a gossip teleporter NPC with Eluna",
+  "intro": "Write a Lua script in AzerothForge that turns an NPC into a right-click **teleporter + buffer**, then hot-reload it with `.reload eluna` — live behavior on a running realm, no recompile.",
+  "steps": [
+    { "text": "Open the **Scripts** panel and create a new Lua file `teleporter.lua` in `20-source/lua/`. Use the **gossip** snippet as a starting point.", "panel": "scripts" },
+    { "text": "Write the handler for creature entry `900200` (in the reserved 900000+ range). On `GOSSIP_ON_HELLO` add menu lines, and in `GOSSIP_ON_SELECT` branch on `intid`: option `1` teleports to Dalaran (`player:Teleport(571, 5807.0, 588.0, 660.0, 1.6)`) after a server-side `player:IsInCombat()` check; option `2` casts a buff. Register with `RegisterCreatureGossipEvent(900200, 1, OnGossipHello)` and `(900200, 2, OnGossipSelect)`.", "panel": "scripts" },
+    { "text": "The NPC must be flagged for gossip or right-clicks do nothing. In **Database**, set `npcflag = 1` on `creature_template` entry `900200` (inline-edit, preview, Apply to the world DB).", "panel": "database" },
+    { "text": "Open the **Build** panel to copy your `20-source/lua/teleporter.lua` into the realm's `lua_scripts/` (`server-deploy/lua/`).", "panel": "build" },
+    { "text": "Hot-reload the script. Watch the **Console** for \"scripts loaded\" and any red Lua syntax errors (a syntax error stops the whole file).", "panel": "console", "cmd": ".reload eluna" },
+    { "text": "Spawn the NPC in-game. (If you changed `npcflag` on an already-spawned NPC, `.npc del` then re-add — the flag is cached on the spawn.)", "panel": "in-game", "cmd": ".npc add 900200" },
+    { "text": "Right-click the NPC and pick **Teleport me to Dalaran**.", "panel": "in-game", "verify": "The gossip menu opens; choosing teleport moves you to Dalaran (and is refused if you're in combat), and the buff option fortifies you — all enforced server-side." }
+  ]
+}

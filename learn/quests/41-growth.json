@@ -1,0 +1,37 @@
+{
+  "lesson": "41-growth",
+  "title": "Wire the vote loop and a content cadence",
+  "intro": "Growth is a loop: players discover you (mostly via server-list votes), reach a smooth first hour, and stay because the realm visibly cares. You'll stand up the server-authoritative vote-reward loop (signature-verified, recorded once, delivered by SOAP), set a cosmetic-not-power token reward, and schedule a weekly event so the realm always feels alive.",
+  "steps": [
+    {
+      "text": "In the Database panel, create the vote schema so each vote is recorded ONCE (replay/double-claim protection is the whole security of the loop): a `vote_site` table holding each list's shared secret and reward, and a `vote_log` with `UNIQUE(site_id, account_id, vote_time)`. Add one `vote_site` row per server list, each with its own secret.",
+      "panel": "database",
+      "cmd": "SELECT site_id, COUNT(*) AS votes_today FROM vote_log WHERE vote_time >= CURDATE() GROUP BY site_id;"
+    },
+    {
+      "text": "In the Scripts panel, open the vote callback handler (the PHP/SQL that the list pings). Confirm it: HMAC-verifies the callback signature, drops callbacks older than ~1 hour, records the vote once, enforces the list's cooldown, then delivers via SOAP and only THEN marks rewarded=1. Never let a browser 'claim reward' page grant — only the verified callback.",
+      "panel": "scripts"
+    },
+    {
+      "text": "Make the reward cosmetic, not power (gear/gold for votes splits the population and turns fun into a grind). In the Scaffold panel, generate a custom 'Vote Token' currency item that players spend in a cosmetic shop; point the vote reward at that item entry.",
+      "panel": "scaffold"
+    },
+    {
+      "text": "Confirm SOAP is the delivery path. In the Assets panel, open `worldserver.conf` and set `SOAP.Enabled = 1`, `SOAP.IP = 127.0.0.1` (localhost-only — an exposed SOAP that can mail rewards can be abused), `SOAP.Port = 7878` (AC) / `3443` (TC). Note the SOAP URI differs: `urn:AC` vs `urn:TC`.",
+      "panel": "assets"
+    },
+    {
+      "text": "In the Scripts panel, add the onboarding Eluna hook for a smooth first hour: `PLAYER_EVENT_ON_LOGIN` (3) sends a welcome whisper + a MODEST starter kit by mail, plus milestone level-up cheers. Keep the kit tiny — goodwill, not power. Apply with `.reload eluna`.",
+      "panel": "scripts"
+    },
+    {
+      "text": "Schedule the retention heartbeat: in the Scripts panel set up the cadence announce script + cron so a weekly event fires on schedule and posts in-game AND to a Discord webhook, e.g. `0 19 * * 5 /opt/realm/cadence-announce.sh worldboss` (Friday 19:00 world-boss night). Predictability ('Friday is always world-boss night') turns visitors into regulars.",
+      "panel": "scripts"
+    },
+    {
+      "text": "Cast a test vote on the list, confirm exactly one reward mails, then REPLAY the same callback and confirm it does not pay twice.",
+      "panel": "in-game",
+      "verify": "The first callback mails one Vote Token via SOAP; replaying the identical callback is rejected (no second reward) thanks to the HMAC + UNIQUE(site_id, account_id, vote_time) + cooldown; the weekly event announces in-game and to #announcements on schedule. Watch D7 retention, not the launch-day peak."
+    }
+  ]
+}

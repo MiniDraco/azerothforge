@@ -1,0 +1,57 @@
+================================================================
+ GM COMMANDS - Events & Triggers (3.3.5a AzerothCore / TrinityCore)
+ Paste into chat in-game with a GM account, or run from the
+ worldserver console (drop the leading dot on the console).
+================================================================
+
+----------------------------------------------------------------
+ .event  - control game_event windows live (no restart)
+----------------------------------------------------------------
+.event                       # syntax help
+.event list                  # list active + inactive events with ids
+.event info <eventId>        # details: schedule, length, next start
+.event start <eventId>       # FORCE-start an event now (testing!)
+.event stop  <eventId>       # FORCE-stop  an event now
+.event activelist            # only currently-active events (some builds)
+
+  Example: test your Cheeky Festival without waiting for the clock:
+    .event start 90
+    ...look around for the festival NPC/decor...
+    .event stop 90
+
+----------------------------------------------------------------
+ Spawning content to bind to an event (get GUIDs for the SQL)
+----------------------------------------------------------------
+.npc add <creatureEntry>     # spawn an NPC where you stand
+.npc info                    # target the NPC -> reads its GUID, entry
+.gobject add <goEntry>       # spawn a gameobject where you stand
+.gobject info                # reads the GO's GUID
+  -> put those GUIDs into game_event_creature / game_event_gameobject
+
+----------------------------------------------------------------
+ Area triggers - find ids and test teleports
+----------------------------------------------------------------
+.debug areatrigger           # toggle: print AreaTrigger id as you cross one
+.go xyz <x> <y> <z> <map>    # teleport to a coord (verify a trigger target)
+.tele <locationName>         # teleport to a named location
+.gps                         # print your exact x y z map zone area
+  -> .gps gives the coords you paste into areatrigger_teleport target_*
+
+----------------------------------------------------------------
+ Reload after editing SQL (no full restart needed)
+----------------------------------------------------------------
+.reload event                # reload game_event tables
+.reload areatrigger_teleport # reload teleport triggers
+.reload areatrigger_scripts  # reload scripted-trigger bindings
+.reload smart_scripts        # reload SmartAI (for source_type 2 triggers)
+.reload conditions           # reload gating conditions
+.reload eluna                # reload all Eluna Lua scripts
+.reload all                  # reload everything reloadable
+
+----------------------------------------------------------------
+ Holiday / seasonal sanity checks
+----------------------------------------------------------------
+.event list                  # confirm the holiday event id is recognized
+  (Holiday events tie game_event.holiday -> Holidays.dbc; the calendar
+   UI and some quests read the DBC, so the holiday column must match a
+   real Holidays.dbc id for full client integration.)

@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 400" font-family="Segoe UI, sans-serif">
+  <defs>
+    <marker id="ct" markerWidth="9" markerHeight="9" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#f43438"/></marker>
+    <style>
+      .b{fill:#1b1e26;stroke:#2b303c;stroke-width:1.5;}
+      .t{fill:#fff;font-weight:700;font-size:13px;} .s{fill:#9aa3b2;font-size:11px;}
+      .ar{stroke:#f43438;stroke-width:2;fill:none;} .hd{fill:#ffb454;font-size:11px;font-weight:700;}
+    </style>
+  </defs>
+  <rect width="780" height="400" fill="#0e0f13"/>
+  <text x="390" y="26" fill="#fff" font-size="14" font-weight="800" text-anchor="middle">Classes, Talents &amp; Glyphs: who points at the Spell</text>
+
+  <!-- Spell.dbc hub -->
+  <rect class="b" x="300" y="170" width="190" height="80" rx="10" stroke="#f43438"/>
+  <text class="hd" x="316" y="194">Spell.dbc / spell_dbc</text>
+  <text class="s" x="316" y="214">the ability itself</text>
+  <text class="s" x="316" y="232" fill="#6bb3ff">(Lesson 09 - the hub)</text>
+
+  <!-- Talent branch -->
+  <rect class="b" x="20" y="60" width="210" height="70" rx="10"/>
+  <text class="hd" x="36" y="84">Talent.dbc</text>
+  <text class="s" x="36" y="104">TalentTab + tier/column</text>
+  <text class="s" x="36" y="122">SpellRank[0..8] &#8594;</text>
+
+  <rect class="b" x="20" y="160" width="210" height="60" rx="10"/>
+  <text class="hd" x="36" y="184">TalentTab.dbc</text>
+  <text class="s" x="36" y="204">the 3 trees per class</text>
+
+  <!-- Glyph branch -->
+  <rect class="b" x="20" y="270" width="210" height="60" rx="10"/>
+  <text class="hd" x="36" y="294">GlyphProperties.dbc</text>
+  <text class="s" x="36" y="314">glyph id &#8594; SpellID</text>
+
+  <rect class="b" x="20" y="344" width="210" height="46" rx="10" fill="#14161c"/>
+  <text class="hd" x="36" y="368">GlyphSlot.dbc + glyph ITEM (class 16)</text>
+
+  <!-- Grant / delivery branch (right) -->
+  <rect class="b" x="560" y="60" width="200" height="56" rx="10"/>
+  <text class="hd" x="576" y="82">playercreateinfo_spell</text>
+  <text class="s" x="576" y="102">start with it (new chars)</text>
+
+  <rect class="b" x="560" y="135" width="200" height="56" rx="10"/>
+  <text class="hd" x="576" y="157">npc_trainer / item</text>
+  <text class="s" x="576" y="177">learn it in-game (Lesson 07)</text>
+
+  <rect class="b" x="560" y="210" width="200" height="56" rx="10"/>
+  <text class="hd" x="576" y="232">Eluna ON_LOGIN</text>
+  <text class="s" x="576" y="252">login aura / LearnSpell</text>
+
+  <rect class="b" x="560" y="300" width="200" height="70" rx="10"/>
+  <text class="hd" x="576" y="322">spell_dbc rebalance</text>
+  <text class="s" x="576" y="342">cooldown / cost / damage</text>
+  <text class="s" x="576" y="360" fill="#9aa3b2">of existing class spells</text>
+
+  <!-- arrows into hub -->
+  <path class="ar" d="M230,100 C270,100 268,180 298,190" marker-end="url(#ct)"/>
+  <path class="ar" d="M230,190 L298,200" marker-end="url(#ct)"/>
+  <path class="ar" d="M230,300 C270,300 268,235 298,225" marker-end="url(#ct)"/>
+
+  <!-- arrows out of hub -->
+  <path class="ar" d="M490,190 C525,190 525,100 558,90" marker-end="url(#ct)"/>
+  <path class="ar" d="M490,200 C525,200 525,165 558,163" marker-end="url(#ct)"/>
+  <path class="ar" d="M490,215 C525,215 525,235 558,238" marker-end="url(#ct)"/>
+  <path class="ar" d="M490,230 C525,230 525,320 558,330" marker-end="url(#ct)"/>
+
+  <text class="hd" x="244" y="150">point IN &#8594;</text>
+  <text class="hd" x="500" y="150">&#8594; deliver / tune</text>
+</svg>

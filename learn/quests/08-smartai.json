@@ -1,0 +1,15 @@
+{
+  "lesson": "08-smartai",
+  "title": "Script a phased boss with no code (SmartAI)",
+  "intro": "Build \"Ashmaw the Charred\" — a fire boss that Fireballs in phase 1, flips to phase 2 at 50% HP with a boss emote, summons adds, and AoEs the raid — entirely in the `smart_scripts` table. The model: **when an EVENT happens, do an ACTION on a TARGET.**",
+  "steps": [
+    { "text": "Turn SmartAI on for both creatures. In **Database** (world DB), set `creature_template.AIName = 'SmartAI'` for boss `900300` and add `900301`.", "panel": "database" },
+    { "text": "Write the spoken lines. Open the **Scripts** SQL editor and insert into `creature_text` for `CreatureID 900300`: GroupID `0` aggro **YELL** (Type `14`) \"You will all BURN!\", GroupID `1` **BOSS_EMOTE** (Type `16`) \"%s erupts in flame!\", GroupID `2` death YELL \"Ash... to ash...\".", "panel": "scripts" },
+    { "text": "Write the boss script in `smart_scripts` (`source_type 0`, `entryorguid 900300`). Row 0 = **RESET** (event 25) → SET_EVENT_PHASE (action 22) to phase 1 — this is wipe-safe. Add AGGRO (4) → TALK group 0; phase-1-only (`event_phase_mask 1`) UPDATE_IC Fireball at VICTIM; HEALTH_PCT 50% with `event_flags 1` → SET_EVENT_PHASE 2 linked to a TALK group 1; phase-2-only SUMMON_CREATURE `900301` (summon type 8) and Flame Nova on THREAT_LIST; DEATH (6) → TALK group 2.", "panel": "scripts" },
+    { "text": "Write the add script for `900301`: on **JUST_SUMMONED** (event 54) cast a self-enrage, and ATTACK_START (action 49) the CLOSEST_PLAYER (target 21).", "panel": "scripts" },
+    { "text": "Run all the SQL against the **world** DB via the **Database** panel.", "panel": "database" },
+    { "text": "Reload the AI flag, the scripts, and the text — all live, no restart.", "panel": "console", "cmd": ".reload smart_scripts" },
+    { "text": "Reload the spoken lines too.", "panel": "console", "cmd": ".reload creature_text" },
+    { "text": "Spawn the boss and attack it; bring it to 50% and watch the phase flip.", "panel": "in-game", "cmd": ".npc add 900300", "verify": "Ashmaw yells on aggro and Fireballs the tank; at 50% the orange screen emote fires once, two whelps spawn and charge the nearest player, and Flame Nova hits everyone. Wipe and re-pull — it correctly restarts in phase 1 (the RESET row doing its job)." }
+  ]
+}

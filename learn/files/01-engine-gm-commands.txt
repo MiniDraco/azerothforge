@@ -1,0 +1,89 @@
+============================================================================
+01-engine-gm-commands.txt
+The GM command cheat-sheet you'll actually use while building content.
+Type these IN-GAME on a GM account (level 2-3) with .gm on where noted.
+Commands are nearly identical on AzerothCore and TrinityCore.
+============================================================================
+
+-- GM MODE / SELF --------------------------------------------------------------
+.gm on / .gm off            toggle GM mode (god, no aggro, see GM-only objects)
+.gm visible off             go invisible to players while you work
+.gm fly on                  enable GM flight (move freely while testing)
+.gm chat on                 show the green [GM] tag on your chat
+.cheat god on               can't die (handy when testing a deadly boss)
+.cheat casttime off         instant casts while testing spells
+.cheat cooldown off         ignore cooldowns while testing
+.die / .revive              kill / resurrect yourself for death testing
+.modify speed 5             move 5x speed (1 = normal). Also: .modify scale 2
+.modify hp / mana / level   set your own stats for a test
+.maxskill                   max all weapon/profession skills (test crafting)
+
+-- TELEPORT / NAVIGATION -------------------------------------------------------
+.tele <location>            teleport to a named tele point (e.g. .tele orgrimmar)
+.tele add <name>            save your current spot as a named tele point
+.go xyz <x> <y> <z> <map>   jump to exact world coords (place spawns precisely)
+.go creature <guid>         jump to a spawned creature
+.go grid <gx> <gy>          jump to a map grid (vmaps/mmaps testing)
+.recall                     return to where you were before the last .tele
+.summon <player>            pull a player to you
+.appear <player>            teleport yourself to a player
+
+-- SPAWN / TEST CONTENT (the modding core loop) --------------------------------
+.npc add <entry>            spawn a creature by creature_template entry (Lesson 04)
+.npc add temp <entry>       spawn one that vanishes on restart (quick test)
+.npc delete                 delete the selected creature spawn
+.npc info                   dump the selected creature's entry/guid/faction/etc.
+.npc setmovetype <type>     test patrol vs idle on a spawn (Lesson 08)
+.gobject add <entry>        spawn a gameobject (chest/door/portal -- Lesson 11)
+.gobject delete             remove selected gameobject
+.additem <entry> [count]    give yourself an item (test custom items -- Lesson 03)
+.additemset <id>            give a whole item set (Lesson 28)
+.learn <spellid>            learn a spell (test custom spells -- Lesson 09)
+.aura <spellid>             apply an aura to yourself (visual/FX testing)
+.questadd / .quest complete spawn-test quests (Lesson 06)
+
+-- RELOAD WITHOUT RESTARTING (huge time-saver after a SQL edit) ----------------
+.reload creature_template   reload after editing creatures
+.reload item_template        reload after editing items
+.reload gameobject_template  reload gameobjects
+.reload quest_template        reload quests
+.reload conditions            reload the conditions table (Lesson 13)
+.reload smart_scripts          reload SmartAI scripts (Lesson 08)
+.reload eluna                  hot-reload all Lua scripts (Lesson 05) -- Eluna only
+.reload all                    reload most reloadable tables at once
+   NOTE: spawned creatures keep old data until respawned -- .respawn or
+   delete+re-add the spawn after a template reload.
+
+-- LOOKUP (find the ids you need) ---------------------------------------------
+.lookup creature <name>     find creature_template entries by name
+.lookup item <name>         find item_template entries
+.lookup quest <name>        find quest entries
+.lookup spell <name>        find spell ids
+.lookup object <name>       find gameobject entries
+.lookup tele <name>         find tele point names
+.lookup area <name>         find area/zone ids
+.lookup map <name>          find map ids
+
+-- ACCOUNT / PLAYER ADMIN ------------------------------------------------------
+.account create <u> <p>     create an account (console or in-game GM)
+.account set gmlevel <u> <lvl> <realm>   set GM level (-1 = all realms)
+.account set addon <u> 2    unlock WotLK content for an account
+.account onlinelist         who's connected
+.pinfo <player>             account/IP/level info for a character
+.kick <player>              disconnect a player
+.ban account <u> <time> <reason>   ban (time like 10m, 1d, 0 = permanent)
+.mute <player> <minutes>    chat-mute
+.unban account <u>          lift a ban
+
+-- SERVER CONTROL --------------------------------------------------------------
+.server info                uptime, player count, build
+.server motd "<text>"       set the message of the day
+.announce <text>            broadcast a yellow announcement to everyone
+.saveall                    flush all characters to the DB (do before a restart)
+.server shutdown <seconds>  graceful shutdown with countdown
+.server restart <seconds>   graceful restart with countdown
+
+============================================================================
+Tip: .help <command>  prints the syntax for any command.
+Tip: most commands act on your CURRENT TARGET if you don't name one.
+============================================================================

@@ -1,0 +1,28 @@
+## ==================================================================
+##  CheekyHUD.toc  -  AddOn manifest (the "table of contents")
+##  Client: WoW 3.3.5a (WotLK, build 12340)
+##
+##  APPLY:
+##    1) Make a folder:  Interface\AddOns\CheekyHUD\
+##    2) Put THIS file in it, renamed exactly  CheekyHUD.toc
+##       (the .toc name MUST match the folder name).
+##    3) Put CheekyHUD.lua (the companion file) in the same folder.
+##    4) At the character-select / login screen, click "AddOns" and
+##       make sure CheekyHUD is enabled, then enter the world.
+##    5) Edit + /reload to iterate (no client restart needed).
+##
+##  Lines beginning with "## " are DIRECTIVES read by the client.
+##  Lines that are NOT directives are FILES, loaded top-to-bottom.
+##  Blank lines and "#" comments are ignored.
+## ==================================================================
+
+## Interface: 30300
+## Title: Cheeky HUD
+## Notes: Custom server welcome panel + /cheeky help command.
+## Author: YourName
+## Version: 1.0.0
+## SavedVariables: CheekyHUD_DB
+## DefaultState: enabled
+
+# --- files load IN THIS ORDER (deps first, entry point last) ---
+CheekyHUD.lua

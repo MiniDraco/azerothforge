@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 470" font-family="Segoe UI, sans-serif">
+  <defs>
+    <marker id="ar" markerWidth="9" markerHeight="9" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#f43438"/></marker>
+    <marker id="ag" markerWidth="9" markerHeight="9" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#4ec977"/></marker>
+    <style>
+      .title{fill:#ffb454;font-size:12px;font-weight:700;}
+      .b{fill:#e6e6e6;font-size:10.5px;}
+      .s{fill:#9aa3b2;font-size:9.5px;}
+      .box{fill:#1b1e26;stroke:#2a2f3a;}
+    </style>
+  </defs>
+  <rect width="860" height="470" fill="#0e0f13"/>
+  <text x="430" y="28" fill="#ffffff" font-size="15" font-weight="800" text-anchor="middle">Website &amp; Account Systems — how a browser becomes a logged-in character</text>
+
+  <!-- Player browser -->
+  <rect class="box" x="20" y="60" width="170" height="120" rx="10"/>
+  <text class="title" x="34" y="84">PLAYER (browser)</text>
+  <text class="b" x="34" y="106">Register page</text>
+  <text class="s" x="34" y="122">username + password</text>
+  <text class="b" x="34" y="144">Account panel</text>
+  <text class="s" x="34" y="160">vote · armory · status</text>
+
+  <!-- Website / CMS -->
+  <rect class="box" x="250" y="50" width="200" height="200" rx="10"/>
+  <text class="title" x="264" y="74">WEBSITE / CMS (PHP)</text>
+  <text class="b" x="264" y="98">SRP6 hashing</text>
+  <text class="s" x="264" y="114">UPPER(user):pass → salt+verifier</text>
+  <text class="b" x="264" y="138">INSERT into account</text>
+  <text class="s" x="264" y="154">writes salt + verifier rows</text>
+  <text class="b" x="264" y="178">SOAP client</text>
+  <text class="s" x="264" y="194">in-game commands from web</text>
+  <text class="b" x="264" y="218">Status / armory reader</text>
+  <text class="s" x="264" y="234">read-only DB queries</text>
+
+  <!-- auth DB -->
+  <rect x="520" y="60" width="150" height="110" rx="10" fill="#102015" stroke="#2f6b3f"/>
+  <text x="595" y="84" fill="#4ec977" font-size="12" font-weight="800" text-anchor="middle">AUTH DB</text>
+  <text class="s" x="534" y="106" fill="#bfe9c9">account</text>
+  <text class="s" x="534" y="122" fill="#bfe9c9">· salt (32 B)</text>
+  <text class="s" x="534" y="138" fill="#bfe9c9">· verifier (32 B)</text>
+  <text class="s" x="534" y="154" fill="#bfe9c9">realmlist</text>
+
+  <!-- world server SOAP -->
+  <rect class="box" x="520" y="200" width="150" height="100" rx="10"/>
+  <text class="title" x="534" y="224">WORLDSERVER</text>
+  <text class="b" x="534" y="246">SOAP :7878</text>
+  <text class="s" x="534" y="262">127.0.0.1 only</text>
+  <text class="s" x="534" y="280">.account create, .send mail</text>
+
+  <!-- characters DB -->
+  <rect x="700" y="200" width="140" height="100" rx="10" fill="#102015" stroke="#2f6b3f"/>
+  <text x="770" y="224" fill="#4ec977" font-size="12" font-weight="800" text-anchor="middle">CHARACTERS DB</text>
+  <text class="s" x="714" y="248" fill="#bfe9c9">characters</text>
+  <text class="s" x="714" y="264" fill="#bfe9c9">guild · gear</text>
+  <text class="s" x="714" y="280" fill="#bfe9c9">(armory reads)</text>
+
+  <!-- realmlist / login flow -->
+  <rect class="box" x="20" y="330" width="380" height="120" rx="10"/>
+  <text class="title" x="34" y="354">PLAYER LOGIN PATH (the game client)</text>
+  <text class="b" x="34" y="378">realmlist.wtf  →  set realmlist YOUR.IP</text>
+  <text class="s" x="34" y="396">client → authserver :3724 (SRP6 challenge)</text>
+  <text class="s" x="34" y="414">authserver verifies salt+verifier → realm list</text>
+  <text class="s" x="34" y="432">client → worldserver :8085 → in world</text>
+
+  <!-- authserver box -->
+  <rect class="box" x="430" y="330" width="180" height="120" rx="10"/>
+  <text class="title" x="444" y="354">AUTHSERVER :3724</text>
+  <text class="b" x="444" y="378">SRP6 verify</text>
+  <text class="s" x="444" y="394">no plaintext ever sent</text>
+  <text class="b" x="444" y="416">realmlist table</text>
+  <text class="s" x="444" y="432">tells client where worldserver is</text>
+
+  <!-- arrows -->
+  <path stroke="#f43438" stroke-width="2" fill="none" d="M190,118 L248,118" marker-end="url(#ar)"/>
+  <path stroke="#4ec977" stroke-width="2" fill="none" d="M450,120 L518,118" marker-end="url(#ag)"/>
+  <path stroke="#f43438" stroke-width="2" fill="none" d="M450,200 L518,232" marker-end="url(#ar)"/>
+  <path stroke="#4ec977" stroke-width="2" fill="none" d="M450,228 L518,255 M670,250 L698,250" marker-end="url(#ag)"/>
+  <path stroke="#f43438" stroke-width="2" fill="none" d="M400,400 L428,400" marker-end="url(#ar)"/>
+  <path stroke="#9aa3b2" stroke-width="1.5" stroke-dasharray="4 3" fill="none" d="M595,330 L595,172" marker-end="url(#ag)"/>
+</svg>

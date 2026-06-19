@@ -1,0 +1,48 @@
+============================================================================
+ 03-item-test-commands.txt  —  WoW-ModKit Lesson 03
+ In-game / console GM commands for applying and TESTING custom items.
+ Type these in the worldserver console, or in-game on a GM-level account.
+============================================================================
+
+-- RELOAD (after editing item_template; no restart needed) ------------------
+.reload item_template          # re-reads the whole table from the DB
+.reload item_enchantment_template
+.reload item_loot_template     # if you changed what the item contains
+
+-- CREATE / GIVE ITEMS -----------------------------------------------------
+.additem 90000                 # add 1 of entry 90000 to your bag
+.additem 90000 5               # add 5 of it
+.additem 90012 20              # add a full stack (20) of the food
+.additem -90100                # negative entry = add the whole ITEM SET 90100
+.additemset 90100              # add every item that belongs to ItemSet 90100
+
+-- INSPECT / LOOK UP --------------------------------------------------------
+.lookup item Cheeky            # find item entries whose name contains "Cheeky"
+.lookup itemset Cheeky         # find item sets by name
+.distance                      # sanity helper while positioning, etc.
+
+-- EQUIP / SHEATHE TO CHECK THE MODEL --------------------------------------
+# Drag the item to the slot, then:
+/console showsheathe 1         # force weapons drawn so you see the model
+# Right-click in the bag to equip; check both sheathed and drawn looks.
+
+-- WIPE / RESET WHILE ITERATING --------------------------------------------
+.die                           # quick way to test on-death item behavior
+# To remove a test item: delete it from your bag, or:
+.modify money 1000000          # give yourself gold for vendor-price tests
+
+-- VERIFY THE DISPLAY CHAIN (if art is wrong) ------------------------------
+# 1. In MySQL: SELECT entry,name,displayid FROM item_template WHERE entry=90000;
+# 2. Confirm that displayid exists as an ID in ItemDisplayInfo.dbc.
+# 3. For custom art: the SAME ItemDisplayInfo.dbc must be in BOTH the client
+#    patch MPQ and the server's data/dbc/  (then RESTART the worldserver).
+
+-- USEFUL ".server" / debug toggles ----------------------------------------
+.server info                   # confirm core + DB you are actually on
+.reload config                 # re-read worldserver.conf without restart
+
+============================================================================
+ REMEMBER:
+   - SQL changes  -> .reload item_template  (live, no restart)
+   - DBC changes  -> RESTART the worldserver (DBC is loaded at startup only)
+============================================================================

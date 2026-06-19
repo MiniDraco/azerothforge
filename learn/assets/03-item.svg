@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 470" font-family="Segoe UI, sans-serif">
+  <defs>
+    <marker id="a" markerWidth="9" markerHeight="9" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#f43438"/></marker>
+    <marker id="ag" markerWidth="9" markerHeight="9" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#4ec977"/></marker>
+    <style>
+      .b{fill:#1b1e26;stroke:#2a2f3a;stroke-width:1.5;}
+      .t{fill:#e6e6e6;font-weight:700;font-size:13px;} .s{fill:#9aa3b2;font-size:11px;}
+      .ar{stroke:#f43438;stroke-width:2;fill:none;} .ag{stroke:#4ec977;stroke-width:2;fill:none;stroke-dasharray:5 3;}
+      .hd{fill:#ffb454;font-size:12px;font-weight:700;} .lbl{fill:#ffb454;font-size:11px;font-weight:700;}
+      .grn{fill:#4ec977;font-size:11px;font-weight:700;} .red{fill:#f47b7d;font-size:11px;font-weight:700;}
+    </style>
+  </defs>
+  <rect width="900" height="470" fill="#0e0f13"/>
+  <text x="450" y="28" fill="#ffffff" font-size="16" font-weight="800" text-anchor="middle">Two halves meet at one number: the displayid</text>
+
+  <!-- item_template (server side) -->
+  <rect class="b" x="30" y="70" width="220" height="150" rx="10" stroke="#f43438"/>
+  <text class="hd" x="48" y="94">item_template  (SQL)</text>
+  <text class="s" x="48" y="116">entry  90000</text>
+  <text class="s" x="48" y="134">name  "Blade of..."</text>
+  <text class="s" x="48" y="152">class / subclass  2 / 7</text>
+  <text class="s" x="48" y="170">Quality  4 (epic)</text>
+  <text class="s" x="48" y="188">stat_type / stat_value</text>
+  <text class="t" x="48" y="208">displayid  ----o</text>
+
+  <text x="140" y="248" fill="#9aa3b2" font-size="11" text-anchor="middle" font-style="italic">lives in the WORLD database, server-side</text>
+
+  <!-- displayid link -->
+  <path class="ar" d="M250,200 L348,200" marker-end="url(#a)"/>
+  <text class="lbl" x="299" y="190" text-anchor="middle">displayid</text>
+  <text class="s" x="299" y="216" text-anchor="middle">the bridge</text>
+
+  <!-- ItemDisplayInfo.dbc -->
+  <rect class="b" x="350" y="120" width="210" height="160" rx="10" stroke="#f43438"/>
+  <text class="hd" x="368" y="144">ItemDisplayInfo.dbc</text>
+  <text class="s" x="368" y="166">ID  = your displayid</text>
+  <text class="s" x="368" y="186">ModelName[0]</text>
+  <text class="s" x="368" y="206">ModelTexture[0]</text>
+  <text class="s" x="368" y="226">InventoryIcon[0]</text>
+  <text class="s" x="368" y="246">GeosetGroup / Flags</text>
+  <text class="grn" x="368" y="268">client AND server data/dbc</text>
+
+  <!-- outputs -->
+  <rect class="b" x="660" y="78" width="210" height="46" rx="10"/>
+  <text class="t" x="678" y="98">3D model</text>
+  <text class="s" x="678" y="116">.m2 / .mdx mesh</text>
+  <rect class="b" x="660" y="138" width="210" height="46" rx="10"/>
+  <text class="t" x="678" y="158">texture / skin</text>
+  <text class="s" x="678" y="176">.blp on the model</text>
+  <rect class="b" x="660" y="198" width="210" height="46" rx="10"/>
+  <text class="t" x="678" y="218">inventory icon</text>
+  <text class="s" x="678" y="236">Interface\ICONS\*.blp</text>
+
+  <path class="ar" d="M560,170 C610,170 610,101 658,101" marker-end="url(#a)"/>
+  <path class="ar" d="M560,200 L658,200"/>
+  <path class="ar" d="M560,200 C610,200 610,161 658,161" marker-end="url(#a)"/>
+  <path class="ar" d="M560,220 C610,220 610,221 658,221" marker-end="url(#a)"/>
+
+  <!-- Path A / Path B band -->
+  <line x1="30" y1="300" x2="870" y2="300" stroke="#2a2f3a" stroke-width="1"/>
+
+  <!-- Path A -->
+  <rect class="b" x="30" y="320" width="400" height="120" rx="10" stroke="#4ec977"/>
+  <text class="grn" x="48" y="344">PATH A — the easy win (pure SQL)</text>
+  <text class="s" x="48" y="368">Borrow an existing displayid (e.g. 31779).</text>
+  <text class="s" x="48" y="388">Insert one item_template row.</text>
+  <text class="s" x="48" y="408">.reload item_template  ->  .additem</text>
+  <text class="grn" x="48" y="430">no DBC, no MPQ, no restart</text>
+
+  <!-- Path B -->
+  <rect class="b" x="470" y="320" width="400" height="120" rx="10" stroke="#f43438"/>
+  <text class="red" x="488" y="344">PATH B — custom art (DBC + MPQ)</text>
+  <text class="s" x="488" y="368">New row in ItemDisplayInfo.dbc + new ID.</text>
+  <text class="s" x="488" y="388">Build model/texture/icon into patch-MOD.MPQ.</text>
+  <text class="s" x="488" y="408">Copy DBC to client MPQ AND server data/dbc.</text>
+  <text class="red" x="488" y="430">point displayid at new ID, then RESTART</text>
+</svg>

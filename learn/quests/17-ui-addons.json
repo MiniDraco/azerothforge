@@ -1,0 +1,14 @@
+{
+  "lesson": "17-ui-addons",
+  "title": "Build a server-driven Message-of-the-Day addon",
+  "intro": "An AddOn is client-side Lua: **create frames → register events → run handlers**. This is *not* Eluna and is never trusted — the addon only requests and displays; the server decides. You'll build a MOTD addon whose text lives on the server, so you can change it without re-shipping the addon.",
+  "steps": [
+    { "text": "Create the addon folder and files under `20-source/client/Interface/AddOns/CheekyMOTD/` (folder name, `.toc` filename, and internal name must all match). Open them in **Assets**.", "panel": "assets" },
+    { "text": "In **Scripts**, write `CheekyMOTD.toc`: `## Interface: 30300` (bare number — no `v`, no dots), `## Title`, `## Notes`, `## Version`, then a single file-load line `CheekyMOTD.lua`. Save into the addon folder.", "panel": "scripts" },
+    { "text": "In **Scripts**, write `CheekyMOTD.lua`: a frame that on `PLAYER_LOGIN` calls `SendAddonMessage('CHEEKY_MOTD', 'get', 'WHISPER', UnitName('player'))`, and on `CHAT_MSG_ADDON` checks `prefix == 'CHEEKY_MOTD'` (3.3.5 has no prefix whitelist — you MUST filter) then displays the message. Save.", "panel": "scripts" },
+    { "text": "In **Scripts** (Eluna editor), write the server half `motd-eluna.lua`: `RegisterPlayerEvent(30, ...)` (30 = ON_ADDON_MESSAGE) — when `prefix == 'CHEEKY_MOTD'` and `msg == 'get'`, reply with `sender:SendAddonMessage('CHEEKY_MOTD', GetMOTD(), 7, sender)` (7 = WHISPER). Save into `20-source/lua/`.", "panel": "scripts" },
+    { "text": "Run **Build** to pack the addon into `patch-MOD.MPQ` (baked = always-on, can't be toggled off) — or ship it loose so players can disable it. Stage the patch to your launcher.", "panel": "build" },
+    { "text": "Load the server-side Eluna script (the client addon loads on its own at character select).", "panel": "console", "cmd": "reload eluna" },
+    { "text": "Log in, then prove the trust boundary: edit `GetMOTD()` on the server and `reload eluna` again.", "panel": "in-game", "verify": "A 'Server News' panel appears a beat after login showing the server's text; after editing GetMOTD() and reloading, the next request shows the new text with NO client update — the client only ever displayed what the server chose to send." }
+  ]
+}

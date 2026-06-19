@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-16"?>
+<!--
+  32-backups-taskscheduler.xml  —  Windows Task Scheduler job for WoW backups.
+  Import:  Task Scheduler > Action > Import Task...  then select this file.
+  Or CLI:  schtasks /Create /TN "WoW DB Backup" /XML 32-backups-taskscheduler.xml
+
+  Runs 32-backups-backup.ps1 nightly at 03:00. Edit the path in <Arguments>.
+  Set "Run whether user is logged on or not" + store the account password when
+  importing so it runs unattended.
+-->
+<Task version="1.4" xmlns="http://schemas.microsoft.com/windows/2004/02/mit/task">
+  <RegistrationInfo>
+    <Description>Nightly mysqldump of WoW auth/characters/world databases.</Description>
+    <URI>\WoW DB Backup</URI>
+  </RegistrationInfo>
+  <Triggers>
+    <CalendarTrigger>
+      <StartBoundary>2026-01-01T03:00:00</StartBoundary>
+      <Enabled>true</Enabled>
+      <ScheduleByDay>
+        <DaysInterval>1</DaysInterval>
+      </ScheduleByDay>
+    </CalendarTrigger>
+  </Triggers>
+  <Principals>
+    <Principal id="Author">
+      <LogonType>Password</LogonType>
+      <RunLevel>LeastPrivilege</RunLevel>
+    </Principal>
+  </Principals>
+  <Settings>
+    <MultipleInstancesPolicy>IgnoreNew</MultipleInstancesPolicy>
+    <DisallowStartIfOnBatteries>false</DisallowStartIfOnBatteries>
+    <StopIfGoingOnBatteries>false</StopIfGoingOnBatteries>
+    <StartWhenAvailable>true</StartWhenAvailable>
+    <ExecutionTimeLimit>PT1H</ExecutionTimeLimit>
+    <Enabled>true</Enabled>
+  </Settings>
+  <Actions Context="Author">
+    <Exec>
+      <Command>powershell.exe</Command>
+      <Arguments>-NoProfile -ExecutionPolicy Bypass -File "C:\wow\scripts\32-backups-backup.ps1"</Arguments>
+    </Exec>
+  </Actions>
+</Task>

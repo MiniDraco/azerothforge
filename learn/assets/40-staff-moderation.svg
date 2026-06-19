@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 470" font-family="Segoe UI, sans-serif">
+  <defs>
+    <marker id="ar" markerWidth="9" markerHeight="9" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#f43438"/></marker>
+    <style>
+      .t{fill:#ffffff;font-weight:700;font-size:12.5px;}
+      .s{fill:#e6e6e6;font-size:10.5px;}
+      .lab{fill:#ffb454;font-size:11px;font-weight:700;}
+      .box{fill:#1b1e26;stroke:#2a2f3a;}
+    </style>
+  </defs>
+  <rect width="820" height="470" fill="#0e0f13"/>
+  <text x="410" y="28" fill="#ffffff" font-size="15" font-weight="800" text-anchor="middle">Moderation flow — from report to consequence to appeal</text>
+
+  <!-- INPUTS -->
+  <rect class="box" x="16" y="58" width="180" height="150" rx="10"/>
+  <text class="lab" x="30" y="80">INCIDENT SOURCES</text>
+  <text class="s" x="30" y="104">· Player .report / ticket</text>
+  <text class="s" x="30" y="124">· Anti-cheat flag (L33)</text>
+  <text class="s" x="30" y="144">· Discord report</text>
+  <text class="s" x="30" y="164">· Staff observation</text>
+  <text class="s" x="30" y="184">· Log / audit review</text>
+
+  <!-- TRIAGE -->
+  <rect class="box" x="240" y="58" width="180" height="150" rx="10"/>
+  <text class="lab" x="254" y="80">TRIAGE (role + RBAC)</text>
+  <text class="s" x="254" y="104">Helper: warn / mute</text>
+  <text class="s" x="254" y="124">Moderator: kick / tempban</text>
+  <text class="s" x="254" y="144">GM: ban / IP ban</text>
+  <text class="s" x="254" y="164">Admin: account access</text>
+  <text class="s" x="254" y="184">Match consequence ladder</text>
+
+  <!-- ACTION -->
+  <rect class="box" x="464" y="58" width="180" height="150" rx="10"/>
+  <text class="lab" x="478" y="80">ACTION (in-game)</text>
+  <text class="s" x="478" y="104">.mute / .ban / .kick</text>
+  <text class="s" x="478" y="124">.ban ip / account / char</text>
+  <text class="s" x="478" y="144">.unban / .unmute</text>
+  <text class="s" x="478" y="164">.gm visible off</text>
+  <text class="s" x="478" y="184">Notify the player + reason</text>
+
+  <!-- LOG -->
+  <rect class="box" x="688" y="58" width="116" height="150" rx="10"/>
+  <text class="lab" x="700" y="80">LOG</text>
+  <text class="s" x="700" y="104">account_banned</text>
+  <text class="s" x="700" y="124">ip_banned</text>
+  <text class="s" x="700" y="144">mute / mutehistory</text>
+  <text class="s" x="700" y="164">GM log (LogDB)</text>
+  <text class="s" x="700" y="184">Discord case sheet</text>
+
+  <path stroke="#f43438" stroke-width="2" fill="none" d="M196,133 L238,133" marker-end="url(#ar)"/>
+  <path stroke="#f43438" stroke-width="2" fill="none" d="M420,133 L462,133" marker-end="url(#ar)"/>
+  <path stroke="#f43438" stroke-width="2" fill="none" d="M644,133 L686,133" marker-end="url(#ar)"/>
+
+  <!-- APPEAL loop -->
+  <rect class="box" x="240" y="268" width="404" height="78" rx="10" stroke="#2f6b3f"/>
+  <text x="442" y="292" fill="#4ec977" font-size="12.5" font-weight="800" text-anchor="middle">APPEAL CHANNEL</text>
+  <text class="s" x="256" y="314">Player submits appeal (Discord ticket / web form) -&gt; second staffer reviews</text>
+  <text class="s" x="256" y="332">evidence + log -&gt; uphold / reduce / overturn -&gt; .unban / .unmute if cleared</text>
+  <path stroke="#4ec977" stroke-width="2" fill="none" d="M746,208 C746,250 600,255 600,266" marker-end="url(#ar)"/>
+  <path stroke="#4ec977" stroke-width="2" fill="none" d="M330,266 C330,235 540,210 540,208" marker-end="url(#ar)"/>
+
+  <!-- HEALTH band -->
+  <rect class="box" x="16" y="380" width="788" height="74" rx="10" stroke="#3a3050"/>
+  <text class="lab" x="30" y="404" fill="#c9a8ff">COMMUNITY HEALTH &amp; ANTI-BURNOUT</text>
+  <text class="s" x="30" y="426">Engagement loops: events, seasons, feedback polls   ·   Transparency: ban-wave notes, downtime posts</text>
+  <text class="s" x="30" y="444">Volunteer care: tiered duty, automation (auto-mod, backups, restarts), rotation, clear boundaries, recognition</text>
+
+  <!-- left feeder arrow into action -->
+  <rect class="box" x="16" y="268" width="180" height="78" rx="10" stroke="#5a2a2e"/>
+  <text class="lab" x="30" y="292" fill="#ff7a7e">WRITTEN RULES</text>
+  <text class="s" x="30" y="314">MOTD + #rules + ladder</text>
+  <text class="s" x="30" y="332">drive the triage decision</text>
+  <path stroke="#f43438" stroke-width="2" fill="none" d="M106,266 C106,235 300,225 320,210" marker-end="url(#ar)"/>
+</svg>

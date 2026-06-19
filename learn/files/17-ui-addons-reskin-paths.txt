@@ -1,0 +1,63 @@
+==================================================================
+ 17-ui-addons-reskin-paths.txt
+ Reskinning the DEFAULT WoW 3.3.5a UI by overriding its textures.
+ NO addon required - you simply ship a .blp at the SAME path the
+ client already loads from, and your art wins.
+==================================================================
+
+HOW IT WORKS
+  The client loads UI art from "Interface\..." inside its MPQ archives.
+  If you place a .blp at the identical virtual path in a HIGHER-priority
+  patch MPQ (e.g. patch-Z.MPQ, or patch-MOD.MPQ), the client uses yours.
+  Match the original's DIMENSIONS (power-of-two) and ALPHA, or the UI
+  warps. See lesson 02 (Textures) for BLP export + MPQ packing.
+
+APPLY
+  1) Extract the original .blp you want to replace (MPQ Editor / CASCExplorer)
+     so you know its size, format and where the transparent areas are.
+  2) Edit it (keep dimensions + alpha channel), export back to .blp (BLP2/DXT).
+  3) Drop your .blp at the SAME relative path under your patch MPQ:
+        patch-MOD.MPQ\Interface\<same path>\<same filename>.blp
+  4) Launch; the UI changes globally for every player who has the patch.
+
+VERIFY
+  Log in and look. Login screen edits show at the GLUE screen (before login).
+  In-world frames (target frame, buttons, tooltips) show after entering world.
+  If art is stretched/garbled -> wrong dimensions or missing alpha.
+
+--------------------------------------------------------------------
+ HIGH-VALUE TEXTURE PATHS  (path  ->  what it skins)
+--------------------------------------------------------------------
+Interface\Glues\LoadingScreens\*                 loading screens between zones
+Interface\Glues\Common\Glue-Tooltip*             login-screen tooltips
+Interface\Glues\MainMenu\*                        the LOGIN screen art / logo
+Interface\Glues\Models\*                          login character/background models
+Interface\Glues\CharacterCreate\*                 character-creation backdrop/frames
+
+Interface\TargetingFrame\UI-TargetingFrame*       the unit (target) portrait frame
+Interface\TargetingFrame\UI-StatusBar             the generic green health bar fill
+Interface\PlayerFrame\UI-PlayerFrame*             YOUR own portrait frame
+Interface\PartyFrame\*                            party member frames
+
+Interface\Buttons\UI-Quickslot*                   action-bar slot art (the 1-0 bar)
+Interface\Buttons\UI-Panel-Button-*              the gold-bordered dialog buttons
+Interface\Buttons\CheckButtonGlow                 checkbox/highlight glow
+Interface\Buttons\WHITE8X8                        the 1px white texture (bar fills)
+
+Interface\Tooltips\UI-Tooltip-Background          tooltip body fill
+Interface\Tooltips\UI-Tooltip-Border              tooltip border
+Interface\Tooltips\ChatBubble-Background          in-world chat bubbles
+
+Interface\Minimap\UI-Minimap-Background           minimap backdrop
+Interface\Minimap\MiniMap-TrackingBorder          the round minimap ring
+Interface\Minimap\MiniMap-QuestArrow              minimap blip/arrow art
+
+Interface\DialogFrame\UI-DialogBox-Background     the parchment dialog fill (used
+Interface\DialogFrame\UI-DialogBox-Border         by SetBackdrop in addons too)
+
+Interface\CHATFRAME\ChatFrameBackground           the chat window backdrop
+Interface\BUTTONS\UI-ScrollBar-*                  scrollbar art (scroll frames)
+Interface\Cursor\*                                mouse cursor art
+
+TIP: changing Interface\Glues\MainMenu and Interface\Glues\LoadingScreens
+gives the biggest "this is OUR server" first impression for the least work.

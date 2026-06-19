@@ -1,0 +1,59 @@
+===================================================================
+ 02-texture-custom-icon.txt
+ The fastest possible custom-art win: a unique 64x64 spell/item ICON.
+ No model, no DBC, no SQL -- a single BLP at the right path.
+===================================================================
+
+WHY ICONS ARE EASY
+  Items and spells reference an icon by NAME only (no path, no .blp).
+  The client always looks under  Interface\Icons\<name>.blp.
+  Ship a BLP there with a brand-new name and any item/spell that names
+  it shows your art. Nothing to override -> nothing to conflict with.
+
+-------------------------------------------------------------------
+STEP 1  Make the art
+-------------------------------------------------------------------
+  - Canvas EXACTLY 64x64 (power of two; the icon grid assumes 64).
+  - Paint your icon. Add alpha if you want a non-square shape.
+  - Save as PNG, e.g.  INV_Misc_MyRune.png
+  Naming convention (optional but tidy): INV_<category>_<name>.
+
+-------------------------------------------------------------------
+STEP 2  Mirror the path in the ModKit
+-------------------------------------------------------------------
+  20-source/textures/Interface/Icons/INV_Misc_MyRune.png
+
+-------------------------------------------------------------------
+STEP 3  Convert -> BLP (DXT5, no mips for UI)
+-------------------------------------------------------------------
+  powershell -ExecutionPolicy Bypass -File 02-texture-convert.ps1 ^
+      -Mode png2blp -In .\20-source\textures -Format DXT5
+  Result: ...\Interface\Icons\INV_Misc_MyRune.blp
+  Icons are drawn at a fixed UI size, so a mip chain is wasted bytes
+  and can make the icon look slightly soft. If your BLP tool exposes a
+  "generate mipmaps" toggle, turn it OFF for Interface\Icons\ art
+  (BLPConverter writes a single mip level for 64x64 by default).
+
+-------------------------------------------------------------------
+STEP 4  Pack + deploy
+-------------------------------------------------------------------
+  02-texture-pack-mpq.bat "00-tools\MPQEditor\MPQEditor.exe" ^
+      .\20-source  patch-Z.MPQ
+  Copy patch-Z.MPQ -> World of Warcraft\Data\
+
+-------------------------------------------------------------------
+STEP 5  Point an item at it (server side)
+-------------------------------------------------------------------
+  In item_template, the displayid links to ItemDisplayInfo.dbc, whose
+  InventoryIcon0 field holds the icon NAME. For a custom item you set
+  that DBC field to:  INV_Misc_MyRune   (no path, no extension).
+  See [Items](#03-item) for the full item wiring.
+
+  Quick sanity test WITHOUT a custom item: temporarily set an existing
+  item's IconName lookup to your name, or use a known spell whose icon
+  you overrode, and check the tooltip in-game.
+
+EXPECTED RESULT
+  The item's inventory square, action-bar slot, and tooltip all show
+  your 64x64 art. A grey "?" square means the BLP name/path is wrong.
+===================================================================

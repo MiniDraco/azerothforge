@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AzerothForge — Learn by Doing</title>
+  <link rel="stylesheet" href="vendor/github-dark.min.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">⚒️</span>
+      <div>
+        <div class="title">AzerothForge — Learn</div>
+        <div class="subtitle">Do it in the kit · learn by doing (3.3.5a)</div>
+      </div>
+    </div>
+    <div class="progressWrap" title="Your progress">
+      <div class="progressText"><span id="doneCount">0</span> / <span id="totalCount">0</span> lessons</div>
+      <div class="progressBar"><div id="progressFill" class="progressFill"></div></div>
+      <button id="resetProgress" class="reset" title="Reset progress">↺</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <nav id="sidebar" class="sidebar"></nav>
+    <main class="content">
+      <article id="lesson" class="lesson markdown">Loading…</article>
+      <div class="lessonNav">
+        <button id="prevBtn" class="navbtn">← Previous</button>
+        <button id="completeBtn" class="navbtn complete">Mark complete &amp; continue →</button>
+        <button id="nextBtn" class="navbtn">Next →</button>
+      </div>
+    </main>
+  </div>
+
+  <script src="vendor/marked.min.js"></script>
+  <script src="vendor/highlight.min.js"></script>
+  <script src="vendor/hl-powershell.min.js"></script>
+  <script src="vendor/hl-lua.min.js"></script>
+  <script src="vendor/hl-sql.min.js"></script>
+  <script src="vendor/hl-bash.min.js"></script>
+  <script src="vendor/hl-ini.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

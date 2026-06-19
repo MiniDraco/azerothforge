@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 340" font-family="Segoe UI, sans-serif">
+  <defs>
+    <marker id="ad" markerWidth="9" markerHeight="9" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#f43438"/></marker>
+    <style>
+      .b{fill:#1b1e26;stroke:#2b303c;stroke-width:1.5;}
+      .t{fill:#fff;font-weight:700;font-size:12.5px;} .s{fill:#9aa3b2;font-size:10.5px;}
+      .ar{stroke:#f43438;stroke-width:2;fill:none;} .hd{fill:#ffb454;font-size:11px;font-weight:700;}
+    </style>
+  </defs>
+  <rect width="780" height="340" fill="#0e0f13"/>
+  <text x="390" y="26" fill="#fff" font-size="14" font-weight="800" text-anchor="middle">Where the logs live &amp; how to read them</text>
+
+  <!-- CLIENT side -->
+  <rect class="b" x="16" y="56" width="230" height="250" rx="10" stroke="#3a3f4c"/>
+  <text class="hd" x="32" y="80" fill="#6bb3ff">CLIENT (the player's PC)</text>
+
+  <rect class="b" x="32" y="96" width="198" height="56" rx="8"/>
+  <text class="t" x="44" y="118">Errors\ folder</text>
+  <text class="s" x="44" y="136">WoWError #132 crash log</text>
+  <text class="s" x="44" y="150" fill="#f0a">names the file/model</text>
+
+  <rect class="b" x="32" y="162" width="198" height="48" rx="8"/>
+  <text class="t" x="44" y="184">Logs\ folder</text>
+  <text class="s" x="44" y="202">Console.log / WoWCombatLog</text>
+
+  <rect class="b" x="32" y="220" width="198" height="70" rx="8"/>
+  <text class="t" x="44" y="242">purple texture · T-pose</text>
+  <text class="s" x="44" y="260">missing .blp / bad .m2 / DBC</text>
+  <text class="s" x="44" y="278">→ fix in the MPQ + data\dbc</text>
+
+  <!-- SERVER side -->
+  <rect class="b" x="300" y="56" width="230" height="250" rx="10" stroke="#3a3f4c"/>
+  <text class="hd" x="316" y="80" fill="#4ec977">SERVER (the realm)</text>
+
+  <rect class="b" x="316" y="96" width="198" height="56" rx="8"/>
+  <text class="t" x="328" y="118">worldserver console</text>
+  <text class="s" x="328" y="136">SQL / script / DBC warnings</text>
+  <text class="s" x="328" y="150" fill="#f0a">first RED line = the cause</text>
+
+  <rect class="b" x="316" y="162" width="198" height="48" rx="8"/>
+  <text class="t" x="328" y="184">Server.log · DBErrors.log</text>
+  <text class="s" x="328" y="202">authserver console + log</text>
+
+  <rect class="b" x="316" y="220" width="198" height="70" rx="8"/>
+  <text class="t" x="328" y="242">Eluna errors + print()</text>
+  <text class="s" x="328" y="260">file + line to console</text>
+  <text class="s" x="328" y="278">MySQL errors → HeidiSQL</text>
+
+  <!-- METHOD -->
+  <rect class="b" x="584" y="56" width="182" height="250" rx="10" stroke="#f43438"/>
+  <text class="hd" x="600" y="80">THE METHOD</text>
+  <text class="s" x="600" y="108">1 · one change at a time</text>
+  <text class="s" x="600" y="132">2 · isolate client vs server</text>
+  <text class="s" x="600" y="156">3 · binary-search a pack</text>
+  <text class="s" x="600" y="180">4 · compare to a working</text>
+  <text class="s" x="612" y="196">example</text>
+  <text class="s" x="600" y="220">5 · reset to known-good</text>
+  <text class="s" x="600" y="252" fill="#ffb454">verify after each fix</text>
+  <text class="s" x="600" y="272" fill="#9aa3b2">.reload · .npc info · .gps</text>
+
+  <path class="ar" d="M246,180 L298,180" marker-end="url(#ad)"/>
+  <path class="ar" d="M530,180 L582,180" marker-end="url(#ad)"/>
+</svg>

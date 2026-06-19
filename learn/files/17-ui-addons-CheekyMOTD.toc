@@ -1,0 +1,7 @@
+## Interface: 30300
+## Title: |cfff43438Cheeky|r MOTD
+## Notes: Shows a server-driven Message of the Day. The text lives on the server, not in this addon.
+## Author: YourName
+## Version: 1.0.0
+
+CheekyMOTD.lua
